@@ -1,15 +1,16 @@
-# ADR 0001 — Stack web của Haru
+# ADR 0001 — Stack web, mobile và backend của Haru
 
-**Trạng thái:** Đề xuất, xác nhận trong P00.
+**Trạng thái cập nhật ngày 29/11/2026:** Người dùng chọn React JS, React Native, PostgreSQL và Supabase. P00 ghi các lựa chọn kỹ thuật dưới đây theo phạm vi được giao.
 
-Chọn Next.js App Router, React, TypeScript strict, pnpm và Tailwind CSS với token CSS. Dùng render phía server cho nội dung public theo route và JavaScript client cho quiz, audio và IndexedDB. Vercel là hosting đề xuất cho preview và production. Chốt Node LTS cùng phiên bản được các dependency hỗ trợ ở P01. [App Router](https://nextjs.org/docs/app)
+| Phần | Lựa chọn |
+| --- | --- |
+| Web | React JS, Vite, React Router, TypeScript strict, Tailwind CSS và CSS custom properties. SPA cần cấu hình host fallback cho URL bài học. |
+| Mobile | React Native với Expo và Expo Router cho iOS và Android. Thiết lập SDK tương thích và kiểm tra Metro ở P01. |
+| Workspace | pnpm monorepo. Hai app có UI và composition root riêng. Chia sẻ domain, use case, port, schema nội dung và giá trị token phù hợp. |
+| Backend | Supabase Auth, Data API, PostgreSQL và Storage khi có tài sản cloud. Dùng SQL migration và RLS để bảo vệ dữ liệu. Khởi tạo cấu hình Supabase local ở P01. |
+| Logic phía server | Dùng PostgreSQL RPC khi cần giao dịch nguyên tử, ví dụ hợp nhất tiến độ. Dùng Supabase Edge Functions cho tích hợp cần secret hoặc logic HTTP phía server khi xuất hiện nhu cầu cụ thể. Kiến trúc MVP chưa cần tiến trình Node API riêng. |
+| Dữ liệu cục bộ | IndexedDB trên web và Expo SQLite trên mobile cho tiến độ khách. Hai app đi qua cùng port. Tài khoản và đồng bộ cloud thuộc P04. |
 
-Tiến độ MVP lưu theo trình duyệt, giảm phụ thuộc dịch vụ ở vòng thử nghiệm đầu. Supabase Auth và PostgreSQL có migration/RLS nếu cần tài khoản đồng bộ từ P04. Tổ chức adapter để hoãn việc chọn nhà cung cấp mà vẫn triển khai được luồng học. [Supabase với Next.js](https://supabase.com/docs/guides/getting-started/quickstarts/nextjs) · [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)
+Vite phù hợp với luồng học tương tác và nội dung nhập môn đóng gói. Expo giảm khối lượng cấu hình native và hỗ trợ workspace pnpm. Đến P01, khóa Node LTS, pnpm và các phiên bản tương thích theo SDK thực tế. [Vite](https://vite.dev/guide/) · [Expo monorepo](https://docs.expo.dev/guides/monorepos/)
 
-PWA dùng manifest, icons, service worker và phạm vi cache public có giới hạn khi luồng học đã được kiểm chứng. Việc cài đặt và hành vi ngoại tuyến phụ thuộc trình duyệt, cần kiểm tra trên thiết bị thật. [Next.js PWA](https://nextjs.org/docs/app/guides/progressive-web-apps)
-
-## Khi nào xem xét lại
-
-- Nếu thử nghiệm chỉ cần phát hành tĩnh, có thể dùng Vite + React để giảm nhu cầu runtime phía server. Xác định cách xử lý route trực tiếp, metadata và auth trước khi đổi.
-- Nếu App Store hoặc Play Store là yêu cầu bắt buộc, thực hiện thử nghiệm riêng với Capacitor hoặc Expo. Xác minh chia sẻ được domain/use case và nhu cầu native trước khi chọn.
-- Nếu có yêu cầu hosting hoặc dữ liệu cụ thể, đánh giá hỗ trợ runtime, chi phí và quy trình migration trước khi gắn nhà cung cấp.
+Supabase phục vụ cả hai client bằng cùng hợp đồng dữ liệu. RLS gắn với người dùng, migration được lưu trong repo và RPC phục vụ các thao tác giao dịch. Xem lại phương án backend nếu xuất hiện xử lý nền dài, điều phối nhiều dịch vụ hoặc yêu cầu vận hành độc lập. [Supabase](https://supabase.com/docs) · [Supabase với Expo](https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native) · [Supabase Edge Functions](https://supabase.com/docs/guides/functions)

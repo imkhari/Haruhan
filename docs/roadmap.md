@@ -1,34 +1,38 @@
 # Lộ trình triển khai và bàn giao
 
-Mỗi prompt có mục tiêu, việc cần thực hiện và tiêu chí bàn giao. Dùng theo thứ tự. Giai đoạn có điều kiện được bỏ qua khi người dùng xác nhận ưu tiên khác. Ghi lý do vào cột trạng thái để phiên sau hiểu. P00 là bước chốt đề xuất với người dùng. Trạng thái hiện tại của toàn bộ app là chuẩn bị triển khai.
-
 | Giai đoạn | Đầu ra | Trạng thái | Prompt |
 | --- | --- | --- | --- |
-| P00 | Chốt đối tượng, nội dung, thiết bị mục tiêu và phạm vi MVP | Chờ xác nhận | [P00 Khởi động](../.github/prompts/haru-00-kickoff.prompt.md) |
-| P01 | Repo chạy local, CI nền, app shell responsive | Chưa triển khai | [P01 Nền tảng](../.github/prompts/haru-01-foundation.prompt.md) |
-| P02 | Catalog, màn học Hangeul và phát âm | Chưa triển khai | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
-| P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP | Chưa triển khai | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
-| P04 | Tài khoản và đồng bộ tiến độ | Có điều kiện | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
-| P05 | PWA, kiểm thử thiết bị và chuẩn bị phát hành | Chưa triển khai | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
+| P00 | Phạm vi MVP, stack web/mobile/backend và quyết định theo mốc | Hoàn tất phần lập kế hoạch ngày 29/11/2026 | [P00 Khởi động](../.github/prompts/haru-00-kickoff.prompt.md) |
+| P01 | pnpm workspace, khung React web và Expo iOS/Android, Supabase local, CI nền | Sẵn sàng bắt đầu | [P01 Nền tảng](../.github/prompts/haru-01-foundation.prompt.md) |
+| P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Chưa triển khai | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
+| P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Chưa triển khai | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
+| P04 | Supabase Auth và đồng bộ tiến độ giữa web/mobile | Theo nhu cầu sau MVP | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
+| P05 | Preview web, build thử nghiệm iOS/Android và kiểm tra thiết bị thật | Chưa triển khai | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
 
-## Quyết định mở
+## Kết quả P00
 
-| Mã | Cần chốt | Mặc định đề xuất | Khi cần câu trả lời |
+- **Người dùng xác nhận:** React JS cho web, React Native cho mobile, PostgreSQL và Supabase. Việc chọn backend được giao cho agent.
+- **Quyết định kỹ thuật:** Vite + React Router cho web, Expo + Expo Router cho mobile, pnpm workspace và Supabase làm backend. [ADR stack](adr/0001-web-stack.md)
+- **Giả định cho triển khai:** Người Việt mới học, bài đầu nhận diện ㅏ, ㅓ, ㅗ, ㅜ, phiên học ngắn, học ngay với tiến độ theo thiết bị. Luồng MVP có trên web responsive, iOS và Android. Chi tiết trong [đặc tả](product.md) và [ma trận nghiệm thu](quality.md).
+- **Bàn giao:** Đã cập nhật đặc tả, kiến trúc, tiêu chí nghiệm thu và prompt. P01 bắt đầu từ hai app shell, cấu hình Supabase local và một lõi dùng chung. Trạng thái này là kết quả lập kế hoạch. Kiểm tra build và thiết bị thuộc P01 trở đi.
+
+## Quyết định cần xác nhận theo thời điểm
+
+| Mã | Cần chốt | Tạm dùng | Hỏi người dùng khi |
 | --- | --- | --- | --- |
-| D01 | Đối tượng và mục tiêu bản đầu | Người Việt mới học, tập trung Hangeul | P00 |
-| D02 | Nội dung đầu tiên, quyền sử dụng audio và người duyệt | Nội dung do Haru soạn; phát audio đã được duyệt quyền | Phạm vi ở P00, xác nhận trước xuất bản P02 |
-| D03 | Phạm vi đa nền tảng | Web responsive, PWA ở P05; app store cần quyết định riêng | P00 |
-| D04 | Tài khoản, đăng nhập và cách mang dữ liệu khách sang tài khoản | Học ngay, lưu theo trình duyệt; đồng bộ tùy nhu cầu | Nhu cầu ở P00, chi tiết trước P04 |
-| D05 | Hosting, ngân sách, tên miền và phạm vi offline | Preview Vercel; cache tài nguyên public đã chọn | Trước P05 |
+| D01 | Lộ trình chi tiết và người duyệt chuyên môn tiếng Hàn | Người Việt mới học, lesson fixture nhận diện ㅏ, ㅓ, ㅗ, ㅜ | Trước khi xuất bản nội dung P02 |
+| D02 | Nguồn audio và quyền phân phối trên cả web/native | Chỉ phát bản ghi đã duyệt, hiển thị trạng thái thiếu audio | Trước khi thêm audio vào bản phát hành |
+| D04 | Thời điểm bật tài khoản, phương thức đăng nhập và việc nhập tiến độ khách | Học ngay, lưu tại thiết bị; nhập tiến độ khi người dùng chọn | Trước P04 |
+| D05 | Hosting, ngân sách, tên miền, tài khoản cửa hàng và phạm vi offline | Preview web và build native nội bộ; đánh giá PWA riêng | Trước P05 |
 
-Khi đã có câu trả lời, ghi lựa chọn và ngày xác nhận vào bảng hoặc ADR liên quan. Nếu quyết định chưa tới hạn, tiếp tục phần có thể làm độc lập. Khi bàn giao, bổ sung cho giai đoạn một dòng gồm tóm tắt file thay đổi hoặc link PR, lệnh đã chạy, thiết bị đã kiểm tra, việc còn lại và giai đoạn được đề xuất tiếp theo.
+Ghi lựa chọn và ngày xác nhận vào bảng hoặc ADR liên quan. Khi bàn giao, bổ sung file hoặc link PR, lệnh đã chạy, thiết bị đã kiểm tra, việc còn lại và giai đoạn tiếp theo.
 
 ## Skills theo đầu việc
 
 | Khi làm việc | Mở skill |
 | --- | --- |
 | Thêm hoặc sửa route, use case, port hoặc adapter | [haru-clean-feature](../.github/skills/haru-clean-feature/SKILL.md) |
-| Soạn, duyệt hoặc tích hợp dữ liệu bài, câu hỏi hoặc audio | [haru-hangeul-content](../.github/skills/haru-hangeul-content/SKILL.md) |
-| Kiểm tra UI responsive, a11y và luồng học | [haru-responsive-qa](../.github/skills/haru-responsive-qa/SKILL.md) |
+| Soạn, duyệt hoặc tích hợp bài, câu hỏi hoặc audio | [haru-hangeul-content](../.github/skills/haru-hangeul-content/SKILL.md) |
+| Kiểm tra web responsive, app native, a11y và luồng học | [haru-responsive-qa](../.github/skills/haru-responsive-qa/SKILL.md) |
 
-GitHub Copilot nhận diện các skill trong `.github/skills` trên bề mặt có hỗ trợ. Với Codex và agent khác, yêu cầu mở file skill được liên kết ở trên nếu môi trường không tự nạp thư mục GitHub. [Cấu hình skills trong GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
+GitHub Copilot nhận diện các skill trong `.github/skills` trên bề mặt có hỗ trợ. Với Codex và agent khác, mở file skill được liên kết ở trên nếu môi trường không tự nạp thư mục GitHub. [Cấu hình skills trong GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)

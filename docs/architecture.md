@@ -1,42 +1,41 @@
 # Clean Architecture cho Haru
 
-Một ứng dụng Next.js, tổ chức theo tính năng. Tách các lớp theo chiều phụ thuộc. Sơ đồ mô tả cấu trúc dự kiến, tạo thư mục khi có code sử dụng.
+Haru có một workspace pnpm với hai ứng dụng và một lõi nghiệp vụ dùng chung. Tạo các thư mục khi giai đoạn có code sử dụng.
 
 ```text
-src/app/                         # Route, layout, composition root, tham số URL
-src/features/learning/
-  domain/                        # HangeulLesson, QuizResult, Progress, quy tắc thuần
-  application/                   # Use case và port đọc nội dung/ghi tiến độ
-  infrastructure/                # Adapter nội dung tĩnh, IndexedDB, Supabase về sau
-  presentation/                  # UI, hook phục vụ tương tác và view model
-src/shared/ui/                   # Component giao diện thực sự được dùng lại
-content/hangeul/                 # Nội dung gốc, manifest và fixture tách riêng
-public/audio/                    # Audio xuất bản có quyền sử dụng
-supabase/                        # Migration và kiểm thử RLS từ P04
+apps/web/                        # React JS + Vite + React Router, giao diện và adapter web
+apps/mobile/                     # React Native + Expo Router, giao diện và adapter native
+packages/learning/
+  src/domain/                    # Bài, kết quả quiz, tiến độ và quy tắc thuần
+  src/application/               # Use case và port đọc bài/ghi tiến độ
+packages/content/                # Schema, catalog nguồn và đầu ra kiểm tra khi build
+supabase/                        # Cấu hình local, migration, kiểm thử RLS và functions khi cần
 ```
 
 ## Chiều phụ thuộc
 
 | Lớp | Phụ thuộc được phép |
 | --- | --- |
-| Domain | TypeScript và quy tắc thuần trong domain. |
-| Application | Domain và các port do application sở hữu. |
-| Infrastructure | Port/domain và SDK cần cho từng adapter. |
-| Presentation | Application, kiểu domain và component UI chung. |
-| Composition root | Khởi tạo adapter phù hợp môi trường, truyền use case cho entry point. |
+| Domain | Kiểu TypeScript và logic thuần. |
+| Application | Domain và port do application sở hữu. |
+| Infrastructure | Port, schema và SDK phù hợp với adapter. |
+| Presentation | Use case được truyền vào, kiểu domain và component UI của nền tảng. |
+| Composition root | Ghép adapter và use case cho từng app tại entry point. |
 
-Thêm quy tắc ESLint về chiều import ở P01. Module server-only đặt ngoài cây import client. IndexedDB chỉ gọi trong browser adapter. Chỉ tách port cho nguồn dữ liệu thực sự phải thay thế hoặc giả lập. Tách DTO, domain model và view model khi hợp đồng có khác biệt.
+Xác minh import boundaries bằng ESLint ở P01. Domain và application độc lập với React, Expo, Supabase và API môi trường. Các app dùng public exports của package chung. Adapter audio dùng API browser trên web và Expo Audio trên mobile. Tạo package chung mới khi có sử dụng thực tế. Secret và code quản trị ở phía backend.
 
-## Điểm vào và luồng dữ liệu
+## Điểm vào và luồng học
 
-- `/` dẫn tới lộ trình và đề xuất bài tiếp tục. `/learn` hiển thị các bài đã xuất bản theo thứ tự. `/learn/hangeul/[slug]` mở nội dung bài. Slug chưa tồn tại hoặc bài nháp trả 404.
-- Server component đọc nội dung đã xác thực và truyền dữ liệu tuần tự hóa cho vùng tương tác cần chạy trên client. Sau hydration, client tải tiến độ khách. Hiển thị trạng thái đang tải để tránh hiện sai nút tiếp tục.
-- Use case `GetLearningPath` sắp bài theo thứ tự đã xuất bản và chọn bài chưa hoàn thành đầu tiên. Khi xong hết, hiển thị trạng thái hoàn thành và đường dẫn ôn lại. Use case `SubmitLessonQuiz` chấm bằng đáp án của phiên bản bài đang mở, trả giải thích, rồi gọi port ghi hoàn thành sau khi đạt. Đáp án MVP được phép có ở client vì đây là tự luyện.
-- `ProgressRepository` đọc danh sách bài đã hoàn thành và ghi hoàn thành theo `lessonId`. Với IndexedDB, dùng transaction và khóa duy nhất theo `lessonId`, giữ lần hoàn thành đầu khi thao tác lặp hoặc nhiều tab. Chỉ xác nhận đã lưu khi transaction thành công. Khi không đọc được dữ liệu, UI vẫn mở bài và thông báo trạng thái lưu chưa xác định.
-- Tiến độ đếm giao giữa ID đã hoàn thành và ID hiện đang xuất bản. Khi catalog rỗng, hiển thị trạng thái chưa có bài. Giữ IDs đã hoàn thành khi đổi slug hoặc đổi thứ tự. Thay đổi lớn về mục tiêu bài cần quyết định về ID và di trú trước khi phát hành.
+- Web dùng `/`, `/learn`, `/learn/hangeul/:slug`. Native có các màn tương ứng với điều hướng Expo Router. Host web chuyển URL SPA hợp lệ về entry point, router hiển thị màn không tìm thấy với slug nháp hoặc không tồn tại.
+- Cả hai app đọc catalog đã qua kiểm tra từ cùng đầu ra published. Adapter giữ draft và fixture ngoài bundle phát hành. Hiển thị trạng thái đang tải tiến độ trước khi chọn hành động **Tiếp tục học**.
+- `GetLearningPath` chọn bài published chưa hoàn thành đầu tiên. `SubmitLessonQuiz` chấm bằng đáp án của phiên bản bài đang mở, trả giải thích rồi gọi port lưu nếu đạt. Đây là quiz tự luyện nên đáp án được đóng gói ở client.
+- `ProgressRepository` đọc và ghi hoàn thành bằng `lessonId`. Adapter web dùng IndexedDB, adapter native dùng Expo SQLite. Dùng khóa duy nhất và transaction để giữ lần hoàn thành đầu khi ghi lặp hoặc đồng thời. Chỉ xác nhận đã lưu sau khi ghi thành công.
+- Tiến độ đếm giao giữa ID đã hoàn thành và bài đang xuất bản. Khi catalog rỗng, hiển thị trạng thái chưa có bài. Đổi slug hoặc thứ tự giữ nguyên ID. Khi sửa mục tiêu học đáng kể, quyết định về ID và di trú trước khi phát hành.
 
-## Tài khoản và PWA được mở theo giai đoạn
+## Supabase và đồng bộ
 
-P04 đặt port mới ở ranh giới cần thiết cho việc đọc/ghi tiến độ theo tài khoản. PostgreSQL dùng khóa `(user_id, lesson_id)`, RLS theo `auth.uid()` và xác minh auth tại server. Import khách hợp nhất các bài đã hoàn thành, giữ lần hoàn thành sớm nhất, idempotent và báo lỗi có thể thử lại. Chỉ hướng dẫn xóa dữ liệu khách sau khi xác nhận đồng bộ thành công. Dữ liệu của phiên đăng nhập phải tách khỏi bộ nhớ khách khi đăng xuất hoặc đổi tài khoản. Chi tiết luồng chọn và dữ liệu thiết bị dùng chung cần được duyệt ở P04.
+P01 thêm cấu hình Supabase local, tài liệu biến môi trường mẫu và quy trình migration. Tại P04, hai client dùng Supabase Auth và Data API với publishable key và JWT của người dùng. PostgreSQL dùng khóa `(user_id, lesson_id)` và RLS theo `auth.uid()` trên bảng được công khai qua API. Bảo vệ quyền đọc/ghi bằng grants và policy. Khóa đặc quyền chỉ có ở backend.
 
-P05 chỉ cache tài nguyên công khai đã chọn và trang fallback, có phiên bản cache và cách cập nhật. Bài chưa lưu cần kết nối. Giới hạn ngoại tuyến cần được xác nhận trước khi hứa trong UI. Trình duyệt vẫn là đường vào khi thiết bị không hỗ trợ cài.
+Import tiến độ khách sau khi người dùng chọn đồng bộ. Lấy hợp các bài đã hoàn thành, giữ thời điểm hợp lệ sớm nhất và đảm bảo retry idempotent bằng một giao dịch PostgreSQL. RPC dùng quyền caller và định danh từ JWT. Giữ dữ liệu khi import lỗi, báo có thể thử lại, và tách cache tài khoản khi đăng xuất hoặc đổi tài khoản. Xác nhận luồng thiết bị dùng chung và phương thức đăng nhập trước P04.
+
+P05 kiểm tra phát hành web và build native. PWA web và cache offline chủ động là lựa chọn riêng. [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)

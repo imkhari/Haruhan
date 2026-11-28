@@ -4,8 +4,8 @@ description: Chốt phạm vi MVP và các quyết định cần thiết để b
 
 # P00 — Khởi động
 
-Đọc [AGENTS.md](../../AGENTS.md), [đặc tả](../../docs/product.md), [UI/UX](../../docs/ux.md), [ADR stack](../../docs/adr/0001-web-stack.md) và [quyết định mở](../../docs/roadmap.md).
+Đọc [AGENTS.md](../../AGENTS.md), [đặc tả](../../docs/product.md), [ADR stack](../../docs/adr/0001-web-stack.md) và [kết quả P00](../../docs/roadmap.md#kết-quả-p00).
 
-Đối chiếu các câu trả lời người dùng đã đưa. Gộp các câu hỏi còn ảnh hưởng P01–P03, ưu tiên đối tượng, đầu ra bài đầu, người duyệt nội dung và ý nghĩa đa nền tảng. Nêu mặc định đề xuất và hệ quả khi chọn phương án khác. Đánh dấu câu có thể trì hoãn đến P04/P05.
+Đối chiếu yêu cầu người dùng với trạng thái hiện tại. Ghi rõ lựa chọn đã xác nhận, quyết định kỹ thuật được giao và giả định có thể đảo ngược. Hỏi các điểm có tác động trực tiếp đến việc bắt đầu P01 nếu chúng chưa đủ rõ. Gắn các câu hỏi về phê duyệt nội dung, tài khoản và phát hành vào giai đoạn sử dụng.
 
-Cập nhật tài liệu bằng quyết định đã xác nhận. Bàn giao phạm vi MVP, mục hoãn và tiêu chí nghiệm thu. Chỉ đánh dấu P00 hoàn tất khi các lựa chọn làm thay đổi MVP đã rõ. Dẫn đến P01.
+Bàn giao phạm vi MVP, tiêu chí nghiệm thu, quyết định mở có thời điểm hỏi và trạng thái P00. Nếu kế hoạch đã có và yêu cầu hiện tại thay đổi một phần, cập nhật đúng tài liệu bị ảnh hưởng. Dẫn đến [P01](haru-01-foundation.prompt.md).
