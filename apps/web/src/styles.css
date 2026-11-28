@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+:root {
+  font-family: 'Noto Sans Variable', system-ui, sans-serif;
+  color: #172822;
+  background: #f8f7f2;
+  --haru-brand: #087553;
+  --haru-brand-dark: #07513c;
+  --haru-surface: #fff;
+  --haru-ink: #172822;
+  --haru-muted: #465b50;
+  --haru-line: #dce4da;
+  --haru-soft: #eaf1e5;
+}
+
+:lang(ko) { font-family: 'Noto Sans KR Variable', system-ui, sans-serif; }
+:focus-visible { outline: 3px solid #1749a1; outline-offset: 4px; }
+.site-width { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--haru-line); }
+.header-inner { display: flex; min-height: 4.75rem; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.wordmark { font-size: 2.25rem; font-weight: 850; letter-spacing: -0.085em; color: var(--haru-brand); line-height: 1; padding-block: 0.25rem 0.45rem; }
+.site-header nav a { min-height: 2.75rem; display: inline-flex; align-items: center; padding-inline: 0.8rem; border-radius: 0.75rem; font-size: 0.925rem; font-weight: 650; white-space: nowrap; }
+.site-header nav a[aria-current='page'], .site-header nav a:hover { background: var(--haru-soft); color: var(--haru-brand-dark); }
+.skip-link { position: fixed; z-index: 5; top: 0.5rem; left: 1rem; padding: 0.75rem 1rem; background: var(--haru-surface); transform: translateY(-180%); }
+.skip-link:focus { transform: translateY(0); }
+.main-content { padding-block: clamp(1.25rem, 4vw, 3rem) 4rem; }
+.main-content:focus { outline: none; }
+
+.hero { overflow: hidden; border-radius: clamp(1rem, 3vw, 1.75rem); background: var(--haru-brand-dark); color: white; display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: 25rem; }
+.hero-copy { z-index: 1; padding: clamp(1.5rem, 5.5vw, 4rem); align-self: center; }
+h1, h2, p { margin: 0; }
+.hero h1 { font-size: clamp(2.75rem, 6.1vw, 5rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1.13; }
+.hero p { margin-top: 1rem; font-size: clamp(1rem, 1.7vw, 1.2rem); color: #e2f2e8; max-width: 28ch; line-height: 1.6; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; border-radius: 0.8rem; padding: 0.7rem 1rem; background: var(--haru-brand); color: white; font-weight: 700; }
+.button:hover { background: var(--haru-brand-dark); }
+.hero .button { margin-top: 1.5rem; background: #e1edb3; color: #163928; }
+.hero .button:hover { background: #f3f9d8; }
+.hero :focus-visible { outline-color: #fff; }
+.hero-art { position: relative; isolation: isolate; overflow: hidden; min-height: 15rem; background: #17664d; }
+.hero-orbit { position: absolute; left: 50%; top: 50%; width: 76%; aspect-ratio: 1; border: 1px solid #9bd2b378; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 2.1rem #9bd2b317, 0 0 0 4.2rem #9bd2b313; }
+.hero-tile { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: clamp(6.25rem, 18vw, 12rem); aspect-ratio: 0.9; border-radius: 15%; font-size: clamp(3rem, 9vw, 6rem); font-weight: 750; line-height: 1; box-shadow: 0 1rem 2rem #072e2b50; }
+.hero-tile-back { transform: translate(-98%, -54%) rotate(-15deg); background: #f7f5e9; color: var(--haru-brand-dark); }
+.hero-tile-front { transform: translate(-12%, -43%) rotate(11deg); background: #dfeead; color: var(--haru-brand-dark); }
+
+.home-lesson { max-width: 46rem; margin: clamp(1.75rem, 4vw, 3rem) auto 0; }
+.home-lesson h2 { margin-bottom: 0.85rem; font-size: 1.45rem; font-weight: 750; letter-spacing: -0.03em; }
+.lesson-card { display: flex; align-items: center; gap: clamp(0.7rem, 2.4vw, 1.2rem); padding: clamp(0.8rem, 2.7vw, 1.2rem); border: 1px solid var(--haru-line); border-radius: 1rem; background: var(--haru-surface); }
+.lesson-card:hover { border-color: var(--haru-brand); }
+.lesson-icon { flex: none; width: 3.25rem; height: 3.25rem; border-radius: 0.75rem; display: grid; place-items: center; background: var(--haru-soft); color: var(--haru-brand-dark); font-size: 1.4rem; font-weight: 700; }
+.lesson-summary { display: grid; gap: 0.2rem; min-width: 0; }
+.lesson-summary strong { font-size: 1.06rem; }
+.lesson-summary > span { color: var(--haru-muted); font-size: 0.94rem; line-height: 1.45; }
+.sample-label { margin-inline-start: auto; color: var(--haru-brand-dark); font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
+.page-content { max-width: 46rem; margin-inline: auto; }
+.page-content h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.18; font-weight: 800; letter-spacing: -0.045em; }
+.page-content > p { margin-top: 0.7rem; color: var(--haru-muted); }
+.page-content > .button, .page-content > .lesson-card, .glyph-grid { margin-top: 1.5rem; }
+.back-link { min-height: 2.75rem; display: inline-flex; align-items: center; margin-bottom: 0.65rem; color: var(--haru-brand-dark); text-decoration: underline; text-underline-offset: 0.18em; }
+.glyph-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.75rem; list-style: none; padding: 0; }
+.glyph-grid li { display: grid; place-items: center; min-height: 6.25rem; background: var(--haru-surface); border: 1px solid var(--haru-line); border-radius: 1rem; font-size: 3rem; color: var(--haru-brand-dark); }
+.page-content > .lesson-note { margin-top: 1.25rem; }
+
+@media (max-width: 42rem) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-art { min-height: 11rem; max-height: 14rem; }
+  .hero-orbit { width: min(70%, 18rem); }
+}

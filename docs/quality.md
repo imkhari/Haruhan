@@ -1,8 +1,8 @@
 # Kiểm thử và nghiệm thu
 
-## Lệnh dự kiến từ P01
+## Kiểm tra workspace và CI
 
-Tạo script workspace cho `pnpm lint`, `pnpm typecheck`, `pnpm test` và `pnpm build` cho web. Ghi lệnh chạy Expo cho iOS/Android, kiểm tra Expo SDK và chạy Supabase local. Commit lockfile và khai báo Node/pnpm. GitHub Actions cài frozen lockfile, chạy lint, typecheck cả workspace, Vitest cho lõi và production build web. Thêm smoke check native theo hạ tầng sẵn có và ghi kết quả simulator/emulator riêng. Bổ sung Playwright từ P03 với browser dependencies và báo cáo khi lỗi.
+Các lệnh local nằm trong [README](../README.md#kiểm-tra-mã-nguồn). [GitHub Actions](../.github/workflows/ci.yml) cài frozen lockfile, chạy lint, typecheck toàn workspace, Vitest, build web, kiểm tra Expo SDK và xuất bundle iOS/Android. Ghi kết quả simulator/emulator riêng. Bổ sung Playwright từ P03 với browser dependencies và báo cáo khi lỗi.
 
 | Giai đoạn | Kiểm tra nghiệm thu |
 | --- | --- |

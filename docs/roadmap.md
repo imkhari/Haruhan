@@ -3,8 +3,8 @@
 | Giai đoạn | Đầu ra | Trạng thái | Prompt |
 | --- | --- | --- | --- |
 | P00 | Phạm vi MVP, stack web/mobile/backend và quyết định theo mốc | Hoàn tất phần lập kế hoạch ngày 29/11/2026 | [P00 Khởi động](../.github/prompts/haru-00-kickoff.prompt.md) |
-| P01 | pnpm workspace, khung React web và Expo iOS/Android, Supabase local, CI nền | Sẵn sàng bắt đầu | [P01 Nền tảng](../.github/prompts/haru-01-foundation.prompt.md) |
-| P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Chưa triển khai | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
+| P01 | pnpm workspace, khung React web và Expo iOS/Android, Supabase local, CI nền | Đã triển khai, còn kiểm tra iOS Simulator và Docker | [P01 Nền tảng](../.github/prompts/haru-01-foundation.prompt.md) |
+| P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Sẵn sàng bắt đầu | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
 | P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Chưa triển khai | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
 | P04 | Supabase Auth và đồng bộ tiến độ giữa web/mobile | Theo nhu cầu sau MVP | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
 | P05 | Preview web, build thử nghiệm iOS/Android và kiểm tra thiết bị thật | Chưa triển khai | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
@@ -15,6 +15,14 @@
 - **Quyết định kỹ thuật:** Vite + React Router cho web, Expo + Expo Router cho mobile, pnpm workspace và Supabase làm backend. [ADR stack](adr/0001-web-stack.md)
 - **Giả định cho triển khai:** Người Việt mới học, bài đầu nhận diện ㅏ, ㅓ, ㅗ, ㅜ, phiên học ngắn, học ngay với tiến độ theo thiết bị. Luồng MVP có trên web responsive, iOS và Android. Chi tiết trong [đặc tả](product.md) và [ma trận nghiệm thu](quality.md).
 - **Bàn giao:** Đã cập nhật đặc tả, kiến trúc, tiêu chí nghiệm thu và prompt. P01 bắt đầu từ hai app shell, cấu hình Supabase local và một lõi dùng chung. Trạng thái này là kết quả lập kế hoạch. Kiểm tra build và thiết bị thuộc P01 trở đi.
+
+## Kết quả P01
+
+- **Workspace:** Node 22.23.3, pnpm 11.25.0, React 19.3.0 và Expo SDK 58. Web và mobile dùng chung package `@haru/learning`. Bài mẫu đánh dấu rõ trên cả hai app.
+- **Đã kiểm tra:** cài từ bản sạch với frozen lockfile, ESLint, TypeScript strict, 2 unit test, Vite production build, tương thích Expo SDK và xuất bundle iOS/Android. Web đã chạy ba màn, route lỗi và kiểm tra bố cục quanh các độ rộng 360, 768 và 1440 px. Android emulator đã chạy trang chủ, lộ trình, bài mẫu, quay lại và đường dẫn bài lỗi.
+- **Supabase local:** bản cấu hình chạy thử với native runtime trong thư mục tạm. PostgreSQL trả phiên bản 17.12 và Auth health trả HTTP 200. Lệnh Docker mặc định chưa chạy được trên máy này vì Docker daemon không sẵn sàng.
+- **Còn kiểm tra:** iOS đã xuất bundle. Máy hiện chỉ có Xcode Command Line Tools nên chưa mở iOS Simulator. Kết quả dùng thiết bị thật thuộc giai đoạn phát hành.
+- **Bàn giao:** [README](../README.md#chạy-local) có lệnh chạy. P02 thay dữ liệu bài mẫu bằng catalog có schema, duyệt nội dung và bổ sung phát âm.
 
 ## Quyết định cần xác nhận theo thời điểm
 

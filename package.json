@@ -1,0 +1,29 @@
+{
+  "name": "haru",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22.22.0 <23" },
+  "scripts": {
+    "dev:web": "pnpm --filter @haru/web dev",
+    "dev:mobile": "pnpm --filter @haru/mobile start",
+    "ios": "pnpm --filter @haru/mobile ios",
+    "android": "pnpm --filter @haru/mobile android",
+    "lint": "eslint apps packages --max-warnings=0",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "build": "pnpm --filter @haru/web build",
+    "check:expo": "pnpm --filter @haru/mobile exec expo install --check",
+    "build:mobile": "pnpm --filter @haru/mobile exec expo export --platform ios --platform android",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "supabase": "3.4.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
