@@ -4,8 +4,8 @@
 | --- | --- | --- | --- |
 | P00 | Phạm vi MVP, stack web/mobile/backend và quyết định theo mốc | Hoàn tất phần lập kế hoạch ngày 29/11/2026 | [P00 Khởi động](../.github/prompts/haru-00-kickoff.prompt.md) |
 | P01 | pnpm workspace, khung React web và Expo iOS/Android, Supabase local, CI nền | Đã triển khai, còn kiểm tra iOS Simulator và Docker | [P01 Nền tảng](../.github/prompts/haru-01-foundation.prompt.md) |
-| P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Sẵn sàng bắt đầu | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
-| P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Chưa triển khai | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
+| P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Đã triển khai, bài đầu chờ duyệt | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
+| P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Sẵn sàng phát triển với bản xem trước | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
 | P04 | Supabase Auth và đồng bộ tiến độ giữa web/mobile | Theo nhu cầu sau MVP | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
 | P05 | Preview web, build thử nghiệm iOS/Android và kiểm tra thiết bị thật | Chưa triển khai | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
 
@@ -24,11 +24,18 @@
 - **Còn kiểm tra:** iOS đã xuất bundle. Máy hiện chỉ có Xcode Command Line Tools nên chưa mở iOS Simulator. Kết quả dùng thiết bị thật thuộc giai đoạn phát hành.
 - **Bàn giao:** [README](../README.md#chạy-local) có lệnh chạy. P02 thay dữ liệu bài mẫu bằng catalog có schema, duyệt nội dung và bổ sung phát âm.
 
+## Kết quả P02
+
+- **Catalog và UI:** schema kiểm tra nguồn, ID, slug, thứ tự, đáp án và credit. Web và Expo có lộ trình, mở theo slug và chọn ký tự để xem ví dụ, phiên âm và mô tả. Bài đầu có hai câu hỏi dữ liệu cho P03.
+- **Audio:** đã tìm và tích hợp âm tiết 아 có ghi công CC BY-SA 4.0 trong bản xem trước. ㅓ có âm thử kỹ thuật, còn ㅗ và ㅜ hiển thị thông báo chưa có bản ghi. Nguồn cho các âm còn thiếu và các điểm cần kiểm tra nằm trong [tài liệu nội dung](content.md).
+- **Đã kiểm tra:** lint, typecheck, 9 unit test, build web và bundle iOS/Android. Web đã thử bàn phím, route lỗi, phát bản ghi, chuyển ký tự/rời màn và thông báo audio lỗi. Android emulator đã thử lộ trình, đổi ký tự, phát âm thử và slug sai. Bản production không chứa ID bài draft hoặc hai audio của bản xem trước.
+- **Còn kiểm tra:** bài và audio chờ xác nhận duyệt trước khi xuất bản. iOS Simulator, VoiceOver và TalkBack còn cần kiểm tra với môi trường phù hợp.
+
 ## Quyết định cần xác nhận theo thời điểm
 
 | Mã | Cần chốt | Tạm dùng | Hỏi người dùng khi |
 | --- | --- | --- | --- |
-| D01 | Lộ trình chi tiết và người duyệt chuyên môn tiếng Hàn | Người Việt mới học, lesson fixture nhận diện ㅏ, ㅓ, ㅗ, ㅜ | Trước khi xuất bản nội dung P02 |
+| D01 | Lộ trình chi tiết và người duyệt chuyên môn tiếng Hàn | Người Việt mới học, lesson fixture nhận diện ㅏ, ㅓ, ㅗ, ㅜ | Khi duyệt và phát hành bài đầu |
 | D02 | Nguồn audio và quyền phân phối trên cả web/native | Chỉ phát bản ghi đã duyệt, hiển thị trạng thái thiếu audio | Trước khi thêm audio vào bản phát hành |
 | D04 | Thời điểm bật tài khoản, phương thức đăng nhập và việc nhập tiến độ khách | Học ngay, lưu tại thiết bị; nhập tiến độ khi người dùng chọn | Trước P04 |
 | D05 | Hosting, ngân sách, tên miền, tài khoản cửa hàng và phạm vi offline | Preview web và build native nội bộ; đánh giá PWA riêng | Trước P05 |

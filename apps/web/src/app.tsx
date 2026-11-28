@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router'
-import { getLessonPreview, introductoryHangeul } from '@haru/learning'
-
-const lessonPath = `/learn/hangeul/${introductoryHangeul.slug}`
+import type { HangeulLesson } from '@haru/learning'
+import { lessonCatalog } from './catalog'
+import { LessonScreen } from './lesson'
 
 function Home() {
+  const firstLesson = lessonCatalog.list()[0]
   return (
     <>
       <section className="hero">
@@ -21,52 +22,48 @@ function Home() {
       </section>
       <section className="home-lesson" aria-labelledby="first-lesson">
         <h2 id="first-lesson">Bài đầu tiên</h2>
-        <LessonCard />
+        {firstLesson ? <LessonCard lesson={firstLesson} /> : <EmptyCatalog />}
       </section>
     </>
   )
 }
 
-function LessonCard() {
+function EmptyCatalog() {
+  return <p className="catalog-empty">Bài Hangeul đầu tiên đang được chuẩn bị.</p>
+}
+
+function LessonCard({ lesson }: { lesson: HangeulLesson }) {
   return (
-    <Link to={lessonPath} className="lesson-card">
+    <Link to={`/learn/hangeul/${lesson.slug}`} className="lesson-card">
       <span className="lesson-icon" lang="ko" aria-hidden="true">한</span>
       <span className="lesson-summary">
-        <strong>{introductoryHangeul.title}</strong>
-        <span>{introductoryHangeul.objective}</span>
+        <strong>{lesson.titleVi}</strong>
+        <span>{lesson.objectiveVi}</span>
       </span>
-      <span className="sample-label">Bài mẫu</span>
+      {lesson.status === 'draft' && <span className="sample-label">Bản xem trước</span>}
     </Link>
   )
 }
 
 function LearningPath() {
+  const lessons = lessonCatalog.list()
   return (
     <section className="page-content">
       <h1>Lộ trình Hangeul</h1>
       <p>Bắt đầu nhận diện chữ Hàn, từng nhóm ký tự một.</p>
-      <LessonCard />
+      {lessons.length ? (
+        <ol className="catalog-list">
+          {lessons.map((lesson) => <li key={lesson.id}><LessonCard lesson={lesson} /></li>)}
+        </ol>
+      ) : <EmptyCatalog />}
     </section>
   )
 }
 
 function Lesson() {
   const { slug } = useParams()
-  const lesson = slug ? getLessonPreview(slug) : undefined
-
-  if (!lesson) return <NotFound />
-
-  return (
-    <section className="page-content">
-      <Link className="back-link" to="/learn">Về lộ trình</Link>
-      <h1>{lesson.title}</h1>
-      <p>{lesson.objective}</p>
-      <ul className="glyph-grid" aria-label="Nguyên âm trong bài mẫu">
-        {lesson.glyphs.map((glyph) => <li key={glyph} lang="ko">{glyph}</li>)}
-      </ul>
-      <p className="lesson-note">Đây là bài mẫu. Nội dung học và phần nghe đang được chuẩn bị.</p>
-    </section>
-  )
+  const lesson = slug ? lessonCatalog.findBySlug(slug) : undefined
+  return lesson ? <LessonScreen key={lesson.id} lesson={lesson} /> : <NotFound />
 }
 
 function NotFound() {

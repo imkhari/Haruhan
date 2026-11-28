@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "main": "expo-router/entry",
   "scripts": {
-    "start": "expo start",
-    "ios": "expo start --ios",
-    "android": "expo start --android",
+    "start": "pnpm --filter @haru/content generate && expo start",
+    "ios": "pnpm --filter @haru/content generate && expo start --ios",
+    "android": "pnpm --filter @haru/content generate && expo start --android",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -20,7 +20,9 @@
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-screens": "~4.30.1"
+    "react-native-screens": "~4.30.1",
+    "@haru/content": "workspace:*",
+    "expo-audio": "~58.0.12"
   },
   "devDependencies": {
     "@types/react": "~19.3.0"

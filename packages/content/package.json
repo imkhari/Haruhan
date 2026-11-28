@@ -1,0 +1,20 @@
+{
+  "name": "@haru/content",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/entry.d.ts",
+      "default": "./generated/published/web.ts"
+    }
+  },
+  "scripts": {
+    "generate": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/generate.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@haru/learning": "workspace:*",
+    "zod": "4.4.3"
+  }
+}

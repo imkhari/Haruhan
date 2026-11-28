@@ -1,0 +1,16 @@
+{
+  "lessonId": "hangeul-basic-vowels",
+  "audioByCharacter": {
+    "eo": { "src": "haru-test-tone.wav", "creditId": "haru-test-tone" }
+  },
+  "credits": [
+    {
+      "id": "haru-test-tone",
+      "author": "Haru",
+      "sourceUrl": "https://github.com/imkhari/Haruhan/tree/main/packages/content/fixtures",
+      "license": "Âm thử tạo cho Haru",
+      "testOnly": true,
+      "changes": "Tín hiệu tổng hợp dùng để kiểm tra chức năng phát audio."
+    }
+  ]
+}

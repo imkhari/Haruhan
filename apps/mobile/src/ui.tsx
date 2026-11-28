@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react'
 import { Link } from 'expo-router'
 import type { Href } from 'expo-router'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { introductoryHangeul } from '@haru/learning'
+import type { HangeulLesson } from '@haru/learning'
 
 export const colors = {
   background: '#F8F7F2',
@@ -14,11 +14,6 @@ export const colors = {
   soft: '#EAF1E5',
   line: '#DCE4DA',
   accent: '#E1EDB3',
-} as const
-
-export const lessonHref = {
-  pathname: '/learn/hangeul/[slug]',
-  params: { slug: introductoryHangeul.slug },
 } as const
 
 export function Screen({ children }: PropsWithChildren) {
@@ -35,21 +30,22 @@ export function PrimaryLink({ href, label, accent = false }: { href: Href; label
   )
 }
 
-export function LessonCard() {
+export function LessonCard({ lesson }: { lesson: HangeulLesson }) {
+  const href = { pathname: '/learn/hangeul/[slug]', params: { slug: lesson.slug } } as const
   return (
-    <Link href={lessonHref} asChild>
+    <Link href={href} asChild>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={`${introductoryHangeul.title}. ${introductoryHangeul.objective} Bài mẫu.`}
+        accessibilityLabel={`${lesson.titleVi}. ${lesson.objectiveVi}${lesson.status === 'draft' ? ' Bản xem trước.' : ''}`}
         style={styles.lessonCard}
       >
         <View style={styles.lessonIcon} accessible={false}>
           <Text style={styles.lessonIconText}>한</Text>
         </View>
         <View style={styles.lessonCopy}>
-          <Text style={styles.lessonTitle}>{introductoryHangeul.title}</Text>
-          <Text style={styles.body}>{introductoryHangeul.objective}</Text>
-          <Text style={styles.sample}>Bài mẫu</Text>
+          <Text style={styles.lessonTitle}>{lesson.titleVi}</Text>
+          <Text style={styles.body}>{lesson.objectiveVi}</Text>
+          {lesson.status === 'draft' && <Text style={styles.sample}>Bản xem trước</Text>}
         </View>
       </Pressable>
     </Link>
@@ -72,6 +68,7 @@ export const styles = StyleSheet.create({
   title: { color: colors.ink, fontSize: 32, fontWeight: '800', letterSpacing: -0.9 },
   subtitle: { color: colors.ink, fontSize: 21, fontWeight: '700' },
   body: { color: colors.muted, fontSize: 16, lineHeight: 24 },
+  textLink: { color: colors.brandDark, textDecorationLine: "underline" },
   button: { alignSelf: 'flex-start', justifyContent: 'center', minHeight: 48, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12, backgroundColor: colors.brand },
   buttonText: { color: colors.surface, fontSize: 16, fontWeight: '700' },
   accentButton: { backgroundColor: colors.accent },

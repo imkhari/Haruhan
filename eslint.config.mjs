@@ -11,7 +11,7 @@ const workspaceSource = {
 }
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/.expo/**', '**/expo-env.d.ts', '**/node_modules/**'] },
+  { ignores: ['**/dist/**', '**/.expo/**', '**/expo-env.d.ts', '**/node_modules/**', 'packages/content/generated/**'] },
   {
     files: ['apps/**/*.{ts,tsx}', 'packages/**/*.{ts,tsx}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

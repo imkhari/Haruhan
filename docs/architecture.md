@@ -27,7 +27,7 @@ Xác minh import boundaries bằng ESLint ở P01. Domain và application độc
 ## Điểm vào và luồng học
 
 - Web dùng `/`, `/learn`, `/learn/hangeul/:slug`. Native có các màn tương ứng với điều hướng Expo Router. Host web chuyển URL SPA hợp lệ về entry point, router hiển thị màn không tìm thấy với slug nháp hoặc không tồn tại.
-- Cả hai app đọc catalog đã qua kiểm tra từ cùng đầu ra published. Adapter giữ draft và fixture ngoài bundle phát hành. Hiển thị trạng thái đang tải tiến độ trước khi chọn hành động **Tiếp tục học**.
+- Cả hai app dùng catalog được tạo từ dữ liệu Zod đã kiểm tra. Vite và Metro chọn entry theo chế độ chạy. Entry production chỉ import bài published và audio tương ứng. Entry dev thêm bài draft được chỉ định cho xem trước local. Hiển thị trạng thái đang tải tiến độ trước khi chọn hành động **Tiếp tục học**.
 - `GetLearningPath` chọn bài published chưa hoàn thành đầu tiên. `SubmitLessonQuiz` chấm bằng đáp án của phiên bản bài đang mở, trả giải thích rồi gọi port lưu nếu đạt. Đây là quiz tự luyện nên đáp án được đóng gói ở client.
 - `ProgressRepository` đọc và ghi hoàn thành bằng `lessonId`. Adapter web dùng IndexedDB, adapter native dùng Expo SQLite. Dùng khóa duy nhất và transaction để giữ lần hoàn thành đầu khi ghi lặp hoặc đồng thời. Chỉ xác nhận đã lưu sau khi ghi thành công.
 - Tiến độ đếm giao giữa ID đã hoàn thành và bài đang xuất bản. Khi catalog rỗng, hiển thị trạng thái chưa có bài. Đổi slug hoặc thứ tự giữ nguyên ID. Khi sửa mục tiêu học đáng kể, quyết định về ID và di trú trước khi phát hành.

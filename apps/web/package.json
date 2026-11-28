@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "dev": "pnpm --filter @haru/content generate && vite",
+    "build": "pnpm --filter @haru/content generate && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },
@@ -14,7 +14,8 @@
     "@haru/learning": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-router": "8.5.3"
+    "react-router": "8.5.3",
+    "@haru/content": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",

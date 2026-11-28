@@ -1,0 +1,46 @@
+{
+  "lessons": [
+    {
+      "id": "hangeul-basic-vowels",
+      "slug": "nguyen-am-co-ban",
+      "schemaVersion": 1,
+      "contentVersion": 1,
+      "order": 1,
+      "status": "draft",
+      "titleVi": "Nguyên âm cơ bản",
+      "objectiveVi": "Nhận diện ㅏ, ㅓ, ㅗ và ㅜ dựa vào hướng của nét ngắn.",
+      "characters": [
+        { "id": "a", "glyph": "ㅏ", "kind": "vowel", "descriptionVi": "Nét dài đứng, nét ngắn hướng sang phải.", "romanization": "a", "example": "아", "audio": { "src": "ko-a.mp3", "creditId": "commons-ko-a" } },
+        { "id": "eo", "glyph": "ㅓ", "kind": "vowel", "descriptionVi": "Nét dài đứng, nét ngắn hướng sang trái.", "romanization": "eo", "example": "어" },
+        { "id": "o", "glyph": "ㅗ", "kind": "vowel", "descriptionVi": "Nét dài ngang, nét ngắn hướng lên trên.", "romanization": "o", "example": "오" },
+        { "id": "u", "glyph": "ㅜ", "kind": "vowel", "descriptionVi": "Nét dài ngang, nét ngắn hướng xuống dưới.", "romanization": "u", "example": "우" }
+      ],
+      "questions": [
+        {
+          "id": "short-stroke-right",
+          "promptVi": "Ký tự nào có nét ngắn hướng sang phải?",
+          "options": [{ "id": "option-a", "characterId": "a" }, { "id": "option-eo", "characterId": "eo" }],
+          "correctOptionId": "option-a",
+          "explanationVi": "Nét ngắn của ㅏ hướng sang phải, còn của ㅓ hướng sang trái."
+        },
+        {
+          "id": "short-stroke-down",
+          "promptVi": "Ký tự nào có nét ngắn hướng xuống dưới?",
+          "options": [{ "id": "option-o", "characterId": "o" }, { "id": "option-u", "characterId": "u" }],
+          "correctOptionId": "option-u",
+          "explanationVi": "Nét ngắn của ㅜ hướng xuống dưới, còn của ㅗ hướng lên trên."
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "id": "commons-ko-a",
+      "author": "HappyMidnight",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EC%95%84.ogg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bản chuyển mã MP3 của Wikimedia Commons. Nội dung bản ghi giữ nguyên."
+    }
+  ]
+}

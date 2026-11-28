@@ -1,7 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native'
+import { lessonCatalog } from '../src/catalog'
 import { colors, LessonCard, PrimaryLink, Screen, styles } from '../src/ui'
 
 export default function Home() {
+  const firstLesson = lessonCatalog.list()[0]
   return (
     <Screen>
       <View style={hero.panel}>
@@ -14,7 +16,7 @@ export default function Home() {
         </View>
       </View>
       <Text accessibilityRole="header" style={styles.subtitle}>Bài đầu tiên</Text>
-      <LessonCard />
+      {firstLesson ? <LessonCard lesson={firstLesson} /> : <Text style={styles.body}>Bài Hangeul đầu tiên đang được chuẩn bị.</Text>}
     </Screen>
   )
 }

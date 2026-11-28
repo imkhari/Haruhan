@@ -4,7 +4,7 @@
 
 Haru là ứng dụng học tiếng Hàn trên web, iOS và Android hướng tới người Việt. Mục tiêu bản đầu là giúp người mới học một bài Hangeul ngắn, nghe chữ, tự kiểm tra và quay lại đúng bài đang học.
 
-P01 có khung trang chủ, lộ trình và bài Hangeul mẫu trên web và mobile. Trạng thái kiểm thử và việc còn lại nằm trong [lộ trình](docs/roadmap.md).
+P02 có lộ trình và màn tra bốn nguyên âm Hangeul trên web và mobile. Bài đầu hiện có trong bản xem trước để duyệt nội dung. Trạng thái kiểm thử và việc còn lại nằm trong [lộ trình](docs/roadmap.md).
 
 ## Bắt đầu
 
@@ -31,7 +31,7 @@ pnpm install --frozen-lockfile
 pnpm dev:web
 ```
 
-Web mặc định ở `http://localhost:5173`. Mở trực tiếp `/learn/hangeul/nguyen-am-co-ban` để xem bài mẫu. Host bản production cần SPA fallback để các URL này mở trực tiếp được.
+Web mặc định ở `http://localhost:5173`. Mở trực tiếp `/learn/hangeul/nguyen-am-co-ban` để xem bài Hangeul đang chờ duyệt. Host bản production cần SPA fallback để các URL này mở trực tiếp được.
 
 ```sh
 pnpm dev:mobile
@@ -40,6 +40,10 @@ pnpm ios
 ```
 
 Chọn một lệnh Expo theo thiết bị. Android emulator cần Android Studio/SDK, iOS Simulator cần Xcode đầy đủ. Dùng bản Expo Go tương thích SDK 58 hoặc development build. Hai app chạy được khi không cấu hình Supabase. [Expo Go](https://expo.dev/go)
+
+## Nội dung Hangeul
+
+`pnpm content:build` kiểm tra catalog và file audio. Chạy dev web hoặc mobile để xem bản nháp bốn nguyên âm. Bản production chỉ đóng gói bài published. [Hợp đồng dữ liệu, nguồn và quy trình duyệt](docs/content.md)
 
 ## Supabase local
 
