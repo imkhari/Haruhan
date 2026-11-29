@@ -73,7 +73,10 @@ export function Pronunciation({ asset, credit, glyph }: { asset: number; credit:
       current.current = { player, unsubscribe: () => {} }
       const events = player.addListener('playbackStatusUpdate', (status) => {
         if (current.current?.player !== player) return
-        if (status.error) setPlayback('error')
+        if (status.error) {
+          release()
+          setPlayback('error')
+        }
         else if (status.didJustFinish) stop()
         else if (status.playing) setPlayback('playing')
         else if (status.isBuffering) setPlayback('loading')

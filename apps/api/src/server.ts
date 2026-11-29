@@ -1,5 +1,5 @@
 import { Pool } from 'pg'
-import { createApiServer } from './app'
+import { createApiServer, purgeExpiredSessions } from './app'
 import { loadApiConfig, loadLocalEnvFile } from './config'
 
 loadLocalEnvFile()
@@ -10,9 +10,17 @@ const server = createApiServer({
   pool,
   authSecret: config.authSecret,
   corsOrigins: config.corsOrigins,
+  enableLogging: true,
+  allowClientTimestamp: false,
 })
 
+const sessionCleanupTimer = setInterval(() => {
+  void purgeExpiredSessions(pool).catch(() => {})
+}, 60 * 60 * 1000)
+sessionCleanupTimer.unref()
+
 const shutdown = async () => {
+  clearInterval(sessionCleanupTimer)
   await server.close().catch(() => {})
   await pool.end().catch(() => {})
   process.exit(0)
