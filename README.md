@@ -19,7 +19,7 @@ Học tiếng Hàn từng ngày, bắt đầu từ bảng chữ cái Hangeul.<br
 
 - **Lộ trình Hangeul** gồm bảy bài tiếng Việt, từ nguyên âm và phụ âm đến ghép âm tiết, patchim và quy tắc phát âm.
 - **Bảng chữ cái tương tác** cho phép khám phá 21 nguyên âm và 19 phụ âm đầu, xem ví dụ ghép chữ và nghe các mẫu có bản ghi.
-- **Giáo trình Sơ cấp & Ngữ pháp (`/textbook`, `/grammar`)** gồm 6 khung quyển trình độ với Bài 1–3 Quyển 1 (Sơ cấp 1): flashcard lật thẻ (`Đã thuộc` / `Chưa thuộc`), trắc nghiệm, gõ Hangul, luyện nghe, công thức ngữ pháp và nút đồng bộ cả bài sang `/review`.
+- **Giáo trình Sơ cấp & Ngữ pháp (`/textbook`, `/grammar`)** gồm 6 khung quyển trình độ và 15 bài Quyển 1 (Sơ cấp 1): flashcard lật thẻ (`Đã thuộc` / `Chưa thuộc`), trắc nghiệm, gõ Hangul, luyện nghe, công thức ngữ pháp và nút đồng bộ cả bài sang `/review`. Từ vựng và ngữ pháp dựa trên các trang nội dung cơ bản của sách; các phần nghe, nói, đọc, viết và văn hóa của sách chưa được số hóa đầy đủ.
 - **Từ vựng TOPIK I & Ôn tập** giúp học từ vựng theo chủ đề (`Chào hỏi`, `Số đếm`, `Đời sống`) có phát âm và ôn tập ngắt quãng (`1 / 3 / 7 / 14 ngày`) lưu trực tiếp trên PostgreSQL.
 - **Luyện tập và theo dõi tiến độ** qua quiz có giải thích từng câu. Bạn có thể học bằng phiên khách rồi nâng cấp lên tài khoản email để đồng bộ giữa các thiết bị.
 - **Cài đặt học tập** cho phép đổi tốc độ phát, ẩn phiên âm Latin và tăng cỡ chữ Hàn.

@@ -269,6 +269,244 @@
             "src": "ko-yuna-tb-sc1-b1-nara.m4a",
             "creditId": "macos-yuna-tts"
           }
+        },
+        {
+          "id": "sc1-b1-extra-13",
+          "unitId": "so-cap-1-bai-1",
+          "order": 13,
+          "korean": "말레이시아",
+          "meaningVi": "Malaysia",
+          "partOfSpeech": "noun",
+          "exampleKo": "“말레이시아”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “말레이시아” (Malaysia).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-14",
+          "unitId": "so-cap-1-bai-1",
+          "order": 14,
+          "korean": "중국",
+          "meaningVi": "Trung Quốc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“중국”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “중국” (Trung Quốc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-15",
+          "unitId": "so-cap-1-bai-1",
+          "order": 15,
+          "korean": "태국",
+          "meaningVi": "Thái Lan",
+          "partOfSpeech": "noun",
+          "exampleKo": "“태국”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “태국” (Thái Lan).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-16",
+          "unitId": "so-cap-1-bai-1",
+          "order": 16,
+          "korean": "호주",
+          "meaningVi": "Úc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“호주”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “호주” (Úc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-17",
+          "unitId": "so-cap-1-bai-1",
+          "order": 17,
+          "korean": "몽골",
+          "meaningVi": "Mông Cổ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“몽골”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “몽골” (Mông Cổ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-18",
+          "unitId": "so-cap-1-bai-1",
+          "order": 18,
+          "korean": "인도네시아",
+          "meaningVi": "Indonesia",
+          "partOfSpeech": "noun",
+          "exampleKo": "“인도네시아”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “인도네시아” (Indonesia).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-19",
+          "unitId": "so-cap-1-bai-1",
+          "order": 19,
+          "korean": "필리핀",
+          "meaningVi": "Philippines",
+          "partOfSpeech": "noun",
+          "exampleKo": "“필리핀”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “필리핀” (Philippines).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-20",
+          "unitId": "so-cap-1-bai-1",
+          "order": 20,
+          "korean": "인도",
+          "meaningVi": "Ấn Độ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“인도”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “인도” (Ấn Độ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-21",
+          "unitId": "so-cap-1-bai-1",
+          "order": 21,
+          "korean": "영국",
+          "meaningVi": "Anh",
+          "partOfSpeech": "noun",
+          "exampleKo": "“영국”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “영국” (Anh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-22",
+          "unitId": "so-cap-1-bai-1",
+          "order": 22,
+          "korean": "독일",
+          "meaningVi": "Đức",
+          "partOfSpeech": "noun",
+          "exampleKo": "“독일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “독일” (Đức).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-23",
+          "unitId": "so-cap-1-bai-1",
+          "order": 23,
+          "korean": "프랑스",
+          "meaningVi": "Pháp",
+          "partOfSpeech": "noun",
+          "exampleKo": "“프랑스”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “프랑스” (Pháp).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-23.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-24",
+          "unitId": "so-cap-1-bai-1",
+          "order": 24,
+          "korean": "러시아",
+          "meaningVi": "Nga",
+          "partOfSpeech": "noun",
+          "exampleKo": "“러시아”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “러시아” (Nga).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-24.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-25",
+          "unitId": "so-cap-1-bai-1",
+          "order": 25,
+          "korean": "은행원",
+          "meaningVi": "nhân viên ngân hàng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“은행원”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “은행원” (nhân viên ngân hàng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-25.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-26",
+          "unitId": "so-cap-1-bai-1",
+          "order": 26,
+          "korean": "공무원",
+          "meaningVi": "công chức",
+          "partOfSpeech": "noun",
+          "exampleKo": "“공무원”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “공무원” (công chức).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-26.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-27",
+          "unitId": "so-cap-1-bai-1",
+          "order": 27,
+          "korean": "주부",
+          "meaningVi": "người nội trợ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“주부”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “주부” (người nội trợ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-27.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-28",
+          "unitId": "so-cap-1-bai-1",
+          "order": 28,
+          "korean": "약사",
+          "meaningVi": "dược sĩ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“약사”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “약사” (dược sĩ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-28.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-extra-29",
+          "unitId": "so-cap-1-bai-1",
+          "order": 29,
+          "korean": "운전기사",
+          "meaningVi": "tài xế",
+          "partOfSpeech": "noun",
+          "exampleKo": "“운전기사”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “운전기사” (tài xế).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-extra-29.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         }
       ],
       "grammar": [
@@ -517,6 +755,314 @@
             "src": "ko-yuna-tb-sc1-b2-jeonhwa.m4a",
             "creditId": "macos-yuna-tts"
           }
+        },
+        {
+          "id": "sc1-b2-extra-13",
+          "unitId": "so-cap-1-bai-2",
+          "order": 13,
+          "korean": "호텔",
+          "meaningVi": "khách sạn",
+          "partOfSpeech": "noun",
+          "exampleKo": "“호텔”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “호텔” (khách sạn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-14",
+          "unitId": "so-cap-1-bai-2",
+          "order": 14,
+          "korean": "극장",
+          "meaningVi": "rạp hát, rạp phim",
+          "partOfSpeech": "noun",
+          "exampleKo": "“극장”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “극장” (rạp hát, rạp phim).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-15",
+          "unitId": "so-cap-1-bai-2",
+          "order": 15,
+          "korean": "우체국",
+          "meaningVi": "bưu điện",
+          "partOfSpeech": "noun",
+          "exampleKo": "“우체국”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “우체국” (bưu điện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-16",
+          "unitId": "so-cap-1-bai-2",
+          "order": 16,
+          "korean": "병원",
+          "meaningVi": "bệnh viện",
+          "partOfSpeech": "noun",
+          "exampleKo": "“병원”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “병원” (bệnh viện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-17",
+          "unitId": "so-cap-1-bai-2",
+          "order": 17,
+          "korean": "은행",
+          "meaningVi": "ngân hàng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“은행”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “은행” (ngân hàng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-18",
+          "unitId": "so-cap-1-bai-2",
+          "order": 18,
+          "korean": "백화점",
+          "meaningVi": "cửa hàng bách hóa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“백화점”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “백화점” (cửa hàng bách hóa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-19",
+          "unitId": "so-cap-1-bai-2",
+          "order": 19,
+          "korean": "약국",
+          "meaningVi": "hiệu thuốc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“약국”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “약국” (hiệu thuốc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-20",
+          "unitId": "so-cap-1-bai-2",
+          "order": 20,
+          "korean": "가게",
+          "meaningVi": "cửa hàng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“가게”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “가게” (cửa hàng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-21",
+          "unitId": "so-cap-1-bai-2",
+          "order": 21,
+          "korean": "사무실",
+          "meaningVi": "văn phòng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“사무실”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “사무실” (văn phòng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-22",
+          "unitId": "so-cap-1-bai-2",
+          "order": 22,
+          "korean": "강의실",
+          "meaningVi": "phòng học, giảng đường",
+          "partOfSpeech": "noun",
+          "exampleKo": "“강의실”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “강의실” (phòng học, giảng đường).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-23",
+          "unitId": "so-cap-1-bai-2",
+          "order": 23,
+          "korean": "화장실",
+          "meaningVi": "nhà vệ sinh",
+          "partOfSpeech": "noun",
+          "exampleKo": "“화장실”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “화장실” (nhà vệ sinh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-23.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-24",
+          "unitId": "so-cap-1-bai-2",
+          "order": 24,
+          "korean": "운동장",
+          "meaningVi": "sân vận động",
+          "partOfSpeech": "noun",
+          "exampleKo": "“운동장”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “운동장” (sân vận động).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-24.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-25",
+          "unitId": "so-cap-1-bai-2",
+          "order": 25,
+          "korean": "서점",
+          "meaningVi": "hiệu sách",
+          "partOfSpeech": "noun",
+          "exampleKo": "“서점”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “서점” (hiệu sách).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-25.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-26",
+          "unitId": "so-cap-1-bai-2",
+          "order": 26,
+          "korean": "칠판",
+          "meaningVi": "bảng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“칠판”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “칠판” (bảng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-26.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-27",
+          "unitId": "so-cap-1-bai-2",
+          "order": 27,
+          "korean": "문",
+          "meaningVi": "cửa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“문”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “문” (cửa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-27.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-28",
+          "unitId": "so-cap-1-bai-2",
+          "order": 28,
+          "korean": "창문",
+          "meaningVi": "cửa sổ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“창문”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “창문” (cửa sổ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-28.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-29",
+          "unitId": "so-cap-1-bai-2",
+          "order": 29,
+          "korean": "시계",
+          "meaningVi": "đồng hồ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“시계”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “시계” (đồng hồ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-29.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-30",
+          "unitId": "so-cap-1-bai-2",
+          "order": 30,
+          "korean": "사진",
+          "meaningVi": "ảnh",
+          "partOfSpeech": "noun",
+          "exampleKo": "“사진”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “사진” (ảnh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-30.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-31",
+          "unitId": "so-cap-1-bai-2",
+          "order": 31,
+          "korean": "지우개",
+          "meaningVi": "cục tẩy",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지우개”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지우개” (cục tẩy).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-31.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-32",
+          "unitId": "so-cap-1-bai-2",
+          "order": 32,
+          "korean": "지도",
+          "meaningVi": "bản đồ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지도”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지도” (bản đồ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-32.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-33",
+          "unitId": "so-cap-1-bai-2",
+          "order": 33,
+          "korean": "펜",
+          "meaningVi": "bút",
+          "partOfSpeech": "noun",
+          "exampleKo": "“펜”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “펜” (bút).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-33.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-extra-34",
+          "unitId": "so-cap-1-bai-2",
+          "order": 34,
+          "korean": "필통",
+          "meaningVi": "hộp bút",
+          "partOfSpeech": "noun",
+          "exampleKo": "“필통”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “필통” (hộp bút).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-extra-34.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         }
       ],
       "grammar": [
@@ -557,6 +1103,48 @@
               "korean": "도서관에 식당이 없어요.",
               "romanization": "do-seo-gwan-e sik-dang-i eop-seo-yo.",
               "vietnamese": "Trong thư viện không có nhà ăn."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b2-extra-g3",
+          "unitId": "so-cap-1-bai-2",
+          "order": 3,
+          "pattern": "여기 / 거기 / 저기",
+          "titleVi": "Đại từ chỉ nơi chốn",
+          "explanationVi": "여기 chỉ nơi gần người nói, 거기 chỉ nơi gần người nghe, 저기 chỉ nơi xa cả hai.",
+          "examples": [
+            {
+              "korean": "여기는 도서관입니다.",
+              "vietnamese": "Đây là thư viện."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b2-extra-g4",
+          "unitId": "so-cap-1-bai-2",
+          "order": 4,
+          "pattern": "이것 / 그것 / 저것",
+          "titleVi": "Đại từ chỉ đồ vật",
+          "explanationVi": "Dùng 이것 cho vật gần người nói, 그것 cho vật gần người nghe và 저것 cho vật xa cả hai.",
+          "examples": [
+            {
+              "korean": "이것은 책입니다.",
+              "vietnamese": "Đây là quyển sách."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b2-extra-g5",
+          "unitId": "so-cap-1-bai-2",
+          "order": 5,
+          "pattern": "N + 이/가 아닙니다",
+          "titleVi": "Phủ định danh từ",
+          "explanationVi": "Gắn 이 sau danh từ có patchim và 가 sau danh từ không có patchim, rồi dùng 아닙니다.",
+          "examples": [
+            {
+              "korean": "저는 선생님이 아닙니다.",
+              "vietnamese": "Tôi không phải giáo viên."
             }
           ]
         }
@@ -756,6 +1344,342 @@
             "src": "ko-yuna-tb-sc1-b3-jakda.m4a",
             "creditId": "macos-yuna-tts"
           }
+        },
+        {
+          "id": "sc1-b3-extra-13",
+          "unitId": "so-cap-1-bai-3",
+          "order": 13,
+          "korean": "이야기하다",
+          "meaningVi": "nói chuyện",
+          "partOfSpeech": "verb",
+          "exampleKo": "“이야기하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “이야기하다” (nói chuyện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-14",
+          "unitId": "so-cap-1-bai-3",
+          "order": 14,
+          "korean": "듣다",
+          "meaningVi": "nghe",
+          "partOfSpeech": "verb",
+          "exampleKo": "“듣다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “듣다” (nghe).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-15",
+          "unitId": "so-cap-1-bai-3",
+          "order": 15,
+          "korean": "보다",
+          "meaningVi": "xem, nhìn",
+          "partOfSpeech": "verb",
+          "exampleKo": "“보다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “보다” (xem, nhìn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-16",
+          "unitId": "so-cap-1-bai-3",
+          "order": 16,
+          "korean": "운동하다",
+          "meaningVi": "tập thể dục",
+          "partOfSpeech": "verb",
+          "exampleKo": "“운동하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “운동하다” (tập thể dục).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-17",
+          "unitId": "so-cap-1-bai-3",
+          "order": 17,
+          "korean": "쉬다",
+          "meaningVi": "nghỉ ngơi",
+          "partOfSpeech": "verb",
+          "exampleKo": "“쉬다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “쉬다” (nghỉ ngơi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-18",
+          "unitId": "so-cap-1-bai-3",
+          "order": 18,
+          "korean": "만나다",
+          "meaningVi": "gặp",
+          "partOfSpeech": "verb",
+          "exampleKo": "“만나다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “만나다” (gặp).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-19",
+          "unitId": "so-cap-1-bai-3",
+          "order": 19,
+          "korean": "사다",
+          "meaningVi": "mua",
+          "partOfSpeech": "verb",
+          "exampleKo": "“사다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “사다” (mua).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-20",
+          "unitId": "so-cap-1-bai-3",
+          "order": 20,
+          "korean": "좋아하다",
+          "meaningVi": "thích",
+          "partOfSpeech": "verb",
+          "exampleKo": "“좋아하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “좋아하다” (thích).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-21",
+          "unitId": "so-cap-1-bai-3",
+          "order": 21,
+          "korean": "많다",
+          "meaningVi": "nhiều",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“많다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “많다” (nhiều).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-22",
+          "unitId": "so-cap-1-bai-3",
+          "order": 22,
+          "korean": "적다",
+          "meaningVi": "ít",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“적다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “적다” (ít).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-23",
+          "unitId": "so-cap-1-bai-3",
+          "order": 23,
+          "korean": "나쁘다",
+          "meaningVi": "xấu, tệ",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“나쁘다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “나쁘다” (xấu, tệ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-23.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-24",
+          "unitId": "so-cap-1-bai-3",
+          "order": 24,
+          "korean": "재미있다",
+          "meaningVi": "thú vị",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“재미있다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “재미있다” (thú vị).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-24.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-25",
+          "unitId": "so-cap-1-bai-3",
+          "order": 25,
+          "korean": "재미없다",
+          "meaningVi": "không thú vị",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“재미없다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “재미없다” (không thú vị).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-25.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-26",
+          "unitId": "so-cap-1-bai-3",
+          "order": 26,
+          "korean": "커피",
+          "meaningVi": "cà phê",
+          "partOfSpeech": "noun",
+          "exampleKo": "“커피”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “커피” (cà phê).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-26.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-27",
+          "unitId": "so-cap-1-bai-3",
+          "order": 27,
+          "korean": "영화",
+          "meaningVi": "phim",
+          "partOfSpeech": "noun",
+          "exampleKo": "“영화”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “영화” (phim).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-27.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-28",
+          "unitId": "so-cap-1-bai-3",
+          "order": 28,
+          "korean": "음악",
+          "meaningVi": "âm nhạc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“음악”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “음악” (âm nhạc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-28.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-29",
+          "unitId": "so-cap-1-bai-3",
+          "order": 29,
+          "korean": "빵",
+          "meaningVi": "bánh mì",
+          "partOfSpeech": "noun",
+          "exampleKo": "“빵”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “빵” (bánh mì).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-29.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-30",
+          "unitId": "so-cap-1-bai-3",
+          "order": 30,
+          "korean": "신문",
+          "meaningVi": "báo",
+          "partOfSpeech": "noun",
+          "exampleKo": "“신문”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “신문” (báo).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-30.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-31",
+          "unitId": "so-cap-1-bai-3",
+          "order": 31,
+          "korean": "우유",
+          "meaningVi": "sữa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“우유”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “우유” (sữa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-31.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-32",
+          "unitId": "so-cap-1-bai-3",
+          "order": 32,
+          "korean": "친구",
+          "meaningVi": "bạn",
+          "partOfSpeech": "noun",
+          "exampleKo": "“친구”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “친구” (bạn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-32.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-33",
+          "unitId": "so-cap-1-bai-3",
+          "order": 33,
+          "korean": "무엇",
+          "meaningVi": "cái gì",
+          "partOfSpeech": "noun",
+          "exampleKo": "“무엇”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “무엇” (cái gì).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-33.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-34",
+          "unitId": "so-cap-1-bai-3",
+          "order": 34,
+          "korean": "어디",
+          "meaningVi": "ở đâu",
+          "partOfSpeech": "noun",
+          "exampleKo": "“어디”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “어디” (ở đâu).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-34.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-35",
+          "unitId": "so-cap-1-bai-3",
+          "order": 35,
+          "korean": "누구",
+          "meaningVi": "ai",
+          "partOfSpeech": "noun",
+          "exampleKo": "“누구”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “누구” (ai).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-35.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-extra-36",
+          "unitId": "so-cap-1-bai-3",
+          "order": 36,
+          "korean": "언제",
+          "meaningVi": "khi nào",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“언제”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “언제” (khi nào).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-extra-36.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         }
       ],
       "grammar": [
@@ -796,6 +1720,4472 @@
               "korean": "아침에 커피를 마셔요.",
               "romanization": "a-chim-e keo-pi-reul ma-syeo-yo.",
               "vietnamese": "Buổi sáng tôi uống cà phê."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b3-extra-g3",
+          "unitId": "so-cap-1-bai-3",
+          "order": 3,
+          "pattern": "V/A + ㅂ/습니다",
+          "titleVi": "Đuôi trần thuật trang trọng",
+          "explanationVi": "Gắn -ㅂ니다 sau gốc kết thúc bằng nguyên âm, -습니다 sau gốc kết thúc bằng phụ âm.",
+          "examples": [
+            {
+              "korean": "학생이 공부합니다.",
+              "vietnamese": "Học sinh học bài."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b3-extra-g4",
+          "unitId": "so-cap-1-bai-3",
+          "order": 4,
+          "pattern": "V/A + ㅂ/습니까?",
+          "titleVi": "Đuôi nghi vấn trang trọng",
+          "explanationVi": "Dùng -ㅂ니까? hoặc -습니까? để đặt câu hỏi trang trọng, tùy theo âm cuối của gốc từ.",
+          "examples": [
+            {
+              "korean": "한국어를 공부합니까?",
+              "vietnamese": "Bạn học tiếng Hàn phải không?"
+            }
+          ]
+        },
+        {
+          "id": "sc1-b3-extra-g5",
+          "unitId": "so-cap-1-bai-3",
+          "order": 5,
+          "pattern": "N + 에서",
+          "titleVi": "Nơi diễn ra hành động",
+          "explanationVi": "Gắn 에서 sau địa điểm để chỉ nơi hành động xảy ra.",
+          "examples": [
+            {
+              "korean": "도서관에서 책을 읽습니다.",
+              "vietnamese": "Tôi đọc sách ở thư viện."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-4",
+      "volumeId": "so-cap-1",
+      "order": 4,
+      "slug": "bai-4",
+      "titleKo": "날짜와 요일",
+      "titleVi": "Ngày và thứ",
+      "objectiveVi": "Hỏi và nói ngày, thứ và thời điểm.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b4-w1",
+          "unitId": "so-cap-1-bai-4",
+          "order": 1,
+          "korean": "날짜",
+          "meaningVi": "ngày tháng",
+          "partOfSpeech": "noun",
+          "exampleKo": "날짜를 확인합니다.",
+          "exampleVi": "Tôi kiểm tra ngày tháng.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-w2",
+          "unitId": "so-cap-1-bai-4",
+          "order": 2,
+          "korean": "요일",
+          "meaningVi": "thứ trong tuần",
+          "partOfSpeech": "noun",
+          "exampleKo": "오늘은 무슨 요일입니까?",
+          "exampleVi": "Hôm nay là thứ mấy?",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-w3",
+          "unitId": "so-cap-1-bai-4",
+          "order": 3,
+          "korean": "월요일",
+          "meaningVi": "thứ Hai",
+          "partOfSpeech": "noun",
+          "exampleKo": "월요일에 학교에 갑니다.",
+          "exampleVi": "Tôi đi học vào thứ Hai.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-w4",
+          "unitId": "so-cap-1-bai-4",
+          "order": 4,
+          "korean": "오늘",
+          "meaningVi": "hôm nay",
+          "partOfSpeech": "noun",
+          "exampleKo": "오늘은 월요일입니다.",
+          "exampleVi": "Hôm nay là thứ Hai.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-5",
+          "unitId": "so-cap-1-bai-4",
+          "order": 5,
+          "korean": "화요일",
+          "meaningVi": "thứ Ba",
+          "partOfSpeech": "noun",
+          "exampleKo": "“화요일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “화요일” (thứ Ba).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-6",
+          "unitId": "so-cap-1-bai-4",
+          "order": 6,
+          "korean": "수요일",
+          "meaningVi": "thứ Tư",
+          "partOfSpeech": "noun",
+          "exampleKo": "“수요일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “수요일” (thứ Tư).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-7",
+          "unitId": "so-cap-1-bai-4",
+          "order": 7,
+          "korean": "목요일",
+          "meaningVi": "thứ Năm",
+          "partOfSpeech": "noun",
+          "exampleKo": "“목요일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “목요일” (thứ Năm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-8",
+          "unitId": "so-cap-1-bai-4",
+          "order": 8,
+          "korean": "금요일",
+          "meaningVi": "thứ Sáu",
+          "partOfSpeech": "noun",
+          "exampleKo": "“금요일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “금요일” (thứ Sáu).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-9",
+          "unitId": "so-cap-1-bai-4",
+          "order": 9,
+          "korean": "토요일",
+          "meaningVi": "thứ Bảy",
+          "partOfSpeech": "noun",
+          "exampleKo": "“토요일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “토요일” (thứ Bảy).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-10",
+          "unitId": "so-cap-1-bai-4",
+          "order": 10,
+          "korean": "일요일",
+          "meaningVi": "Chủ nhật",
+          "partOfSpeech": "noun",
+          "exampleKo": "“일요일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “일요일” (Chủ nhật).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-11",
+          "unitId": "so-cap-1-bai-4",
+          "order": 11,
+          "korean": "년",
+          "meaningVi": "năm",
+          "partOfSpeech": "noun",
+          "exampleKo": "“년”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “년” (năm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-12",
+          "unitId": "so-cap-1-bai-4",
+          "order": 12,
+          "korean": "월",
+          "meaningVi": "tháng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“월”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “월” (tháng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-13",
+          "unitId": "so-cap-1-bai-4",
+          "order": 13,
+          "korean": "일",
+          "meaningVi": "ngày",
+          "partOfSpeech": "noun",
+          "exampleKo": "“일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “일” (ngày).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-14",
+          "unitId": "so-cap-1-bai-4",
+          "order": 14,
+          "korean": "어제",
+          "meaningVi": "hôm qua",
+          "partOfSpeech": "noun",
+          "exampleKo": "“어제”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “어제” (hôm qua).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-15",
+          "unitId": "so-cap-1-bai-4",
+          "order": 15,
+          "korean": "내일",
+          "meaningVi": "ngày mai",
+          "partOfSpeech": "noun",
+          "exampleKo": "“내일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “내일” (ngày mai).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-16",
+          "unitId": "so-cap-1-bai-4",
+          "order": 16,
+          "korean": "모레",
+          "meaningVi": "ngày kia",
+          "partOfSpeech": "noun",
+          "exampleKo": "“모레”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “모레” (ngày kia).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-17",
+          "unitId": "so-cap-1-bai-4",
+          "order": 17,
+          "korean": "지난주",
+          "meaningVi": "tuần trước",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지난주”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지난주” (tuần trước).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-18",
+          "unitId": "so-cap-1-bai-4",
+          "order": 18,
+          "korean": "이번 주",
+          "meaningVi": "tuần này",
+          "partOfSpeech": "noun",
+          "exampleKo": "“이번 주”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “이번 주” (tuần này).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-19",
+          "unitId": "so-cap-1-bai-4",
+          "order": 19,
+          "korean": "다음 주",
+          "meaningVi": "tuần sau",
+          "partOfSpeech": "noun",
+          "exampleKo": "“다음 주”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “다음 주” (tuần sau).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-20",
+          "unitId": "so-cap-1-bai-4",
+          "order": 20,
+          "korean": "지난달",
+          "meaningVi": "tháng trước",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지난달”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지난달” (tháng trước).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-21",
+          "unitId": "so-cap-1-bai-4",
+          "order": 21,
+          "korean": "다음 달",
+          "meaningVi": "tháng sau",
+          "partOfSpeech": "noun",
+          "exampleKo": "“다음 달”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “다음 달” (tháng sau).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b4-extra-22",
+          "unitId": "so-cap-1-bai-4",
+          "order": 22,
+          "korean": "주말",
+          "meaningVi": "cuối tuần",
+          "partOfSpeech": "noun",
+          "exampleKo": "“주말”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “주말” (cuối tuần).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b4-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b4-g1",
+          "unitId": "so-cap-1-bai-4",
+          "order": 1,
+          "pattern": "N + 에",
+          "titleVi": "Tiểu từ chỉ thời gian",
+          "explanationVi": "Dùng 에 sau danh từ chỉ thời điểm cụ thể để nói khi nào hành động xảy ra.",
+          "examples": [
+            {
+              "korean": "월요일에 공부합니다.",
+              "vietnamese": "Tôi học vào thứ Hai."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b4-g2",
+          "unitId": "so-cap-1-bai-4",
+          "order": 2,
+          "pattern": "N + 와/과",
+          "titleVi": "Nối danh từ",
+          "explanationVi": "Dùng 과 sau danh từ có patchim và 와 sau danh từ không có patchim để nối hai danh từ.",
+          "examples": [
+            {
+              "korean": "월요일과 화요일에 공부합니다.",
+              "vietnamese": "Tôi học vào thứ Hai và thứ Ba."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b4-extra-g3",
+          "unitId": "so-cap-1-bai-4",
+          "order": 3,
+          "pattern": "Số Hán Hàn",
+          "titleVi": "Số Hán Hàn chỉ ngày tháng",
+          "explanationVi": "Số Hán Hàn dùng để đọc năm, tháng và ngày; tháng sáu đọc 유월, tháng mười đọc 시월.",
+          "examples": [
+            {
+              "korean": "오늘은 삼월 삼일입니다.",
+              "vietnamese": "Hôm nay là ngày 3 tháng 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-5",
+      "volumeId": "so-cap-1",
+      "order": 5,
+      "slug": "bai-5",
+      "titleKo": "하루 일과",
+      "titleVi": "Công việc trong ngày",
+      "objectiveVi": "Nói về giờ giấc và hoạt động hằng ngày.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b5-w1",
+          "unitId": "so-cap-1-bai-5",
+          "order": 1,
+          "korean": "시간",
+          "meaningVi": "thời gian, giờ",
+          "partOfSpeech": "noun",
+          "exampleKo": "시간이 없습니다.",
+          "exampleVi": "Tôi không có thời gian.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-w2",
+          "unitId": "so-cap-1-bai-5",
+          "order": 2,
+          "korean": "아침",
+          "meaningVi": "buổi sáng",
+          "partOfSpeech": "noun",
+          "exampleKo": "아침에 학교에 갑니다.",
+          "exampleVi": "Buổi sáng tôi đi học.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-w3",
+          "unitId": "so-cap-1-bai-5",
+          "order": 3,
+          "korean": "점심",
+          "meaningVi": "bữa trưa",
+          "partOfSpeech": "noun",
+          "exampleKo": "점심을 먹어요.",
+          "exampleVi": "Tôi ăn trưa.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-w4",
+          "unitId": "so-cap-1-bai-5",
+          "order": 4,
+          "korean": "저녁",
+          "meaningVi": "buổi tối, bữa tối",
+          "partOfSpeech": "noun",
+          "exampleKo": "저녁에 책을 읽어요.",
+          "exampleVi": "Buổi tối tôi đọc sách.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-5",
+          "unitId": "so-cap-1-bai-5",
+          "order": 5,
+          "korean": "오전",
+          "meaningVi": "buổi sáng, trước buổi trưa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“오전”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “오전” (buổi sáng, trước buổi trưa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-6",
+          "unitId": "so-cap-1-bai-5",
+          "order": 6,
+          "korean": "오후",
+          "meaningVi": "buổi chiều, sau buổi trưa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“오후”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “오후” (buổi chiều, sau buổi trưa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-7",
+          "unitId": "so-cap-1-bai-5",
+          "order": 7,
+          "korean": "낮",
+          "meaningVi": "ban ngày",
+          "partOfSpeech": "noun",
+          "exampleKo": "“낮”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “낮” (ban ngày).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-8",
+          "unitId": "so-cap-1-bai-5",
+          "order": 8,
+          "korean": "밤",
+          "meaningVi": "ban đêm",
+          "partOfSpeech": "noun",
+          "exampleKo": "“밤”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “밤” (ban đêm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-9",
+          "unitId": "so-cap-1-bai-5",
+          "order": 9,
+          "korean": "새벽",
+          "meaningVi": "sáng sớm",
+          "partOfSpeech": "noun",
+          "exampleKo": "“새벽”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “새벽” (sáng sớm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-10",
+          "unitId": "so-cap-1-bai-5",
+          "order": 10,
+          "korean": "시",
+          "meaningVi": "giờ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“시”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “시” (giờ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-11",
+          "unitId": "so-cap-1-bai-5",
+          "order": 11,
+          "korean": "분",
+          "meaningVi": "phút",
+          "partOfSpeech": "noun",
+          "exampleKo": "“분”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “분” (phút).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-12",
+          "unitId": "so-cap-1-bai-5",
+          "order": 12,
+          "korean": "초",
+          "meaningVi": "giây",
+          "partOfSpeech": "noun",
+          "exampleKo": "“초”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “초” (giây).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-13",
+          "unitId": "so-cap-1-bai-5",
+          "order": 13,
+          "korean": "일어나다",
+          "meaningVi": "thức dậy",
+          "partOfSpeech": "verb",
+          "exampleKo": "“일어나다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “일어나다” (thức dậy).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-14",
+          "unitId": "so-cap-1-bai-5",
+          "order": 14,
+          "korean": "세수하다",
+          "meaningVi": "rửa mặt",
+          "partOfSpeech": "verb",
+          "exampleKo": "“세수하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “세수하다” (rửa mặt).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-15",
+          "unitId": "so-cap-1-bai-5",
+          "order": 15,
+          "korean": "다니다",
+          "meaningVi": "đi thường xuyên",
+          "partOfSpeech": "verb",
+          "exampleKo": "“다니다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “다니다” (đi thường xuyên).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-16",
+          "unitId": "so-cap-1-bai-5",
+          "order": 16,
+          "korean": "배우다",
+          "meaningVi": "học",
+          "partOfSpeech": "verb",
+          "exampleKo": "“배우다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “배우다” (học).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-17",
+          "unitId": "so-cap-1-bai-5",
+          "order": 17,
+          "korean": "출근하다",
+          "meaningVi": "đi làm",
+          "partOfSpeech": "verb",
+          "exampleKo": "“출근하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “출근하다” (đi làm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-18",
+          "unitId": "so-cap-1-bai-5",
+          "order": 18,
+          "korean": "퇴근하다",
+          "meaningVi": "tan làm",
+          "partOfSpeech": "verb",
+          "exampleKo": "“퇴근하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “퇴근하다” (tan làm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-19",
+          "unitId": "so-cap-1-bai-5",
+          "order": 19,
+          "korean": "숙제하다",
+          "meaningVi": "làm bài tập",
+          "partOfSpeech": "verb",
+          "exampleKo": "“숙제하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “숙제하다” (làm bài tập).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-20",
+          "unitId": "so-cap-1-bai-5",
+          "order": 20,
+          "korean": "시작하다",
+          "meaningVi": "bắt đầu",
+          "partOfSpeech": "verb",
+          "exampleKo": "“시작하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “시작하다” (bắt đầu).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-21",
+          "unitId": "so-cap-1-bai-5",
+          "order": 21,
+          "korean": "청소하다",
+          "meaningVi": "dọn dẹp",
+          "partOfSpeech": "verb",
+          "exampleKo": "“청소하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “청소하다” (dọn dẹp).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-22",
+          "unitId": "so-cap-1-bai-5",
+          "order": 22,
+          "korean": "끝나다",
+          "meaningVi": "kết thúc",
+          "partOfSpeech": "verb",
+          "exampleKo": "“끝나다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “끝나다” (kết thúc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b5-extra-23",
+          "unitId": "so-cap-1-bai-5",
+          "order": 23,
+          "korean": "목욕하다",
+          "meaningVi": "tắm",
+          "partOfSpeech": "verb",
+          "exampleKo": "“목욕하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “목욕하다” (tắm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b5-extra-23.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b5-g1",
+          "unitId": "so-cap-1-bai-5",
+          "order": 1,
+          "pattern": "V + 아요/어요",
+          "titleVi": "Đuôi câu lịch sự thân mật",
+          "explanationVi": "Gắn 아요 hoặc 어요 vào gốc động từ theo nguyên âm của gốc; 하다 thường trở thành 해요.",
+          "examples": [
+            {
+              "korean": "저는 한국어를 공부해요.",
+              "vietnamese": "Tôi học tiếng Hàn."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b5-g2",
+          "unitId": "so-cap-1-bai-5",
+          "order": 2,
+          "pattern": "안 + V",
+          "titleVi": "Phủ định với 안",
+          "explanationVi": "Đặt 안 trước động từ hoặc tính từ để diễn đạt sự phủ định.",
+          "examples": [
+            {
+              "korean": "오늘 학교에 안 가요.",
+              "vietnamese": "Hôm nay tôi không đi học."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b5-extra-g3",
+          "unitId": "so-cap-1-bai-5",
+          "order": 3,
+          "pattern": "Số thuần Hàn + 시",
+          "titleVi": "Đọc giờ",
+          "explanationVi": "Dùng số thuần Hàn với 시 để nói giờ; các số một đến bốn đổi thành 한, 두, 세, 네 trước 시.",
+          "examples": [
+            {
+              "korean": "지금 세 시예요.",
+              "vietnamese": "Bây giờ là ba giờ."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b5-extra-g4",
+          "unitId": "so-cap-1-bai-5",
+          "order": 4,
+          "pattern": "N + 에 가다",
+          "titleVi": "Đi đến địa điểm",
+          "explanationVi": "Gắn 에 sau danh từ chỉ nơi đến, rồi dùng 가다.",
+          "examples": [
+            {
+              "korean": "학교에 가요.",
+              "vietnamese": "Tôi đi đến trường."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-6",
+      "volumeId": "so-cap-1",
+      "order": 6,
+      "slug": "bai-6",
+      "titleKo": "주말",
+      "titleVi": "Cuối tuần",
+      "objectiveVi": "Kể hoạt động cuối tuần và nói về quá khứ.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b6-w1",
+          "unitId": "so-cap-1-bai-6",
+          "order": 1,
+          "korean": "주말",
+          "meaningVi": "cuối tuần",
+          "partOfSpeech": "noun",
+          "exampleKo": "주말에 쉽니다.",
+          "exampleVi": "Tôi nghỉ vào cuối tuần.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-w2",
+          "unitId": "so-cap-1-bai-6",
+          "order": 2,
+          "korean": "영화",
+          "meaningVi": "phim",
+          "partOfSpeech": "noun",
+          "exampleKo": "친구와 영화를 봐요.",
+          "exampleVi": "Tôi xem phim với bạn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-w3",
+          "unitId": "so-cap-1-bai-6",
+          "order": 3,
+          "korean": "공원",
+          "meaningVi": "công viên",
+          "partOfSpeech": "noun",
+          "exampleKo": "공원에 갔어요.",
+          "exampleVi": "Tôi đã đến công viên.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-w4",
+          "unitId": "so-cap-1-bai-6",
+          "order": 4,
+          "korean": "친구",
+          "meaningVi": "bạn bè",
+          "partOfSpeech": "noun",
+          "exampleKo": "친구를 만났어요.",
+          "exampleVi": "Tôi đã gặp bạn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-5",
+          "unitId": "so-cap-1-bai-6",
+          "order": 5,
+          "korean": "무슨",
+          "meaningVi": "gì, loại gì",
+          "partOfSpeech": "noun",
+          "exampleKo": "“무슨”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “무슨” (gì, loại gì).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-6",
+          "unitId": "so-cap-1-bai-6",
+          "order": 6,
+          "korean": "어떤",
+          "meaningVi": "như thế nào",
+          "partOfSpeech": "noun",
+          "exampleKo": "“어떤”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “어떤” (như thế nào).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-7",
+          "unitId": "so-cap-1-bai-6",
+          "order": 7,
+          "korean": "어느",
+          "meaningVi": "nào",
+          "partOfSpeech": "noun",
+          "exampleKo": "“어느”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “어느” (nào).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-8",
+          "unitId": "so-cap-1-bai-6",
+          "order": 8,
+          "korean": "등산하다",
+          "meaningVi": "leo núi",
+          "partOfSpeech": "verb",
+          "exampleKo": "“등산하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “등산하다” (leo núi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-9",
+          "unitId": "so-cap-1-bai-6",
+          "order": 9,
+          "korean": "운동하다",
+          "meaningVi": "tập thể dục",
+          "partOfSpeech": "verb",
+          "exampleKo": "“운동하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “운동하다” (tập thể dục).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-10",
+          "unitId": "so-cap-1-bai-6",
+          "order": 10,
+          "korean": "여행하다",
+          "meaningVi": "du lịch",
+          "partOfSpeech": "verb",
+          "exampleKo": "“여행하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “여행하다” (du lịch).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-11",
+          "unitId": "so-cap-1-bai-6",
+          "order": 11,
+          "korean": "쇼핑하다",
+          "meaningVi": "mua sắm",
+          "partOfSpeech": "verb",
+          "exampleKo": "“쇼핑하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “쇼핑하다” (mua sắm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-12",
+          "unitId": "so-cap-1-bai-6",
+          "order": 12,
+          "korean": "수영하다",
+          "meaningVi": "bơi",
+          "partOfSpeech": "verb",
+          "exampleKo": "“수영하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “수영하다” (bơi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-13",
+          "unitId": "so-cap-1-bai-6",
+          "order": 13,
+          "korean": "쉬다",
+          "meaningVi": "nghỉ ngơi",
+          "partOfSpeech": "verb",
+          "exampleKo": "“쉬다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “쉬다” (nghỉ ngơi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-14",
+          "unitId": "so-cap-1-bai-6",
+          "order": 14,
+          "korean": "외식하다",
+          "meaningVi": "ăn ngoài",
+          "partOfSpeech": "verb",
+          "exampleKo": "“외식하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “외식하다” (ăn ngoài).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-15",
+          "unitId": "so-cap-1-bai-6",
+          "order": 15,
+          "korean": "산책하다",
+          "meaningVi": "đi dạo",
+          "partOfSpeech": "verb",
+          "exampleKo": "“산책하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “산책하다” (đi dạo).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b6-extra-16",
+          "unitId": "so-cap-1-bai-6",
+          "order": 16,
+          "korean": "소풍 가다",
+          "meaningVi": "đi dã ngoại",
+          "partOfSpeech": "verb",
+          "exampleKo": "“소풍 가다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “소풍 가다” (đi dã ngoại).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b6-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b6-g1",
+          "unitId": "so-cap-1-bai-6",
+          "order": 1,
+          "pattern": "V + 았/었어요",
+          "titleVi": "Thì quá khứ",
+          "explanationVi": "Dùng 았어요 hoặc 었어요 sau gốc động từ theo nguyên âm; 하다 thường thành 했어요.",
+          "examples": [
+            {
+              "korean": "어제 영화를 봤어요.",
+              "vietnamese": "Hôm qua tôi đã xem phim."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b6-g2",
+          "unitId": "so-cap-1-bai-6",
+          "order": 2,
+          "pattern": "V + (으)ㅂ시다",
+          "titleVi": "Lời đề nghị cùng làm",
+          "explanationVi": "Dùng -(으)ㅂ시다 để đề nghị cùng thực hiện một hành động trong ngữ cảnh trang trọng.",
+          "examples": [
+            {
+              "korean": "같이 갑시다.",
+              "vietnamese": "Chúng ta cùng đi nhé."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b6-extra-g3",
+          "unitId": "so-cap-1-bai-6",
+          "order": 3,
+          "pattern": "N + 하고",
+          "titleVi": "Nối danh từ",
+          "explanationVi": "Dùng 하고 sau danh từ để nối danh từ hoặc chỉ người cùng tham gia hành động.",
+          "examples": [
+            {
+              "korean": "친구하고 영화를 봐요.",
+              "vietnamese": "Tôi xem phim với bạn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-7",
+      "volumeId": "so-cap-1",
+      "order": 7,
+      "slug": "bai-7",
+      "titleKo": "물건 사기",
+      "titleVi": "Mua sắm (1)",
+      "objectiveVi": "Hỏi giá và diễn đạt mong muốn khi mua sắm.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b7-w1",
+          "unitId": "so-cap-1-bai-7",
+          "order": 1,
+          "korean": "가격",
+          "meaningVi": "giá cả",
+          "partOfSpeech": "noun",
+          "exampleKo": "가격을 물어봐요.",
+          "exampleVi": "Tôi hỏi giá.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-w2",
+          "unitId": "so-cap-1-bai-7",
+          "order": 2,
+          "korean": "물건",
+          "meaningVi": "đồ vật, hàng hóa",
+          "partOfSpeech": "noun",
+          "exampleKo": "물건을 사요.",
+          "exampleVi": "Tôi mua đồ.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-w3",
+          "unitId": "so-cap-1-bai-7",
+          "order": 3,
+          "korean": "가게",
+          "meaningVi": "cửa hàng",
+          "partOfSpeech": "noun",
+          "exampleKo": "가게에 가요.",
+          "exampleVi": "Tôi đến cửa hàng.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-w4",
+          "unitId": "so-cap-1-bai-7",
+          "order": 4,
+          "korean": "얼마",
+          "meaningVi": "bao nhiêu tiền",
+          "partOfSpeech": "noun",
+          "exampleKo": "이것은 얼마예요?",
+          "exampleVi": "Cái này bao nhiêu tiền?",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-5",
+          "unitId": "so-cap-1-bai-7",
+          "order": 5,
+          "korean": "개",
+          "meaningVi": "cái",
+          "partOfSpeech": "noun",
+          "exampleKo": "“개”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “개” (cái).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-6",
+          "unitId": "so-cap-1-bai-7",
+          "order": 6,
+          "korean": "명",
+          "meaningVi": "người",
+          "partOfSpeech": "noun",
+          "exampleKo": "“명”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “명” (người).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-7",
+          "unitId": "so-cap-1-bai-7",
+          "order": 7,
+          "korean": "마리",
+          "meaningVi": "con",
+          "partOfSpeech": "noun",
+          "exampleKo": "“마리”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “마리” (con).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-8",
+          "unitId": "so-cap-1-bai-7",
+          "order": 8,
+          "korean": "잔",
+          "meaningVi": "chén, cốc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“잔”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “잔” (chén, cốc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-9",
+          "unitId": "so-cap-1-bai-7",
+          "order": 9,
+          "korean": "대",
+          "meaningVi": "chiếc máy, xe",
+          "partOfSpeech": "noun",
+          "exampleKo": "“대”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “대” (chiếc máy, xe).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-10",
+          "unitId": "so-cap-1-bai-7",
+          "order": 10,
+          "korean": "병",
+          "meaningVi": "chai",
+          "partOfSpeech": "noun",
+          "exampleKo": "“병”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “병” (chai).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-11",
+          "unitId": "so-cap-1-bai-7",
+          "order": 11,
+          "korean": "켤레",
+          "meaningVi": "đôi",
+          "partOfSpeech": "noun",
+          "exampleKo": "“켤레”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “켤레” (đôi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-12",
+          "unitId": "so-cap-1-bai-7",
+          "order": 12,
+          "korean": "권",
+          "meaningVi": "quyển",
+          "partOfSpeech": "noun",
+          "exampleKo": "“권”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “권” (quyển).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-13",
+          "unitId": "so-cap-1-bai-7",
+          "order": 13,
+          "korean": "장",
+          "meaningVi": "tờ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“장”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “장” (tờ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-14",
+          "unitId": "so-cap-1-bai-7",
+          "order": 14,
+          "korean": "과일",
+          "meaningVi": "trái cây",
+          "partOfSpeech": "noun",
+          "exampleKo": "“과일”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “과일” (trái cây).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-15",
+          "unitId": "so-cap-1-bai-7",
+          "order": 15,
+          "korean": "채소",
+          "meaningVi": "rau",
+          "partOfSpeech": "noun",
+          "exampleKo": "“채소”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “채소” (rau).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-16",
+          "unitId": "so-cap-1-bai-7",
+          "order": 16,
+          "korean": "음료수",
+          "meaningVi": "đồ uống",
+          "partOfSpeech": "noun",
+          "exampleKo": "“음료수”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “음료수” (đồ uống).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-17",
+          "unitId": "so-cap-1-bai-7",
+          "order": 17,
+          "korean": "옷",
+          "meaningVi": "quần áo",
+          "partOfSpeech": "noun",
+          "exampleKo": "“옷”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “옷” (quần áo).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-18",
+          "unitId": "so-cap-1-bai-7",
+          "order": 18,
+          "korean": "바지",
+          "meaningVi": "quần",
+          "partOfSpeech": "noun",
+          "exampleKo": "“바지”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “바지” (quần).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-19",
+          "unitId": "so-cap-1-bai-7",
+          "order": 19,
+          "korean": "치마",
+          "meaningVi": "váy",
+          "partOfSpeech": "noun",
+          "exampleKo": "“치마”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “치마” (váy).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-20",
+          "unitId": "so-cap-1-bai-7",
+          "order": 20,
+          "korean": "구두",
+          "meaningVi": "giày",
+          "partOfSpeech": "noun",
+          "exampleKo": "“구두”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “구두” (giày).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b7-extra-21",
+          "unitId": "so-cap-1-bai-7",
+          "order": 21,
+          "korean": "모자",
+          "meaningVi": "mũ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“모자”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “모자” (mũ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b7-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b7-g1",
+          "unitId": "so-cap-1-bai-7",
+          "order": 1,
+          "pattern": "V + 고 싶다",
+          "titleVi": "Diễn đạt mong muốn",
+          "explanationVi": "Gắn -고 싶다 sau gốc động từ để nói muốn làm một việc.",
+          "examples": [
+            {
+              "korean": "책을 사고 싶어요.",
+              "vietnamese": "Tôi muốn mua sách."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b7-g2",
+          "unitId": "so-cap-1-bai-7",
+          "order": 2,
+          "pattern": "N + 은/는",
+          "titleVi": "Nêu chủ đề hoặc đối chiếu",
+          "explanationVi": "Dùng 은 sau danh từ có patchim và 는 sau danh từ không có patchim để nêu chủ đề hoặc đối chiếu.",
+          "examples": [
+            {
+              "korean": "이 책은 좋아요.",
+              "vietnamese": "Quyển sách này hay."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b7-extra-g3",
+          "unitId": "so-cap-1-bai-7",
+          "order": 3,
+          "pattern": "Bất quy tắc ㅡ",
+          "titleVi": "Lược ㅡ trước đuôi bắt đầu bằng nguyên âm",
+          "explanationVi": "Khi gốc một số động từ hoặc tính từ kết thúc bằng ㅡ kết hợp với 아/어요, ㅡ thường bị lược; xét nguyên âm đứng trước để chọn 아 hoặc 어.",
+          "examples": [
+            {
+              "korean": "오늘은 바빠요.",
+              "vietnamese": "Hôm nay tôi bận."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-8",
+      "volumeId": "so-cap-1",
+      "order": 8,
+      "slug": "bai-8",
+      "titleKo": "음식",
+      "titleVi": "Thức ăn",
+      "objectiveVi": "Gọi món và đưa ra yêu cầu lịch sự.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b8-w1",
+          "unitId": "so-cap-1-bai-8",
+          "order": 1,
+          "korean": "음식",
+          "meaningVi": "món ăn",
+          "partOfSpeech": "noun",
+          "exampleKo": "한국 음식을 좋아해요.",
+          "exampleVi": "Tôi thích món ăn Hàn Quốc.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-w2",
+          "unitId": "so-cap-1-bai-8",
+          "order": 2,
+          "korean": "물",
+          "meaningVi": "nước",
+          "partOfSpeech": "noun",
+          "exampleKo": "물을 주세요.",
+          "exampleVi": "Cho tôi nước ạ.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-w3",
+          "unitId": "so-cap-1-bai-8",
+          "order": 3,
+          "korean": "밥",
+          "meaningVi": "cơm",
+          "partOfSpeech": "noun",
+          "exampleKo": "밥을 먹어요.",
+          "exampleVi": "Tôi ăn cơm.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-w4",
+          "unitId": "so-cap-1-bai-8",
+          "order": 4,
+          "korean": "식당",
+          "meaningVi": "nhà hàng, quán ăn",
+          "partOfSpeech": "noun",
+          "exampleKo": "식당에 갑니다.",
+          "exampleVi": "Tôi đến nhà hàng.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-5",
+          "unitId": "so-cap-1-bai-8",
+          "order": 5,
+          "korean": "김치",
+          "meaningVi": "kimchi",
+          "partOfSpeech": "noun",
+          "exampleKo": "“김치”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “김치” (kimchi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-6",
+          "unitId": "so-cap-1-bai-8",
+          "order": 6,
+          "korean": "국",
+          "meaningVi": "canh",
+          "partOfSpeech": "noun",
+          "exampleKo": "“국”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “국” (canh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-7",
+          "unitId": "so-cap-1-bai-8",
+          "order": 7,
+          "korean": "된장찌개",
+          "meaningVi": "canh tương đậu",
+          "partOfSpeech": "noun",
+          "exampleKo": "“된장찌개”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “된장찌개” (canh tương đậu).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-8",
+          "unitId": "so-cap-1-bai-8",
+          "order": 8,
+          "korean": "불고기",
+          "meaningVi": "thịt ướp nướng bulgogi",
+          "partOfSpeech": "noun",
+          "exampleKo": "“불고기”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “불고기” (thịt ướp nướng bulgogi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-9",
+          "unitId": "so-cap-1-bai-8",
+          "order": 9,
+          "korean": "비빔밥",
+          "meaningVi": "cơm trộn",
+          "partOfSpeech": "noun",
+          "exampleKo": "“비빔밥”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “비빔밥” (cơm trộn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-10",
+          "unitId": "so-cap-1-bai-8",
+          "order": 10,
+          "korean": "냉면",
+          "meaningVi": "mì lạnh",
+          "partOfSpeech": "noun",
+          "exampleKo": "“냉면”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “냉면” (mì lạnh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-11",
+          "unitId": "so-cap-1-bai-8",
+          "order": 11,
+          "korean": "라면",
+          "meaningVi": "mì ăn liền",
+          "partOfSpeech": "noun",
+          "exampleKo": "“라면”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “라면” (mì ăn liền).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-12",
+          "unitId": "so-cap-1-bai-8",
+          "order": 12,
+          "korean": "떡",
+          "meaningVi": "bánh gạo Hàn Quốc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“떡”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “떡” (bánh gạo Hàn Quốc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-13",
+          "unitId": "so-cap-1-bai-8",
+          "order": 13,
+          "korean": "김치찌개",
+          "meaningVi": "canh kimchi",
+          "partOfSpeech": "noun",
+          "exampleKo": "“김치찌개”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “김치찌개” (canh kimchi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-14",
+          "unitId": "so-cap-1-bai-8",
+          "order": 14,
+          "korean": "삼겹살",
+          "meaningVi": "thịt ba chỉ nướng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“삼겹살”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “삼겹살” (thịt ba chỉ nướng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-15",
+          "unitId": "so-cap-1-bai-8",
+          "order": 15,
+          "korean": "국수",
+          "meaningVi": "mì, bún",
+          "partOfSpeech": "noun",
+          "exampleKo": "“국수”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “국수” (mì, bún).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-16",
+          "unitId": "so-cap-1-bai-8",
+          "order": 16,
+          "korean": "맛있다",
+          "meaningVi": "ngon",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“맛있다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “맛있다” (ngon).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-17",
+          "unitId": "so-cap-1-bai-8",
+          "order": 17,
+          "korean": "맛없다",
+          "meaningVi": "không ngon",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“맛없다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “맛없다” (không ngon).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-18",
+          "unitId": "so-cap-1-bai-8",
+          "order": 18,
+          "korean": "달다",
+          "meaningVi": "ngọt",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“달다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “달다” (ngọt).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-19",
+          "unitId": "so-cap-1-bai-8",
+          "order": 19,
+          "korean": "짜다",
+          "meaningVi": "mặn",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“짜다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “짜다” (mặn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-20",
+          "unitId": "so-cap-1-bai-8",
+          "order": 20,
+          "korean": "맵다",
+          "meaningVi": "cay",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“맵다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “맵다” (cay).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-21",
+          "unitId": "so-cap-1-bai-8",
+          "order": 21,
+          "korean": "쓰다",
+          "meaningVi": "đắng",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“쓰다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “쓰다” (đắng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-22",
+          "unitId": "so-cap-1-bai-8",
+          "order": 22,
+          "korean": "시다",
+          "meaningVi": "chua",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“시다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “시다” (chua).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-23",
+          "unitId": "so-cap-1-bai-8",
+          "order": 23,
+          "korean": "싱겁다",
+          "meaningVi": "nhạt",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“싱겁다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “싱겁다” (nhạt).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-23.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-24",
+          "unitId": "so-cap-1-bai-8",
+          "order": 24,
+          "korean": "숟가락",
+          "meaningVi": "thìa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“숟가락”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “숟가락” (thìa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-24.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-25",
+          "unitId": "so-cap-1-bai-8",
+          "order": 25,
+          "korean": "젓가락",
+          "meaningVi": "đũa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“젓가락”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “젓가락” (đũa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-25.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-26",
+          "unitId": "so-cap-1-bai-8",
+          "order": 26,
+          "korean": "메뉴",
+          "meaningVi": "thực đơn",
+          "partOfSpeech": "noun",
+          "exampleKo": "“메뉴”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “메뉴” (thực đơn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-26.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-27",
+          "unitId": "so-cap-1-bai-8",
+          "order": 27,
+          "korean": "손님",
+          "meaningVi": "khách",
+          "partOfSpeech": "noun",
+          "exampleKo": "“손님”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “손님” (khách).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-27.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-28",
+          "unitId": "so-cap-1-bai-8",
+          "order": 28,
+          "korean": "주문하다",
+          "meaningVi": "gọi món",
+          "partOfSpeech": "verb",
+          "exampleKo": "“주문하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “주문하다” (gọi món).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-28.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b8-extra-29",
+          "unitId": "so-cap-1-bai-8",
+          "order": 29,
+          "korean": "계산하다",
+          "meaningVi": "thanh toán",
+          "partOfSpeech": "verb",
+          "exampleKo": "“계산하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “계산하다” (thanh toán).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b8-extra-29.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b8-g1",
+          "unitId": "so-cap-1-bai-8",
+          "order": 1,
+          "pattern": "V + (으)세요",
+          "titleVi": "Yêu cầu lịch sự",
+          "explanationVi": "Dùng -(으)세요 để đưa ra lời yêu cầu hoặc hướng dẫn lịch sự; hình thức gắn phụ thuộc gốc từ.",
+          "examples": [
+            {
+              "korean": "여기 앉으세요.",
+              "vietnamese": "Mời bạn ngồi đây."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b8-g2",
+          "unitId": "so-cap-1-bai-8",
+          "order": 2,
+          "pattern": "V + 지 않다",
+          "titleVi": "Phủ định với 지 않다",
+          "explanationVi": "Gắn -지 않다 sau gốc động từ hoặc tính từ để diễn đạt phủ định.",
+          "examples": [
+            {
+              "korean": "저는 고기를 먹지 않아요.",
+              "vietnamese": "Tôi không ăn thịt."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b8-extra-g3",
+          "unitId": "so-cap-1-bai-8",
+          "order": 3,
+          "pattern": "V + 겠어요",
+          "titleVi": "Ý định của người nói",
+          "explanationVi": "Dùng -겠어요 hoặc -겠습니다 sau gốc động từ để thể hiện ý định, chẳng hạn khi gọi món.",
+          "examples": [
+            {
+              "korean": "저는 비빔밥을 먹겠어요.",
+              "vietnamese": "Tôi sẽ dùng cơm trộn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-9",
+      "volumeId": "so-cap-1",
+      "order": 9,
+      "slug": "bai-9",
+      "titleKo": "집",
+      "titleVi": "Nhà cửa",
+      "objectiveVi": "Nói về nhà cửa, vị trí và phương hướng.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b9-w1",
+          "unitId": "so-cap-1-bai-9",
+          "order": 1,
+          "korean": "집",
+          "meaningVi": "nhà",
+          "partOfSpeech": "noun",
+          "exampleKo": "집에 가요.",
+          "exampleVi": "Tôi về nhà.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-w2",
+          "unitId": "so-cap-1-bai-9",
+          "order": 2,
+          "korean": "방",
+          "meaningVi": "phòng",
+          "partOfSpeech": "noun",
+          "exampleKo": "방이 커요.",
+          "exampleVi": "Căn phòng lớn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-w3",
+          "unitId": "so-cap-1-bai-9",
+          "order": 3,
+          "korean": "문",
+          "meaningVi": "cửa",
+          "partOfSpeech": "noun",
+          "exampleKo": "문을 열어요.",
+          "exampleVi": "Tôi mở cửa.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-w4",
+          "unitId": "so-cap-1-bai-9",
+          "order": 4,
+          "korean": "앞",
+          "meaningVi": "phía trước",
+          "partOfSpeech": "noun",
+          "exampleKo": "학교 앞에 있어요.",
+          "exampleVi": "Ở phía trước trường học.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-5",
+          "unitId": "so-cap-1-bai-9",
+          "order": 5,
+          "korean": "위",
+          "meaningVi": "phía trên",
+          "partOfSpeech": "noun",
+          "exampleKo": "“위”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “위” (phía trên).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-6",
+          "unitId": "so-cap-1-bai-9",
+          "order": 6,
+          "korean": "아래",
+          "meaningVi": "phía dưới",
+          "partOfSpeech": "noun",
+          "exampleKo": "“아래”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “아래” (phía dưới).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-7",
+          "unitId": "so-cap-1-bai-9",
+          "order": 7,
+          "korean": "옆",
+          "meaningVi": "bên cạnh",
+          "partOfSpeech": "noun",
+          "exampleKo": "“옆”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “옆” (bên cạnh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-8",
+          "unitId": "so-cap-1-bai-9",
+          "order": 8,
+          "korean": "사이",
+          "meaningVi": "ở giữa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“사이”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “사이” (ở giữa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-9",
+          "unitId": "so-cap-1-bai-9",
+          "order": 9,
+          "korean": "왼쪽",
+          "meaningVi": "bên trái",
+          "partOfSpeech": "noun",
+          "exampleKo": "“왼쪽”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “왼쪽” (bên trái).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-10",
+          "unitId": "so-cap-1-bai-9",
+          "order": 10,
+          "korean": "오른쪽",
+          "meaningVi": "bên phải",
+          "partOfSpeech": "noun",
+          "exampleKo": "“오른쪽”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “오른쪽” (bên phải).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-11",
+          "unitId": "so-cap-1-bai-9",
+          "order": 11,
+          "korean": "동",
+          "meaningVi": "phía đông",
+          "partOfSpeech": "noun",
+          "exampleKo": "“동”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “동” (phía đông).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-12",
+          "unitId": "so-cap-1-bai-9",
+          "order": 12,
+          "korean": "서",
+          "meaningVi": "phía tây",
+          "partOfSpeech": "noun",
+          "exampleKo": "“서”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “서” (phía tây).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-13",
+          "unitId": "so-cap-1-bai-9",
+          "order": 13,
+          "korean": "남",
+          "meaningVi": "phía nam",
+          "partOfSpeech": "noun",
+          "exampleKo": "“남”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “남” (phía nam).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-14",
+          "unitId": "so-cap-1-bai-9",
+          "order": 14,
+          "korean": "북",
+          "meaningVi": "phía bắc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“북”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “북” (phía bắc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-15",
+          "unitId": "so-cap-1-bai-9",
+          "order": 15,
+          "korean": "아파트",
+          "meaningVi": "căn hộ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“아파트”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “아파트” (căn hộ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-16",
+          "unitId": "so-cap-1-bai-9",
+          "order": 16,
+          "korean": "거실",
+          "meaningVi": "phòng khách",
+          "partOfSpeech": "noun",
+          "exampleKo": "“거실”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “거실” (phòng khách).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-17",
+          "unitId": "so-cap-1-bai-9",
+          "order": 17,
+          "korean": "부엌",
+          "meaningVi": "bếp",
+          "partOfSpeech": "noun",
+          "exampleKo": "“부엌”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “부엌” (bếp).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-18",
+          "unitId": "so-cap-1-bai-9",
+          "order": 18,
+          "korean": "침실",
+          "meaningVi": "phòng ngủ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“침실”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “침실” (phòng ngủ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-19",
+          "unitId": "so-cap-1-bai-9",
+          "order": 19,
+          "korean": "침대",
+          "meaningVi": "giường",
+          "partOfSpeech": "noun",
+          "exampleKo": "“침대”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “침대” (giường).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-20",
+          "unitId": "so-cap-1-bai-9",
+          "order": 20,
+          "korean": "책장",
+          "meaningVi": "tủ sách",
+          "partOfSpeech": "noun",
+          "exampleKo": "“책장”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “책장” (tủ sách).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-21",
+          "unitId": "so-cap-1-bai-9",
+          "order": 21,
+          "korean": "식탁",
+          "meaningVi": "bàn ăn",
+          "partOfSpeech": "noun",
+          "exampleKo": "“식탁”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “식탁” (bàn ăn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-22",
+          "unitId": "so-cap-1-bai-9",
+          "order": 22,
+          "korean": "소파",
+          "meaningVi": "ghế sofa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“소파”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “소파” (ghế sofa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-23",
+          "unitId": "so-cap-1-bai-9",
+          "order": 23,
+          "korean": "경찰서",
+          "meaningVi": "đồn cảnh sát",
+          "partOfSpeech": "noun",
+          "exampleKo": "“경찰서”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “경찰서” (đồn cảnh sát).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-23.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-24",
+          "unitId": "so-cap-1-bai-9",
+          "order": 24,
+          "korean": "꽃집",
+          "meaningVi": "tiệm hoa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“꽃집”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “꽃집” (tiệm hoa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-24.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-25",
+          "unitId": "so-cap-1-bai-9",
+          "order": 25,
+          "korean": "박물관",
+          "meaningVi": "bảo tàng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“박물관”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “박물관” (bảo tàng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-25.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b9-extra-26",
+          "unitId": "so-cap-1-bai-9",
+          "order": 26,
+          "korean": "지하철역",
+          "meaningVi": "ga tàu điện ngầm",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지하철역”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지하철역” (ga tàu điện ngầm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b9-extra-26.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b9-g1",
+          "unitId": "so-cap-1-bai-9",
+          "order": 1,
+          "pattern": "N + (으)로",
+          "titleVi": "Chỉ hướng",
+          "explanationVi": "Gắn 으로 sau danh từ có patchim, trừ ㄹ; dùng 로 sau danh từ không có patchim hoặc có patchim ㄹ.",
+          "examples": [
+            {
+              "korean": "오른쪽으로 가세요.",
+              "vietnamese": "Hãy đi về phía bên phải."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b9-g2",
+          "unitId": "so-cap-1-bai-9",
+          "order": 2,
+          "pattern": "N + 도",
+          "titleVi": "Cũng",
+          "explanationVi": "Gắn 도 sau danh từ để diễn đạt ý cũng.",
+          "examples": [
+            {
+              "korean": "저도 집에 가요.",
+              "vietnamese": "Tôi cũng về nhà."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b9-extra-g3",
+          "unitId": "so-cap-1-bai-9",
+          "order": 3,
+          "pattern": "V + (으)ㄹ래요?",
+          "titleVi": "Hỏi ý muốn hoặc đề nghị thân mật",
+          "explanationVi": "Dùng -(으)ㄹ래요? để hỏi ý định hoặc rủ ai đó trong quan hệ thân mật.",
+          "examples": [
+            {
+              "korean": "같이 영화를 볼래요?",
+              "vietnamese": "Bạn muốn cùng xem phim không?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-10",
+      "volumeId": "so-cap-1",
+      "order": 10,
+      "slug": "bai-10",
+      "titleKo": "가족",
+      "titleVi": "Gia đình",
+      "objectiveVi": "Giới thiệu thành viên gia đình và dùng cách nói kính trọng.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b10-w1",
+          "unitId": "so-cap-1-bai-10",
+          "order": 1,
+          "korean": "가족",
+          "meaningVi": "gia đình",
+          "partOfSpeech": "noun",
+          "exampleKo": "가족을 소개해요.",
+          "exampleVi": "Tôi giới thiệu gia đình.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-w2",
+          "unitId": "so-cap-1-bai-10",
+          "order": 2,
+          "korean": "어머니",
+          "meaningVi": "mẹ",
+          "partOfSpeech": "noun",
+          "exampleKo": "어머니가 계세요.",
+          "exampleVi": "Mẹ tôi đang ở đó.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-w3",
+          "unitId": "so-cap-1-bai-10",
+          "order": 3,
+          "korean": "아버지",
+          "meaningVi": "bố",
+          "partOfSpeech": "noun",
+          "exampleKo": "아버지는 회사원이에요.",
+          "exampleVi": "Bố tôi là nhân viên công ty.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-w4",
+          "unitId": "so-cap-1-bai-10",
+          "order": 4,
+          "korean": "동생",
+          "meaningVi": "em",
+          "partOfSpeech": "noun",
+          "exampleKo": "동생이 학생이에요.",
+          "exampleVi": "Em tôi là học sinh.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-5",
+          "unitId": "so-cap-1-bai-10",
+          "order": 5,
+          "korean": "할아버지",
+          "meaningVi": "ông",
+          "partOfSpeech": "noun",
+          "exampleKo": "“할아버지”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “할아버지” (ông).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-6",
+          "unitId": "so-cap-1-bai-10",
+          "order": 6,
+          "korean": "할머니",
+          "meaningVi": "bà",
+          "partOfSpeech": "noun",
+          "exampleKo": "“할머니”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “할머니” (bà).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-7",
+          "unitId": "so-cap-1-bai-10",
+          "order": 7,
+          "korean": "외할아버지",
+          "meaningVi": "ông ngoại",
+          "partOfSpeech": "noun",
+          "exampleKo": "“외할아버지”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “외할아버지” (ông ngoại).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-8",
+          "unitId": "so-cap-1-bai-10",
+          "order": 8,
+          "korean": "외할머니",
+          "meaningVi": "bà ngoại",
+          "partOfSpeech": "noun",
+          "exampleKo": "“외할머니”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “외할머니” (bà ngoại).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-9",
+          "unitId": "so-cap-1-bai-10",
+          "order": 9,
+          "korean": "오빠",
+          "meaningVi": "anh trai của nữ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“오빠”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “오빠” (anh trai của nữ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-10",
+          "unitId": "so-cap-1-bai-10",
+          "order": 10,
+          "korean": "언니",
+          "meaningVi": "chị gái của nữ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“언니”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “언니” (chị gái của nữ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-11",
+          "unitId": "so-cap-1-bai-10",
+          "order": 11,
+          "korean": "형",
+          "meaningVi": "anh trai của nam",
+          "partOfSpeech": "noun",
+          "exampleKo": "“형”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “형” (anh trai của nam).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-12",
+          "unitId": "so-cap-1-bai-10",
+          "order": 12,
+          "korean": "누나",
+          "meaningVi": "chị gái của nam",
+          "partOfSpeech": "noun",
+          "exampleKo": "“누나”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “누나” (chị gái của nam).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-13",
+          "unitId": "so-cap-1-bai-10",
+          "order": 13,
+          "korean": "남동생",
+          "meaningVi": "em trai",
+          "partOfSpeech": "noun",
+          "exampleKo": "“남동생”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “남동생” (em trai).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-14",
+          "unitId": "so-cap-1-bai-10",
+          "order": 14,
+          "korean": "여동생",
+          "meaningVi": "em gái",
+          "partOfSpeech": "noun",
+          "exampleKo": "“여동생”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “여동생” (em gái).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-15",
+          "unitId": "so-cap-1-bai-10",
+          "order": 15,
+          "korean": "교수",
+          "meaningVi": "giáo sư",
+          "partOfSpeech": "noun",
+          "exampleKo": "“교수”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “교수” (giáo sư).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-16",
+          "unitId": "so-cap-1-bai-10",
+          "order": 16,
+          "korean": "변호사",
+          "meaningVi": "luật sư",
+          "partOfSpeech": "noun",
+          "exampleKo": "“변호사”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “변호사” (luật sư).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-17",
+          "unitId": "so-cap-1-bai-10",
+          "order": 17,
+          "korean": "연구원",
+          "meaningVi": "nhà nghiên cứu",
+          "partOfSpeech": "noun",
+          "exampleKo": "“연구원”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “연구원” (nhà nghiên cứu).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-18",
+          "unitId": "so-cap-1-bai-10",
+          "order": 18,
+          "korean": "경찰관",
+          "meaningVi": "cảnh sát",
+          "partOfSpeech": "noun",
+          "exampleKo": "“경찰관”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “경찰관” (cảnh sát).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-19",
+          "unitId": "so-cap-1-bai-10",
+          "order": 19,
+          "korean": "군인",
+          "meaningVi": "quân nhân",
+          "partOfSpeech": "noun",
+          "exampleKo": "“군인”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “군인” (quân nhân).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-20",
+          "unitId": "so-cap-1-bai-10",
+          "order": 20,
+          "korean": "통역사",
+          "meaningVi": "thông dịch viên",
+          "partOfSpeech": "noun",
+          "exampleKo": "“통역사”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “통역사” (thông dịch viên).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b10-extra-21",
+          "unitId": "so-cap-1-bai-10",
+          "order": 21,
+          "korean": "농부",
+          "meaningVi": "nông dân",
+          "partOfSpeech": "noun",
+          "exampleKo": "“농부”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “농부” (nông dân).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b10-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b10-g1",
+          "unitId": "so-cap-1-bai-10",
+          "order": 1,
+          "pattern": "V + (으)시",
+          "titleVi": "Kính ngữ chủ thể",
+          "explanationVi": "Gắn -(으)시- vào gốc động từ để thể hiện sự kính trọng với chủ thể.",
+          "examples": [
+            {
+              "korean": "어머니가 오세요.",
+              "vietnamese": "Mẹ đến ạ."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b10-g2",
+          "unitId": "so-cap-1-bai-10",
+          "order": 2,
+          "pattern": "께서",
+          "titleVi": "Tiểu từ chủ ngữ kính trọng",
+          "explanationVi": "Dùng 께서 thay cho 이/가 khi cần kính trọng chủ thể.",
+          "examples": [
+            {
+              "korean": "선생님께서 말씀하세요.",
+              "vietnamese": "Thầy hoặc cô đang nói."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b10-extra-g3",
+          "unitId": "so-cap-1-bai-10",
+          "order": 3,
+          "pattern": "Số thuần Hàn + 살",
+          "titleVi": "Nói tuổi",
+          "explanationVi": "Dùng số thuần Hàn trước 살; 하나, 둘, 셋, 넷 và 스물 đổi thành 한, 두, 세, 네 và 스무 trước danh từ đơn vị.",
+          "examples": [
+            {
+              "korean": "저는 스무 살이에요.",
+              "vietnamese": "Tôi hai mươi tuổi."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b10-extra-g4",
+          "unitId": "so-cap-1-bai-10",
+          "order": 4,
+          "pattern": "Lược ㄹ",
+          "titleVi": "Lược ㄹ trong một số cách chia",
+          "explanationVi": "Gốc kết thúc bằng ㄹ thường lược ㄹ trước các đuôi bắt đầu bằng ㄴ, ㅂ hoặc ㅅ.",
+          "examples": [
+            {
+              "korean": "저는 서울에 삽니다.",
+              "vietnamese": "Tôi sống ở Seoul."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-11",
+      "volumeId": "so-cap-1",
+      "order": 11,
+      "slug": "bai-11",
+      "titleKo": "날씨",
+      "titleVi": "Thời tiết",
+      "objectiveVi": "Mô tả thời tiết và nói về kế hoạch.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b11-w1",
+          "unitId": "so-cap-1-bai-11",
+          "order": 1,
+          "korean": "날씨",
+          "meaningVi": "thời tiết",
+          "partOfSpeech": "noun",
+          "exampleKo": "오늘 날씨가 좋아요.",
+          "exampleVi": "Hôm nay thời tiết đẹp.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-w2",
+          "unitId": "so-cap-1-bai-11",
+          "order": 2,
+          "korean": "비",
+          "meaningVi": "mưa",
+          "partOfSpeech": "noun",
+          "exampleKo": "비가 와요.",
+          "exampleVi": "Trời mưa.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-w3",
+          "unitId": "so-cap-1-bai-11",
+          "order": 3,
+          "korean": "눈",
+          "meaningVi": "tuyết",
+          "partOfSpeech": "noun",
+          "exampleKo": "눈이 와요.",
+          "exampleVi": "Trời có tuyết rơi.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-w4",
+          "unitId": "so-cap-1-bai-11",
+          "order": 4,
+          "korean": "여름",
+          "meaningVi": "mùa hè",
+          "partOfSpeech": "noun",
+          "exampleKo": "여름은 더워요.",
+          "exampleVi": "Mùa hè nóng.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-5",
+          "unitId": "so-cap-1-bai-11",
+          "order": 5,
+          "korean": "봄",
+          "meaningVi": "mùa xuân",
+          "partOfSpeech": "noun",
+          "exampleKo": "“봄”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “봄” (mùa xuân).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-6",
+          "unitId": "so-cap-1-bai-11",
+          "order": 6,
+          "korean": "가을",
+          "meaningVi": "mùa thu",
+          "partOfSpeech": "noun",
+          "exampleKo": "“가을”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “가을” (mùa thu).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-7",
+          "unitId": "so-cap-1-bai-11",
+          "order": 7,
+          "korean": "겨울",
+          "meaningVi": "mùa đông",
+          "partOfSpeech": "noun",
+          "exampleKo": "“겨울”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “겨울” (mùa đông).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-8",
+          "unitId": "so-cap-1-bai-11",
+          "order": 8,
+          "korean": "따뜻하다",
+          "meaningVi": "ấm áp",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“따뜻하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “따뜻하다” (ấm áp).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-9",
+          "unitId": "so-cap-1-bai-11",
+          "order": 9,
+          "korean": "덥다",
+          "meaningVi": "nóng",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“덥다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “덥다” (nóng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-10",
+          "unitId": "so-cap-1-bai-11",
+          "order": 10,
+          "korean": "쌀쌀하다",
+          "meaningVi": "se lạnh",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“쌀쌀하다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “쌀쌀하다” (se lạnh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-11",
+          "unitId": "so-cap-1-bai-11",
+          "order": 11,
+          "korean": "춥다",
+          "meaningVi": "lạnh",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“춥다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “춥다” (lạnh).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-12",
+          "unitId": "so-cap-1-bai-11",
+          "order": 12,
+          "korean": "맑다",
+          "meaningVi": "trong, quang đãng",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“맑다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “맑다” (trong, quang đãng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-13",
+          "unitId": "so-cap-1-bai-11",
+          "order": 13,
+          "korean": "흐리다",
+          "meaningVi": "âm u",
+          "partOfSpeech": "adjective",
+          "exampleKo": "“흐리다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “흐리다” (âm u).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-14",
+          "unitId": "so-cap-1-bai-11",
+          "order": 14,
+          "korean": "해",
+          "meaningVi": "mặt trời",
+          "partOfSpeech": "noun",
+          "exampleKo": "“해”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “해” (mặt trời).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-15",
+          "unitId": "so-cap-1-bai-11",
+          "order": 15,
+          "korean": "바람",
+          "meaningVi": "gió",
+          "partOfSpeech": "noun",
+          "exampleKo": "“바람”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “바람” (gió).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-16",
+          "unitId": "so-cap-1-bai-11",
+          "order": 16,
+          "korean": "구름",
+          "meaningVi": "mây",
+          "partOfSpeech": "noun",
+          "exampleKo": "“구름”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “구름” (mây).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-17",
+          "unitId": "so-cap-1-bai-11",
+          "order": 17,
+          "korean": "기온",
+          "meaningVi": "nhiệt độ không khí",
+          "partOfSpeech": "noun",
+          "exampleKo": "“기온”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “기온” (nhiệt độ không khí).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-18",
+          "unitId": "so-cap-1-bai-11",
+          "order": 18,
+          "korean": "영상",
+          "meaningVi": "trên không độ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“영상”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “영상” (trên không độ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b11-extra-19",
+          "unitId": "so-cap-1-bai-11",
+          "order": 19,
+          "korean": "영하",
+          "meaningVi": "dưới không độ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“영하”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “영하” (dưới không độ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b11-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b11-g1",
+          "unitId": "so-cap-1-bai-11",
+          "order": 1,
+          "pattern": "V + (으)ㄹ 거예요",
+          "titleVi": "Dự định và dự đoán",
+          "explanationVi": "Dùng -(으)ㄹ 거예요 sau gốc từ để nói về dự định hoặc dự đoán.",
+          "examples": [
+            {
+              "korean": "내일 공부할 거예요.",
+              "vietnamese": "Ngày mai tôi sẽ học."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b11-g2",
+          "unitId": "so-cap-1-bai-11",
+          "order": 2,
+          "pattern": "N + 부터 N + 까지",
+          "titleVi": "Từ ... đến ...",
+          "explanationVi": "Dùng 부터 và 까지 sau các danh từ chỉ điểm bắt đầu và kết thúc.",
+          "examples": [
+            {
+              "korean": "월요일부터 금요일까지 일해요.",
+              "vietnamese": "Tôi làm việc từ thứ Hai đến thứ Sáu."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b11-extra-g3",
+          "unitId": "so-cap-1-bai-11",
+          "order": 3,
+          "pattern": "V/A + 고",
+          "titleVi": "Nối sự việc hoặc đặc điểm",
+          "explanationVi": "Gắn -고 sau gốc động từ hoặc tính từ để nối các sự việc hay đặc điểm.",
+          "examples": [
+            {
+              "korean": "비가 오고 바람이 불어요.",
+              "vietnamese": "Trời mưa và có gió."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b11-extra-g4",
+          "unitId": "so-cap-1-bai-11",
+          "order": 4,
+          "pattern": "Bất quy tắc ㅂ",
+          "titleVi": "Biến đổi ㅂ trong một số từ",
+          "explanationVi": "Ở một số gốc kết thúc bằng ㅂ, ㅂ đổi thành 우 khi kết hợp với đuôi bắt đầu bằng nguyên âm.",
+          "examples": [
+            {
+              "korean": "오늘 날씨가 추워요.",
+              "vietnamese": "Hôm nay thời tiết lạnh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-12",
+      "volumeId": "so-cap-1",
+      "order": 12,
+      "slug": "bai-12",
+      "titleKo": "전화",
+      "titleVi": "Điện thoại (1)",
+      "objectiveVi": "Thực hành gọi điện và nêu mục đích.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b12-w1",
+          "unitId": "so-cap-1-bai-12",
+          "order": 1,
+          "korean": "전화",
+          "meaningVi": "điện thoại, cuộc gọi",
+          "partOfSpeech": "noun",
+          "exampleKo": "전화가 와요.",
+          "exampleVi": "Có cuộc gọi đến.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-w2",
+          "unitId": "so-cap-1-bai-12",
+          "order": 2,
+          "korean": "번호",
+          "meaningVi": "số",
+          "partOfSpeech": "noun",
+          "exampleKo": "전화번호가 뭐예요?",
+          "exampleVi": "Số điện thoại là gì?",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-w3",
+          "unitId": "so-cap-1-bai-12",
+          "order": 3,
+          "korean": "약속",
+          "meaningVi": "cuộc hẹn",
+          "partOfSpeech": "noun",
+          "exampleKo": "친구와 약속이 있어요.",
+          "exampleVi": "Tôi có hẹn với bạn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-w4",
+          "unitId": "so-cap-1-bai-12",
+          "order": 4,
+          "korean": "지금",
+          "meaningVi": "bây giờ",
+          "partOfSpeech": "noun",
+          "exampleKo": "지금 전화해요.",
+          "exampleVi": "Bây giờ tôi gọi điện.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-5",
+          "unitId": "so-cap-1-bai-12",
+          "order": 5,
+          "korean": "집 전화",
+          "meaningVi": "điện thoại nhà",
+          "partOfSpeech": "noun",
+          "exampleKo": "“집 전화”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “집 전화” (điện thoại nhà).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-6",
+          "unitId": "so-cap-1-bai-12",
+          "order": 6,
+          "korean": "공중전화",
+          "meaningVi": "điện thoại công cộng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“공중전화”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “공중전화” (điện thoại công cộng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-7",
+          "unitId": "so-cap-1-bai-12",
+          "order": 7,
+          "korean": "휴대전화",
+          "meaningVi": "điện thoại di động",
+          "partOfSpeech": "noun",
+          "exampleKo": "“휴대전화”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “휴대전화” (điện thoại di động).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-8",
+          "unitId": "so-cap-1-bai-12",
+          "order": 8,
+          "korean": "전화번호",
+          "meaningVi": "số điện thoại",
+          "partOfSpeech": "noun",
+          "exampleKo": "“전화번호”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “전화번호” (số điện thoại).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-9",
+          "unitId": "so-cap-1-bai-12",
+          "order": 9,
+          "korean": "연락처",
+          "meaningVi": "thông tin liên lạc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“연락처”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “연락처” (thông tin liên lạc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-10",
+          "unitId": "so-cap-1-bai-12",
+          "order": 10,
+          "korean": "전화 카드",
+          "meaningVi": "thẻ điện thoại",
+          "partOfSpeech": "noun",
+          "exampleKo": "“전화 카드”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “전화 카드” (thẻ điện thoại).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-11",
+          "unitId": "so-cap-1-bai-12",
+          "order": 11,
+          "korean": "국제전화",
+          "meaningVi": "điện thoại quốc tế",
+          "partOfSpeech": "noun",
+          "exampleKo": "“국제전화”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “국제전화” (điện thoại quốc tế).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-12",
+          "unitId": "so-cap-1-bai-12",
+          "order": 12,
+          "korean": "인터넷 전화",
+          "meaningVi": "điện thoại internet",
+          "partOfSpeech": "noun",
+          "exampleKo": "“인터넷 전화”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “인터넷 전화” (điện thoại internet).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-13",
+          "unitId": "so-cap-1-bai-12",
+          "order": 13,
+          "korean": "국가 번호",
+          "meaningVi": "mã quốc gia",
+          "partOfSpeech": "noun",
+          "exampleKo": "“국가 번호”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “국가 번호” (mã quốc gia).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-14",
+          "unitId": "so-cap-1-bai-12",
+          "order": 14,
+          "korean": "지역 번호",
+          "meaningVi": "mã vùng",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지역 번호”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지역 번호” (mã vùng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-15",
+          "unitId": "so-cap-1-bai-12",
+          "order": 15,
+          "korean": "여보세요",
+          "meaningVi": "a lô",
+          "partOfSpeech": "noun",
+          "exampleKo": "“여보세요”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “여보세요” (a lô).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-16",
+          "unitId": "so-cap-1-bai-12",
+          "order": 16,
+          "korean": "전화를 걸다",
+          "meaningVi": "gọi điện",
+          "partOfSpeech": "verb",
+          "exampleKo": "“전화를 걸다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “전화를 걸다” (gọi điện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-17",
+          "unitId": "so-cap-1-bai-12",
+          "order": 17,
+          "korean": "전화를 받다",
+          "meaningVi": "nhận điện thoại",
+          "partOfSpeech": "verb",
+          "exampleKo": "“전화를 받다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “전화를 받다” (nhận điện thoại).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b12-extra-18",
+          "unitId": "so-cap-1-bai-12",
+          "order": 18,
+          "korean": "전화를 끊다",
+          "meaningVi": "kết thúc cuộc gọi",
+          "partOfSpeech": "verb",
+          "exampleKo": "“전화를 끊다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “전화를 끊다” (kết thúc cuộc gọi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b12-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b12-g1",
+          "unitId": "so-cap-1-bai-12",
+          "order": 1,
+          "pattern": "N + 에게/한테",
+          "titleVi": "Chỉ người nhận",
+          "explanationVi": "Gắn 에게 hoặc 한테 sau danh từ chỉ người nhận hành động; 한테 thường dùng trong văn nói.",
+          "examples": [
+            {
+              "korean": "친구에게 전화해요.",
+              "vietnamese": "Tôi gọi điện cho bạn."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b12-g2",
+          "unitId": "so-cap-1-bai-12",
+          "order": 2,
+          "pattern": "V + (으)려고 하다",
+          "titleVi": "Dự định",
+          "explanationVi": "Dùng -(으)려고 하다 để diễn đạt dự định thực hiện hành động.",
+          "examples": [
+            {
+              "korean": "친구에게 전화하려고 해요.",
+              "vietnamese": "Tôi định gọi điện cho bạn."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b12-extra-g3",
+          "unitId": "so-cap-1-bai-12",
+          "order": 3,
+          "pattern": "V/A + 지만",
+          "titleVi": "Nối hai ý tương phản",
+          "explanationVi": "Gắn -지만 sau gốc động từ hoặc tính từ để nối hai vế tương phản.",
+          "examples": [
+            {
+              "korean": "바쁘지만 전화해요.",
+              "vietnamese": "Tôi bận nhưng vẫn gọi điện."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b12-extra-g4",
+          "unitId": "so-cap-1-bai-12",
+          "order": 4,
+          "pattern": "N + 께",
+          "titleVi": "Chỉ người nhận kính trọng",
+          "explanationVi": "Dùng 께 thay cho 에게 khi thể hiện sự kính trọng với người nhận.",
+          "examples": [
+            {
+              "korean": "선생님께 전화해요.",
+              "vietnamese": "Tôi gọi điện cho thầy hoặc cô."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-13",
+      "volumeId": "so-cap-1",
+      "order": 13,
+      "slug": "bai-13",
+      "titleKo": "생일",
+      "titleVi": "Sinh nhật",
+      "objectiveVi": "Chúc mừng và nêu lý do đơn giản.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b13-w1",
+          "unitId": "so-cap-1-bai-13",
+          "order": 1,
+          "korean": "생일",
+          "meaningVi": "sinh nhật",
+          "partOfSpeech": "noun",
+          "exampleKo": "오늘은 제 생일이에요.",
+          "exampleVi": "Hôm nay là sinh nhật của tôi.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-w2",
+          "unitId": "so-cap-1-bai-13",
+          "order": 2,
+          "korean": "선물",
+          "meaningVi": "quà",
+          "partOfSpeech": "noun",
+          "exampleKo": "선물을 받았어요.",
+          "exampleVi": "Tôi đã nhận quà.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-w3",
+          "unitId": "so-cap-1-bai-13",
+          "order": 3,
+          "korean": "축하",
+          "meaningVi": "lời chúc mừng",
+          "partOfSpeech": "noun",
+          "exampleKo": "생일 축하해요.",
+          "exampleVi": "Chúc mừng sinh nhật.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-w4",
+          "unitId": "so-cap-1-bai-13",
+          "order": 4,
+          "korean": "파티",
+          "meaningVi": "bữa tiệc",
+          "partOfSpeech": "noun",
+          "exampleKo": "생일 파티를 해요.",
+          "exampleVi": "Tôi tổ chức tiệc sinh nhật.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-5",
+          "unitId": "so-cap-1-bai-13",
+          "order": 5,
+          "korean": "케이크",
+          "meaningVi": "bánh kem",
+          "partOfSpeech": "noun",
+          "exampleKo": "“케이크”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “케이크” (bánh kem).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-6",
+          "unitId": "so-cap-1-bai-13",
+          "order": 6,
+          "korean": "카드",
+          "meaningVi": "thiệp",
+          "partOfSpeech": "noun",
+          "exampleKo": "“카드”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “카드” (thiệp).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-7",
+          "unitId": "so-cap-1-bai-13",
+          "order": 7,
+          "korean": "잔치",
+          "meaningVi": "bữa tiệc",
+          "partOfSpeech": "noun",
+          "exampleKo": "“잔치”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “잔치” (bữa tiệc).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-8",
+          "unitId": "so-cap-1-bai-13",
+          "order": 8,
+          "korean": "초대",
+          "meaningVi": "lời mời",
+          "partOfSpeech": "noun",
+          "exampleKo": "“초대”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “초대” (lời mời).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-9",
+          "unitId": "so-cap-1-bai-13",
+          "order": 9,
+          "korean": "나이",
+          "meaningVi": "tuổi",
+          "partOfSpeech": "noun",
+          "exampleKo": "“나이”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “나이” (tuổi).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-10",
+          "unitId": "so-cap-1-bai-13",
+          "order": 10,
+          "korean": "생신",
+          "meaningVi": "sinh nhật, kính ngữ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“생신”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “생신” (sinh nhật, kính ngữ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-11",
+          "unitId": "so-cap-1-bai-13",
+          "order": 11,
+          "korean": "연세",
+          "meaningVi": "tuổi, kính ngữ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“연세”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “연세” (tuổi, kính ngữ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-12",
+          "unitId": "so-cap-1-bai-13",
+          "order": 12,
+          "korean": "지갑",
+          "meaningVi": "ví",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지갑”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지갑” (ví).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-13",
+          "unitId": "so-cap-1-bai-13",
+          "order": 13,
+          "korean": "화장품",
+          "meaningVi": "mỹ phẩm",
+          "partOfSpeech": "noun",
+          "exampleKo": "“화장품”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “화장품” (mỹ phẩm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-14",
+          "unitId": "so-cap-1-bai-13",
+          "order": 14,
+          "korean": "손수건",
+          "meaningVi": "khăn tay",
+          "partOfSpeech": "noun",
+          "exampleKo": "“손수건”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “손수건” (khăn tay).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-15",
+          "unitId": "so-cap-1-bai-13",
+          "order": 15,
+          "korean": "넥타이",
+          "meaningVi": "cà vạt",
+          "partOfSpeech": "noun",
+          "exampleKo": "“넥타이”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “넥타이” (cà vạt).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-16",
+          "unitId": "so-cap-1-bai-13",
+          "order": 16,
+          "korean": "귀걸이",
+          "meaningVi": "hoa tai",
+          "partOfSpeech": "noun",
+          "exampleKo": "“귀걸이”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “귀걸이” (hoa tai).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-17",
+          "unitId": "so-cap-1-bai-13",
+          "order": 17,
+          "korean": "목걸이",
+          "meaningVi": "dây chuyền",
+          "partOfSpeech": "noun",
+          "exampleKo": "“목걸이”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “목걸이” (dây chuyền).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-18",
+          "unitId": "so-cap-1-bai-13",
+          "order": 18,
+          "korean": "반지",
+          "meaningVi": "nhẫn",
+          "partOfSpeech": "noun",
+          "exampleKo": "“반지”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “반지” (nhẫn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b13-extra-19",
+          "unitId": "so-cap-1-bai-13",
+          "order": 19,
+          "korean": "꽃다발",
+          "meaningVi": "bó hoa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“꽃다발”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “꽃다발” (bó hoa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b13-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b13-g1",
+          "unitId": "so-cap-1-bai-13",
+          "order": 1,
+          "pattern": "V + 아/어서",
+          "titleVi": "Nối nguyên nhân và kết quả",
+          "explanationVi": "Dùng -아/어서 để nối nguyên nhân với kết quả trong các trường hợp phù hợp.",
+          "examples": [
+            {
+              "korean": "피곤해서 쉬어요.",
+              "vietnamese": "Vì mệt nên tôi nghỉ."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b13-g2",
+          "unitId": "so-cap-1-bai-13",
+          "order": 2,
+          "pattern": "V + (으)ㄹ까요?",
+          "titleVi": "Đề nghị hoặc hỏi ý kiến",
+          "explanationVi": "Dùng -(으)ㄹ까요? để hỏi ý kiến hoặc đề nghị cùng làm một việc.",
+          "examples": [
+            {
+              "korean": "같이 갈까요?",
+              "vietnamese": "Chúng ta cùng đi nhé?"
+            }
+          ]
+        },
+        {
+          "id": "sc1-b13-extra-g3",
+          "unitId": "so-cap-1-bai-13",
+          "order": 3,
+          "pattern": "못 + V",
+          "titleVi": "Không thể thực hiện",
+          "explanationVi": "Đặt 못 trước động từ để diễn đạt không thể làm một hành động.",
+          "examples": [
+            {
+              "korean": "오늘은 학교에 못 가요.",
+              "vietnamese": "Hôm nay tôi không thể đi học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-14",
+      "volumeId": "so-cap-1",
+      "order": 14,
+      "slug": "bai-14",
+      "titleKo": "취미",
+      "titleVi": "Sở thích",
+      "objectiveVi": "Nói về sở thích và khả năng.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b14-w1",
+          "unitId": "so-cap-1-bai-14",
+          "order": 1,
+          "korean": "취미",
+          "meaningVi": "sở thích",
+          "partOfSpeech": "noun",
+          "exampleKo": "취미가 뭐예요?",
+          "exampleVi": "Sở thích của bạn là gì?",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-w2",
+          "unitId": "so-cap-1-bai-14",
+          "order": 2,
+          "korean": "운동",
+          "meaningVi": "thể dục, thể thao",
+          "partOfSpeech": "noun",
+          "exampleKo": "운동을 좋아해요.",
+          "exampleVi": "Tôi thích thể thao.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-w3",
+          "unitId": "so-cap-1-bai-14",
+          "order": 3,
+          "korean": "음악",
+          "meaningVi": "âm nhạc",
+          "partOfSpeech": "noun",
+          "exampleKo": "음악을 들어요.",
+          "exampleVi": "Tôi nghe nhạc.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-w4",
+          "unitId": "so-cap-1-bai-14",
+          "order": 4,
+          "korean": "수영",
+          "meaningVi": "bơi lội",
+          "partOfSpeech": "noun",
+          "exampleKo": "수영을 할 수 있어요.",
+          "exampleVi": "Tôi có thể bơi.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-5",
+          "unitId": "so-cap-1-bai-14",
+          "order": 5,
+          "korean": "축구",
+          "meaningVi": "bóng đá",
+          "partOfSpeech": "noun",
+          "exampleKo": "“축구”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “축구” (bóng đá).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-6",
+          "unitId": "so-cap-1-bai-14",
+          "order": 6,
+          "korean": "농구",
+          "meaningVi": "bóng rổ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“농구”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “농구” (bóng rổ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-7",
+          "unitId": "so-cap-1-bai-14",
+          "order": 7,
+          "korean": "배구",
+          "meaningVi": "bóng chuyền",
+          "partOfSpeech": "noun",
+          "exampleKo": "“배구”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “배구” (bóng chuyền).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-8",
+          "unitId": "so-cap-1-bai-14",
+          "order": 8,
+          "korean": "야구",
+          "meaningVi": "bóng chày",
+          "partOfSpeech": "noun",
+          "exampleKo": "“야구”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “야구” (bóng chày).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-9",
+          "unitId": "so-cap-1-bai-14",
+          "order": 9,
+          "korean": "탁구",
+          "meaningVi": "bóng bàn",
+          "partOfSpeech": "noun",
+          "exampleKo": "“탁구”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “탁구” (bóng bàn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-10",
+          "unitId": "so-cap-1-bai-14",
+          "order": 10,
+          "korean": "배드민턴",
+          "meaningVi": "cầu lông",
+          "partOfSpeech": "noun",
+          "exampleKo": "“배드민턴”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “배드민턴” (cầu lông).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-11",
+          "unitId": "so-cap-1-bai-14",
+          "order": 11,
+          "korean": "테니스",
+          "meaningVi": "quần vợt",
+          "partOfSpeech": "noun",
+          "exampleKo": "“테니스”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “테니스” (quần vợt).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-12",
+          "unitId": "so-cap-1-bai-14",
+          "order": 12,
+          "korean": "태권도",
+          "meaningVi": "taekwondo",
+          "partOfSpeech": "noun",
+          "exampleKo": "“태권도”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “태권도” (taekwondo).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-13",
+          "unitId": "so-cap-1-bai-14",
+          "order": 13,
+          "korean": "골프",
+          "meaningVi": "golf",
+          "partOfSpeech": "noun",
+          "exampleKo": "“골프”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “골프” (golf).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-14",
+          "unitId": "so-cap-1-bai-14",
+          "order": 14,
+          "korean": "스키",
+          "meaningVi": "trượt tuyết",
+          "partOfSpeech": "noun",
+          "exampleKo": "“스키”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “스키” (trượt tuyết).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-15",
+          "unitId": "so-cap-1-bai-14",
+          "order": 15,
+          "korean": "요가",
+          "meaningVi": "yoga",
+          "partOfSpeech": "noun",
+          "exampleKo": "“요가”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “요가” (yoga).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-16",
+          "unitId": "so-cap-1-bai-14",
+          "order": 16,
+          "korean": "조깅",
+          "meaningVi": "chạy bộ",
+          "partOfSpeech": "noun",
+          "exampleKo": "“조깅”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “조깅” (chạy bộ).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-17",
+          "unitId": "so-cap-1-bai-14",
+          "order": 17,
+          "korean": "독서",
+          "meaningVi": "đọc sách",
+          "partOfSpeech": "noun",
+          "exampleKo": "“독서”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “독서” (đọc sách).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-18",
+          "unitId": "so-cap-1-bai-14",
+          "order": 18,
+          "korean": "항상",
+          "meaningVi": "luôn luôn",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“항상”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “항상” (luôn luôn).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-19",
+          "unitId": "so-cap-1-bai-14",
+          "order": 19,
+          "korean": "자주",
+          "meaningVi": "thường xuyên",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“자주”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “자주” (thường xuyên).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b14-extra-20",
+          "unitId": "so-cap-1-bai-14",
+          "order": 20,
+          "korean": "가끔",
+          "meaningVi": "thỉnh thoảng",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“가끔”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “가끔” (thỉnh thoảng).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b14-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b14-g1",
+          "unitId": "so-cap-1-bai-14",
+          "order": 1,
+          "pattern": "V + (으)ㄹ 수 있다/없다",
+          "titleVi": "Khả năng",
+          "explanationVi": "Dùng -(으)ㄹ 수 있다 hoặc 없다 để nói có thể hoặc không thể làm gì.",
+          "examples": [
+            {
+              "korean": "한국어를 읽을 수 있어요.",
+              "vietnamese": "Tôi có thể đọc tiếng Hàn."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b14-g2",
+          "unitId": "so-cap-1-bai-14",
+          "order": 2,
+          "pattern": "V + 는 것",
+          "titleVi": "Danh từ hóa hành động",
+          "explanationVi": "Dùng -는 것 để biến một hành động thành cụm danh từ.",
+          "examples": [
+            {
+              "korean": "책을 읽는 것을 좋아해요.",
+              "vietnamese": "Tôi thích đọc sách."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b14-extra-g3",
+          "unitId": "so-cap-1-bai-14",
+          "order": 3,
+          "pattern": "V + 기",
+          "titleVi": "Danh từ hóa động từ",
+          "explanationVi": "Gắn -기 sau gốc động từ để gọi tên hành động như một hoạt động hoặc sở thích.",
+          "examples": [
+            {
+              "korean": "제 취미는 책 읽기예요.",
+              "vietnamese": "Sở thích của tôi là đọc sách."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b14-extra-g4",
+          "unitId": "so-cap-1-bai-14",
+          "order": 4,
+          "pattern": "Bất quy tắc ㄷ",
+          "titleVi": "Biến đổi ㄷ trong một số động từ",
+          "explanationVi": "Ở một số động từ như 듣다 và 걷다, ㄷ đổi thành ㄹ khi gặp đuôi bắt đầu bằng nguyên âm; không phải mọi gốc có ㄷ đều đổi.",
+          "examples": [
+            {
+              "korean": "음악을 들어요.",
+              "vietnamese": "Tôi nghe nhạc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-15",
+      "volumeId": "so-cap-1",
+      "order": 15,
+      "slug": "bai-15",
+      "titleKo": "교통",
+      "titleVi": "Giao thông (1)",
+      "objectiveVi": "Nói về phương tiện và hành trình.",
+      "status": "published",
+      "vocab": [
+        {
+          "id": "sc1-b15-w1",
+          "unitId": "so-cap-1-bai-15",
+          "order": 1,
+          "korean": "버스",
+          "meaningVi": "xe buýt",
+          "partOfSpeech": "noun",
+          "exampleKo": "버스를 타요.",
+          "exampleVi": "Tôi đi xe buýt.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-w1.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-w2",
+          "unitId": "so-cap-1-bai-15",
+          "order": 2,
+          "korean": "지하철",
+          "meaningVi": "tàu điện ngầm",
+          "partOfSpeech": "noun",
+          "exampleKo": "지하철로 가요.",
+          "exampleVi": "Tôi đi bằng tàu điện ngầm.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-w2.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-w3",
+          "unitId": "so-cap-1-bai-15",
+          "order": 3,
+          "korean": "역",
+          "meaningVi": "ga, trạm",
+          "partOfSpeech": "noun",
+          "exampleKo": "역에 도착해요.",
+          "exampleVi": "Tôi đến ga.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-w3.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-w4",
+          "unitId": "so-cap-1-bai-15",
+          "order": 4,
+          "korean": "택시",
+          "meaningVi": "taxi",
+          "partOfSpeech": "noun",
+          "exampleKo": "택시를 타요.",
+          "exampleVi": "Tôi đi taxi.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-w4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-5",
+          "unitId": "so-cap-1-bai-15",
+          "order": 5,
+          "korean": "기차",
+          "meaningVi": "tàu hỏa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“기차”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “기차” (tàu hỏa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-5.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-6",
+          "unitId": "so-cap-1-bai-15",
+          "order": 6,
+          "korean": "오토바이",
+          "meaningVi": "xe máy",
+          "partOfSpeech": "noun",
+          "exampleKo": "“오토바이”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “오토바이” (xe máy).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-6.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-7",
+          "unitId": "so-cap-1-bai-15",
+          "order": 7,
+          "korean": "자동차",
+          "meaningVi": "ô tô",
+          "partOfSpeech": "noun",
+          "exampleKo": "“자동차”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “자동차” (ô tô).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-7.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-8",
+          "unitId": "so-cap-1-bai-15",
+          "order": 8,
+          "korean": "배",
+          "meaningVi": "thuyền",
+          "partOfSpeech": "noun",
+          "exampleKo": "“배”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “배” (thuyền).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-9",
+          "unitId": "so-cap-1-bai-15",
+          "order": 9,
+          "korean": "비행기",
+          "meaningVi": "máy bay",
+          "partOfSpeech": "noun",
+          "exampleKo": "“비행기”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “비행기” (máy bay).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-9.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-10",
+          "unitId": "so-cap-1-bai-15",
+          "order": 10,
+          "korean": "자전거",
+          "meaningVi": "xe đạp",
+          "partOfSpeech": "noun",
+          "exampleKo": "“자전거”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “자전거” (xe đạp).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-10.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-11",
+          "unitId": "so-cap-1-bai-15",
+          "order": 11,
+          "korean": "전차",
+          "meaningVi": "tàu điện",
+          "partOfSpeech": "noun",
+          "exampleKo": "“전차”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “전차” (tàu điện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-11.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-12",
+          "unitId": "so-cap-1-bai-15",
+          "order": 12,
+          "korean": "어떻게",
+          "meaningVi": "như thế nào",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“어떻게”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “어떻게” (như thế nào).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-12.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-13",
+          "unitId": "so-cap-1-bai-15",
+          "order": 13,
+          "korean": "얼마나",
+          "meaningVi": "bao nhiêu, bao lâu",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“얼마나”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “얼마나” (bao nhiêu, bao lâu).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-13.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-14",
+          "unitId": "so-cap-1-bai-15",
+          "order": 14,
+          "korean": "언제",
+          "meaningVi": "khi nào",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“언제”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “언제” (khi nào).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-15",
+          "unitId": "so-cap-1-bai-15",
+          "order": 15,
+          "korean": "왜",
+          "meaningVi": "tại sao",
+          "partOfSpeech": "adverb",
+          "exampleKo": "“왜”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “왜” (tại sao).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-15.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-16",
+          "unitId": "so-cap-1-bai-15",
+          "order": 16,
+          "korean": "요금",
+          "meaningVi": "giá vé, cước phí",
+          "partOfSpeech": "noun",
+          "exampleKo": "“요금”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “요금” (giá vé, cước phí).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-16.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-17",
+          "unitId": "so-cap-1-bai-15",
+          "order": 17,
+          "korean": "버스 정류장",
+          "meaningVi": "trạm xe buýt",
+          "partOfSpeech": "noun",
+          "exampleKo": "“버스 정류장”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “버스 정류장” (trạm xe buýt).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-17.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-18",
+          "unitId": "so-cap-1-bai-15",
+          "order": 18,
+          "korean": "버스 터미널",
+          "meaningVi": "bến xe",
+          "partOfSpeech": "noun",
+          "exampleKo": "“버스 터미널”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “버스 터미널” (bến xe).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-18.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-19",
+          "unitId": "so-cap-1-bai-15",
+          "order": 19,
+          "korean": "교통 카드",
+          "meaningVi": "thẻ giao thông",
+          "partOfSpeech": "noun",
+          "exampleKo": "“교통 카드”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “교통 카드” (thẻ giao thông).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-19.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-20",
+          "unitId": "so-cap-1-bai-15",
+          "order": 20,
+          "korean": "매표소",
+          "meaningVi": "quầy vé",
+          "partOfSpeech": "noun",
+          "exampleKo": "“매표소”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “매표소” (quầy vé).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-20.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-21",
+          "unitId": "so-cap-1-bai-15",
+          "order": 21,
+          "korean": "기차역",
+          "meaningVi": "ga tàu hỏa",
+          "partOfSpeech": "noun",
+          "exampleKo": "“기차역”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “기차역” (ga tàu hỏa).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-21.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-22",
+          "unitId": "so-cap-1-bai-15",
+          "order": 22,
+          "korean": "지하철역",
+          "meaningVi": "ga tàu điện ngầm",
+          "partOfSpeech": "noun",
+          "exampleKo": "“지하철역”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “지하철역” (ga tàu điện ngầm).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-22.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-23",
+          "unitId": "so-cap-1-bai-15",
+          "order": 23,
+          "korean": "공항",
+          "meaningVi": "sân bay",
+          "partOfSpeech": "noun",
+          "exampleKo": "“공항”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “공항” (sân bay).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-23.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-24",
+          "unitId": "so-cap-1-bai-15",
+          "order": 24,
+          "korean": "횡단보도",
+          "meaningVi": "vạch qua đường",
+          "partOfSpeech": "noun",
+          "exampleKo": "“횡단보도”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “횡단보도” (vạch qua đường).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-24.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-25",
+          "unitId": "so-cap-1-bai-15",
+          "order": 25,
+          "korean": "주차장",
+          "meaningVi": "bãi đỗ xe",
+          "partOfSpeech": "noun",
+          "exampleKo": "“주차장”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “주차장” (bãi đỗ xe).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-25.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-26",
+          "unitId": "so-cap-1-bai-15",
+          "order": 26,
+          "korean": "신호등",
+          "meaningVi": "đèn giao thông",
+          "partOfSpeech": "noun",
+          "exampleKo": "“신호등”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “신호등” (đèn giao thông).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-26.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-27",
+          "unitId": "so-cap-1-bai-15",
+          "order": 27,
+          "korean": "타다",
+          "meaningVi": "lên, đi phương tiện",
+          "partOfSpeech": "verb",
+          "exampleKo": "“타다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “타다” (lên, đi phương tiện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-27.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-28",
+          "unitId": "so-cap-1-bai-15",
+          "order": 28,
+          "korean": "내리다",
+          "meaningVi": "xuống phương tiện",
+          "partOfSpeech": "verb",
+          "exampleKo": "“내리다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “내리다” (xuống phương tiện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-28.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b15-extra-29",
+          "unitId": "so-cap-1-bai-15",
+          "order": 29,
+          "korean": "갈아타다",
+          "meaningVi": "chuyển phương tiện",
+          "partOfSpeech": "verb",
+          "exampleKo": "“갈아타다”라는 표현을 배워요.",
+          "exampleVi": "Tôi học cách nói “갈아타다” (chuyển phương tiện).",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b15-extra-29.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b15-g1",
+          "unitId": "so-cap-1-bai-15",
+          "order": 1,
+          "pattern": "N + (으)로",
+          "titleVi": "Phương tiện",
+          "explanationVi": "Gắn 으로 sau danh từ có patchim, trừ ㄹ; dùng 로 sau danh từ không có patchim hoặc có patchim ㄹ để chỉ phương tiện.",
+          "examples": [
+            {
+              "korean": "버스로 학교에 가요.",
+              "vietnamese": "Tôi đi học bằng xe buýt."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b15-g2",
+          "unitId": "so-cap-1-bai-15",
+          "order": 2,
+          "pattern": "N + 에서 N + 까지",
+          "titleVi": "Từ ... đến ...",
+          "explanationVi": "Dùng 에서 và 까지 sau địa điểm bắt đầu và kết thúc của hành trình.",
+          "examples": [
+            {
+              "korean": "집에서 학교까지 걸어요.",
+              "vietnamese": "Tôi đi bộ từ nhà đến trường."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b15-extra-g3",
+          "unitId": "so-cap-1-bai-15",
+          "order": 3,
+          "pattern": "V + (으)러 가다",
+          "titleVi": "Đi để làm gì",
+          "explanationVi": "Dùng -(으)러 가다 để nói đi đâu nhằm thực hiện một hành động.",
+          "examples": [
+            {
+              "korean": "책을 사러 가요.",
+              "vietnamese": "Tôi đi mua sách."
             }
           ]
         }

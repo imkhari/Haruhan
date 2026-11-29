@@ -90,9 +90,9 @@ export function Pronunciation({ uri, credit, glyph }: {
       </p>
       {credit.testOnly ? (
         <p className="lesson-note">Âm thử kỹ thuật. Dùng để kiểm tra nút nghe.</p>
-      ) : (
+      ) : credit.synthetic ? null : (
         <p className="audio-credit">
-          {credit.synthetic ? 'Giọng tổng hợp từ ' : 'Audio của '}
+          Audio của{' '}
           <a href={credit.sourceUrl}>{credit.author}</a>
           {' · '}{credit.licenseUrl ? <a href={credit.licenseUrl}>{credit.license}</a> : credit.license}
           {credit.changes && ` · ${credit.changes}`}

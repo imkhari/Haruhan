@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f8f7f2;
+  --bg: #ffffff;
   --surface: #ffffff;
   --surface-subtle: #ecfeff;
   --ink: #172930;
@@ -43,12 +43,6 @@ body {
   margin: 0;
   min-height: 100dvh;
   background: var(--bg);
-  /* Cyan grid paper — thin 1 px lines on light-cyan base, 20 px cells */
-  background-color: #e8f9fb;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 1px, transparent 1px);
-  background-size: 18px 18px;
   color: var(--ink);
   font-size: 1rem;
   line-height: 1.6;
@@ -92,7 +86,57 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--bg);
-  background: transparent;
+}
+
+.content-block {
+  min-width: 0;
+  margin: .75rem .75rem 0;
+  border: 1px solid var(--control-line);
+  border-radius: 1.25rem;
+  background-color: #e8f9fb;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.site-footer {
+  margin: .75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.site-footer-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.site-footer-brand { display: block; font-size: 1.3rem; line-height: 1.25; }
+.site-footer-brand span { color: var(--brand-strong); font-weight: 500; }
+.site-footer-lockup { display: inline-flex; gap: .7rem; align-items: center; color: var(--ink) !important; text-decoration: none !important; }
+.site-footer-lockup small { display: block; color: var(--ink-muted); font-size: .65rem; font-weight: 700; letter-spacing: .06em; }
+.site-footer-about p { max-width: 19rem; }
+.site-footer-inner p { color: var(--ink-muted); margin: .5rem 0 0; }
+.site-footer-inner nav { display: grid; align-content: start; gap: .4rem; }
+.site-footer-inner nav strong { margin-bottom: .35rem; }
+.site-footer-inner a { color: var(--brand-strong); text-decoration: none; }
+.site-footer-inner a:hover { text-decoration: underline; }
+.footer-settings { width: fit-content; padding: 0; border: 0; background: none; color: var(--brand-strong); font: inherit; text-align: left; cursor: pointer; }
+.footer-settings:hover { text-decoration: underline; }
+.site-footer-inner small { color: var(--ink-muted); }
+.site-footer-bottom { border-top: 1px solid var(--line); padding: 1rem 1.25rem; color: var(--ink-muted); font-size: .85rem; }
+
+@media (min-width: 700px) {
+  .site-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+  .site-footer-inner { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
 }
 
 .mobile-header {
@@ -137,16 +181,12 @@ body {
 }
 
 .brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 0.75rem;
-  background: var(--brand);
-  color: #ffffff;
-  font-family: 'Noto Sans KR Variable', 'Noto Sans Variable', sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
+  display: block;
+  flex: 0 0 auto;
+  width: 3.15rem;
+  height: 3.15rem;
+  object-fit: contain;
+  border-radius: .75rem;
 }
 
 .brand-mark-small {
@@ -163,7 +203,7 @@ body {
 
 .brand-tagline {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--ink-muted);
 }
@@ -178,13 +218,24 @@ body {
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
   height: 100%;
+  min-height: 0;
 }
 
 .sidebar-brand {
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+  padding: 1.25rem .9rem 1rem;
+}
+
+.sidebar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1rem .9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: none;
 }
 
 .nav-group {
@@ -296,9 +347,13 @@ dialog::backdrop {
   width: 100%;
   height: 100%;
   padding: 1rem;
-  overflow-y: auto;
+  overflow: hidden;
   gap: 0.75rem;
 }
+
+.nav-drawer-panel .sidebar-nav { flex: 1 1 auto; }
+.nav-drawer-panel .sidebar-brand { padding: .5rem 0 .75rem; }
+.nav-drawer-panel .sidebar-scroll { padding: 1rem 0; }
 
 .nav-drawer-top {
   display: flex;
@@ -1370,8 +1425,20 @@ dialog::backdrop {
 
 @media (min-width: 1024px) {
   .app-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
     grid-template-columns: 14.5rem minmax(0, 1fr);
   }
+
+  .shell-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .content-block { margin: 1rem 1rem 0; border-radius: 1.5rem; }
+  .site-footer { margin: 1rem; border-radius: 1.5rem; }
 
   .desktop-sidebar {
     display: block;
@@ -1379,10 +1446,9 @@ dialog::backdrop {
     position: sticky;
     top: 0;
     height: 100dvh;
-    padding: 1.25rem 0.9rem;
+    padding: 0;
     background: var(--surface);
-    border-right: 1px solid var(--line);
-    overflow-y: auto;
+    overflow: hidden;
   }
 
   .mobile-header {
@@ -1877,3 +1943,32 @@ dialog::backdrop {
   font-weight: 700;
   color: var(--ink);
 }
+/* Grammar explorer and independent navigation */
+.nav-group-toggle .nav-chevron { margin-left: auto; font-size: 1.15rem; }
+.nav-sublist { list-style: none; margin: .15rem 0 .35rem 1.15rem; padding: 0 0 0 .55rem; border-left: 2px solid var(--line); }
+.nav-sublink { min-height: 2.5rem; font-size: .86rem; flex-wrap: wrap; }
+.nav-sublink small, .nav-soon { color: var(--ink-muted); font-size: .66rem; font-weight: 500; }
+.nav-soon { margin-left: auto; text-align: right; }
+.grammar-explorer { max-width: 70rem; }
+.grammar-intro { margin: 1.3rem 0 2rem; }
+.grammar-intro h1 { margin: .3rem 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
+.grammar-search { padding: 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); margin-bottom: 2rem; }
+.grammar-search label { display: block; font-weight: 700; margin-bottom: .5rem; }
+.grammar-search-row { display: flex; gap: .5rem; }
+.grammar-search input { min-width: 0; flex: 1; min-height: 3rem; border: 1px solid var(--line); border-radius: .65rem; padding: .6rem .8rem; font: inherit; color: var(--ink); background: var(--bg); }
+.grammar-grid, .grammar-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1rem 0 2rem; }
+.grammar-tile, .grammar-panel { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); box-shadow: 0 5px 16px rgb(23 41 48 / 5%); }
+a.grammar-tile { text-decoration: none; display: flex; flex-direction: column; gap: .55rem; transition: border-color .15s, transform .15s; }
+a.grammar-tile:hover { border-color: var(--brand); transform: translateY(-2px); }
+.grammar-tile h2, .grammar-tile h3 { margin: .3rem 0; font-size: 1.12rem; }
+.grammar-tile p { margin: .25rem 0 .6rem; color: var(--ink-muted); }
+.grammar-tile.grammar-volume-tile, .grammar-tile.grammar-unit-tile { display: flex; flex-direction: row; align-items: flex-start; gap: 1rem; }
+.grammar-tag { display: inline-block; background: var(--brand-soft); color: var(--brand-strong); border-radius: .45rem; font-size: .75rem; font-weight: 700; padding: .25rem .5rem; align-self: flex-start; }
+.grammar-book { flex: 0 0 4.6rem; min-height: 6.2rem; display: flex; flex-direction: column; justify-content: space-between; padding: .5rem; color: white; background: #0e7490; border-radius: .35rem .6rem .6rem .35rem; box-shadow: inset .25rem 0 rgb(0 0 0 / 14%); }
+.grammar-book b { font-size: 2rem; align-self: flex-end; line-height: 1; }.grammar-book small { font-size: .6rem; font-weight: 700; }
+.grammar-book-2, .grammar-book-5 { background: #365b64; }.grammar-book-3, .grammar-book-6 { background: #325c69; }.grammar-book-4 { background: #23666a; }
+.grammar-number { display: grid; place-items: center; flex: 0 0 2.7rem; height: 2.7rem; border-radius: .7rem; background: var(--brand-soft); color: var(--brand-strong); font-weight: 800; }
+.grammar-more { color: var(--brand-strong); font-weight: 700; font-size: .85rem; }
+.grammar-example { background: var(--surface-subtle); border-radius: .6rem; padding: .8rem; display: flex; flex-direction: column; gap: .3rem; }
+.grammar-panel p { line-height: 1.65; }.grammar-panel.grammar-example { background: var(--surface); }
+@media (min-width: 700px) { .grammar-grid, .grammar-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

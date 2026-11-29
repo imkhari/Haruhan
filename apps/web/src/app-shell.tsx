@@ -5,6 +5,12 @@ import { usePreferences } from './preferences-context'
 import { useSession } from './session-context'
 import { SettingsDialog } from './settings-dialog'
 
+function BrandMark({ small = false }: { small?: boolean }) {
+  return (
+    <img className={small ? 'brand-mark brand-mark-small' : 'brand-mark'} src="/haru-logo.png" alt="" aria-hidden="true" />
+  )
+}
+
 function NavIcon({ name }: { name: NavIconName }) {
   const paths: Record<NavIconName, ReactNode> = {
     home: <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
@@ -42,6 +48,13 @@ function SidebarNavContent({
   onOpenSettings(): void
 }) {
   const { state: sessionState } = useSession()
+  const { pathname } = useLocation()
+  const [openGroups, setOpenGroups] = useState({ vocab: true, grammar: true })
+
+  useEffect(() => {
+    if (pathname.startsWith('/grammar')) setOpenGroups((current) => ({ ...current, grammar: true }))
+    if (pathname.startsWith('/vocab') || pathname.startsWith('/alphabet')) setOpenGroups((current) => ({ ...current, vocab: true }))
+  }, [pathname])
 
   const sessionSummary =
     sessionState.status === 'ready'
@@ -58,7 +71,7 @@ function SidebarNavContent({
     <>
       <div className="sidebar-brand">
         <Link className="brand-lockup" to="/" onClick={onNavigate}>
-          <span className="brand-mark" aria-hidden="true">ㅎ</span>
+          <BrandMark />
           <span>
             <span className="brand-name">Haru</span>
             <span className="brand-tagline">Học tiếng Hàn mỗi ngày</span>
@@ -66,10 +79,11 @@ function SidebarNavContent({
         </Link>
       </div>
 
+      <div className="sidebar-scroll">
       <div className="nav-group">
         <p className="nav-group-label" id="nav-group-learning">HỌC TẬP</p>
         <ul className="nav-list" aria-labelledby="nav-group-learning">
-          {LEARNING_NAV_ITEMS.map((item) => (
+          {LEARNING_NAV_ITEMS.filter((item) => !['/alphabet', '/vocab', '/grammar', '/review', '/dictionary'].includes(item.to)).map((item) => (
             <li key={item.to}>
               <NavLink
                 to={item.to}
@@ -82,6 +96,21 @@ function SidebarNavContent({
               </NavLink>
             </li>
           ))}
+          <li><NavLink className={({ isActive }) => isActive ? 'nav-link is-active' : 'nav-link'} to="/dictionary" onClick={onNavigate}><NavIcon name="dictionary" />Tra từ điển</NavLink></li>
+          {(['vocab', 'grammar'] as const).map((group) => (
+            <li key={group}>
+              <button type="button" className="nav-link nav-action nav-group-toggle" aria-expanded={openGroups[group]} onClick={() => setOpenGroups((current) => ({ ...current, [group]: !current[group] }))}>
+                <NavIcon name={group} /><span>{group === 'vocab' ? 'Từ vựng' : 'Ngữ pháp'}</span><span aria-hidden="true" className="nav-chevron">{openGroups[group] ? '⌃' : '⌄'}</span>
+              </button>
+              {openGroups[group] && <ul className="nav-sublist">{(group === 'vocab' ? [
+                { to: '/alphabet', label: 'Bảng chữ cái' }, { to: '/vocab', label: 'Từ vựng' }, { to: '/coming/vocab-notebook', label: 'Sổ tay từ vựng' },
+              ] : [
+                { to: '/grammar', label: 'Ngữ pháp' }, { to: '/coming/grammar-notebook', label: 'Sổ tay ngữ pháp' },
+              ]).map((child) => <li key={child.to}><NavLink to={child.to} className={({ isActive }) => isActive ? 'nav-link nav-sublink is-active' : 'nav-link nav-sublink'} onClick={onNavigate}>{child.label}{child.to.startsWith('/coming/') && <small>Sắp ra mắt</small>}</NavLink></li>)}</ul>}
+            </li>
+          ))}
+          <li><NavLink className={({ isActive }) => isActive ? 'nav-link is-active' : 'nav-link'} to="/review" onClick={onNavigate}><NavIcon name="review" />Ôn tập</NavLink></li>
+          {['Luyện đề', 'AI học tập', 'Bảng xếp hạng', 'Giới thiệu bạn bè', 'Cộng đồng'].map((label, index) => <li key={label}><NavLink to={`/coming/${['tests', 'ai', 'leaderboard', 'referral', 'community'][index]}`} className={({ isActive }) => isActive ? 'nav-link is-active' : 'nav-link'} onClick={onNavigate}><NavIcon name={index === 0 ? 'grammar' : 'account'} /><span>{label}</span><small className="nav-soon">Sắp ra mắt</small></NavLink></li>)}
         </ul>
       </div>
 
@@ -117,6 +146,7 @@ function SidebarNavContent({
       <div className="sidebar-footer">
         <p className="session-pill">{sessionSummary}</p>
       </div>
+      </div>
     </>
   )
 }
@@ -127,6 +157,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const drawerRef = useRef<HTMLDialogElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const settingsTriggerRef = useRef<HTMLElement | null>(null)
   const wasDrawerOpen = useRef(false)
@@ -134,6 +165,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setDrawerOpen(false)
+    bodyRef.current?.scrollTo({ top: 0 })
   }, [pathname])
 
   useEffect(() => {
@@ -196,7 +228,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
       </aside>
 
-      <div className="shell-body">
+      <div className="shell-body" ref={bodyRef}>
         <header className="mobile-header">
           <button
             ref={menuButtonRef}
@@ -211,7 +243,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </svg>
           </button>
           <Link className="mobile-brand" to="/">
-            <span className="brand-mark brand-mark-small" aria-hidden="true">ㅎ</span>
+            <BrandMark small />
             <span>Haru</span>
           </Link>
           <button
@@ -223,9 +255,20 @@ export function AppShell({ children }: { children: ReactNode }) {
           </button>
         </header>
 
-        <main id="main-content" className="page-main" tabIndex={-1}>
-          {children}
-        </main>
+        <div className="content-block">
+          <main id="main-content" className="page-main" tabIndex={-1}>
+            {children}
+          </main>
+        </div>
+        <footer className="site-footer" aria-label="Thông tin Haru">
+          <div className="site-footer-inner">
+            <div className="site-footer-about"><Link className="site-footer-lockup" to="/"><BrandMark /><span><strong className="site-footer-brand">Haru <span lang="ko">하루</span></strong><small>LEARN KOREAN. EVERY DAY.</small></span></Link><p>Học tiếng Hàn mỗi ngày với những bài học nhỏ, rõ ràng và dễ theo dõi.</p></div>
+            <nav aria-label="Khám phá"><strong>Khám phá</strong><Link to="/">Trang chủ</Link><Link to="/learn">Lộ trình học</Link><Link to="/alphabet">Bảng chữ cái</Link><Link to="/textbook/so-cap-1">Giáo trình Sơ cấp 1</Link></nav>
+            <nav aria-label="Kỹ năng học tập"><strong>Kỹ năng học tập</strong><Link to="/vocab">Từ vựng</Link><Link to="/grammar">Ngữ pháp</Link><Link to="/review">Ôn tập</Link><Link to="/dictionary">Tra từ điển</Link></nav>
+            <nav aria-label="Tài khoản"><strong>Haru của bạn</strong><Link to="/account">Tài khoản</Link><button type="button" className="footer-settings" onClick={handleOpenSettings}>Cài đặt học tập</button><Link to="/coming/community">Cộng đồng <small>· Sắp ra mắt</small></Link></nav>
+          </div>
+          <div className="site-footer-bottom">© {new Date().getFullYear()} Haru · Học tiếng Hàn mỗi ngày</div>
+        </footer>
       </div>
 
       <dialog

@@ -69,6 +69,10 @@ function ScopedLearningApp() {
             <Route path="/textbook/:volume" element={<TextbookVolumePage />} />
             <Route path="/textbook/:volume/:unitSlug" element={<TextbookUnitPage />} />
             <Route path="/grammar" element={<GrammarPage />} />
+            <Route path="/grammar/:volume" element={<GrammarPage />} />
+            <Route path="/grammar/:volume/:unit" element={<GrammarPage />} />
+            <Route path="/grammar/:volume/:unit/:point" element={<GrammarPage />} />
+            <Route path="/coming/:feature" element={<ModulePlaceholderPage title="Tính năng đang được chuẩn bị" subtitle="Haru đang phát triển tính năng này." plannedFocus="Bạn có thể tiếp tục học với giáo trình hiện có." />} />
             <Route path="/review" element={<ReviewPage />} />
             <Route
               path="/dictionary"

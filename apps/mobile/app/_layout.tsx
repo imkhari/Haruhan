@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { NavigationMenu } from '../src/navigation-menu'
 import { LearningProvider } from '../src/learning-context'
 import { PreferencesProvider } from '../src/preferences-context'
 import { SessionProvider } from '../src/session-context'
@@ -16,6 +17,7 @@ export default function RootLayout() {
                 headerStyle: { backgroundColor: colors.background },
                 headerTintColor: colors.ink,
                 headerShadowVisible: false,
+                headerRight: () => <NavigationMenu />,
                 contentStyle: { backgroundColor: colors.background },
               }}
             >

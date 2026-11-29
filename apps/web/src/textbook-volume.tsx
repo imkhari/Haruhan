@@ -170,6 +170,7 @@ export function TextbookVolumePage() {
                         </span>
                       </div>
                       <h2 className="textbook-unit-vi">{unit.titleVi}</h2>
+                      {unit.status === 'draft' && <p className="lesson-note">Nội dung đang được biên soạn</p>}
                       <p className="lesson-note">
                         {vocabCount} từ vựng · {unit.grammar.length} ngữ pháp · Đã thuộc {knownVocabCount}/{vocabCount}
                       </p>
