@@ -19,12 +19,12 @@ Học tiếng Hàn từng ngày, bắt đầu từ bảng chữ cái Hangeul.<br
 
 - **Lộ trình Hangeul** gồm bảy bài tiếng Việt, từ nguyên âm và phụ âm đến ghép âm tiết, patchim và quy tắc phát âm.
 - **Bảng chữ cái tương tác** cho phép khám phá 21 nguyên âm và 19 phụ âm đầu, xem ví dụ ghép chữ và nghe các mẫu có bản ghi.
-- **Giáo trình Sơ cấp & Ngữ pháp (`/textbook`, `/grammar`)** gồm 6 khung quyển trình độ với Bài 1–3 Quyển 1 (Sơ cấp 1): flashcard lật thẻ (`Đã thuộc` / `Chưa thuộc`), trắc nghiệm, gõ Hangul, luyện nghe, công thức ngữ pháp và nút đồng bộ cả bài sang `/review`.
+- **Giáo trình Sơ cấp & Ngữ pháp (`/textbook`, `/grammar`)** gồm 6 khung quyển trình độ, với 15 bài Quyển 1 (`362` mục từ, `53` mẫu ngữ pháp) và đầy đủ từ vựng cơ bản, từ mới cuối bài, ngữ pháp cho 15 bài Quyển 2 (`756` mục từ, `47` mẫu ngữ pháp kèm audio Yuna và ví dụ ngữ cảnh): flashcard lật thẻ (`Đã thuộc` / `Chưa thuộc`), trắc nghiệm, gõ Hangul, luyện nghe, công thức ngữ pháp và nút đồng bộ cả bài sang `/review`. Từ vựng và ngữ pháp dựa trên nội dung từ vựng - ngữ pháp của sách; các phần nghe, nói, đọc, viết và văn hóa của sách chưa được số hóa đầy đủ.
 - **Từ vựng TOPIK I & Ôn tập** giúp học từ vựng theo chủ đề (`Chào hỏi`, `Số đếm`, `Đời sống`) có phát âm và ôn tập ngắt quãng (`1 / 3 / 7 / 14 ngày`) lưu trực tiếp trên PostgreSQL.
 - **Luyện tập và theo dõi tiến độ** qua quiz có giải thích từng câu. Bạn có thể học bằng phiên khách rồi nâng cấp lên tài khoản email để đồng bộ giữa các thiết bị.
 - **Cài đặt học tập** cho phép đổi tốc độ phát, ẩn phiên âm Latin và tăng cỡ chữ Hàn.
 
-**Trạng thái dự án** · Bảy bài Hangeul và 18 từ vựng TOPIK I đã được duyệt `published` cho bản MVP trên máy (đồng bộ 40 chữ cái và 18 từ vựng bằng giọng macOS `Yuna .m4a`, kèm 3 bản ghi CC BY-SA 4.0 cho `각`, `간`, `좋다`). [Lộ trình và các mốc duyệt](docs/roadmap.md) · [Ghi công audio](packages/content/audio/README.md)
+**Trạng thái dự án** · Bảy bài Hangeul, 18 từ vựng TOPIK I, 15 bài Quyển 1 và 15 bài Quyển 2 giáo trình *Tiếng Hàn tổng hợp* đã ở trạng thái `published` cho bản trên máy (đồng bộ audio bằng giọng macOS `Yuna .m4a`, kèm 3 bản ghi CC BY-SA 4.0 cho `각`, `간`, `좋다`). [Lộ trình và các mốc duyệt](docs/roadmap.md) · [Ghi công audio](packages/content/audio/README.md)
 
 ## Chạy trên máy
 
@@ -81,7 +81,7 @@ Web / Expo ── HTTP (@haru/api-client) ── Fastify API ── PostgreSQL
 | [`apps/api`](apps/api) | API Fastify với Zod, rate limit `/auth/*`, phiên người học và migration PostgreSQL |
 | [`packages/api-client`](packages/api-client) | HTTP client dùng chung nối các cổng `@haru/learning` với `apps/api` |
 | [`packages/learning`](packages/learning) | Logic học và các cổng lưu trữ viết bằng TypeScript thuần |
-| [`packages/content`](packages/content) | Catalog Hangeul, từ vựng TOPIK I, asset phát âm và bộ sinh nội dung |
+| [`packages/content`](packages/content) | Catalog Hangeul, từ vựng TOPIK I, giáo trình Sơ cấp 1–2, asset phát âm và bộ sinh nội dung |
 
 Web và Expo dùng chung nghiệp vụ học. API lưu tiến độ và cài đặt theo tài khoản hoặc phiên khách trong PostgreSQL. [Kiến trúc chi tiết](docs/architecture.md) · [Quyết định dùng PostgreSQL](docs/adr/0002-postgresql-api.md)
 

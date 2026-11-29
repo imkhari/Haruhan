@@ -110,9 +110,9 @@ export function Pronunciation({ asset, credit, glyph }: { asset: number; credit:
         <Text style={styles.buttonText}>{label}</Text>
       </Pressable>
       {status ? <Text accessibilityLiveRegion="polite" style={styles.body}>{status}</Text> : null}
-      {credit.testOnly ? <Text style={styles.body}>Âm thử kỹ thuật. Dùng để kiểm tra nút nghe.</Text> : (
+      {credit.testOnly ? <Text style={styles.body}>Âm thử kỹ thuật. Dùng để kiểm tra nút nghe.</Text> : credit.synthetic ? null : (
         <Text style={styles.body}>
-          {credit.synthetic ? 'Giọng tổng hợp từ ' : 'Audio của '}
+          Audio của{' '}
           <Text style={styles.textLink} accessibilityRole="link" onPress={() => { void Linking.openURL(credit.sourceUrl).catch(() => {}) }}>{credit.author}</Text>
           {' · '}{licenseUrl ? (
             <Text style={styles.textLink} accessibilityRole="link" onPress={() => { void Linking.openURL(licenseUrl).catch(() => {}) }}>{credit.license}</Text>

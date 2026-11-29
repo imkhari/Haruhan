@@ -321,6 +321,7 @@ export function TextbookUnitPage() {
           <span lang="ko">{unit.titleKo}</span> — {unit.titleVi}
         </h1>
         <p className="page-lead">{unit.objectiveVi}</p>
+        {unit.status === 'draft' && <p className="lesson-note">Nội dung đang được biên soạn.</p>}
       </header>
 
       {loadState.status === 'loading' && (

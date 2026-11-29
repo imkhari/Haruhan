@@ -1,5 +1,11 @@
 import AxeBuilder from '@axe-core/playwright'
+import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+
+const textbookCatalog = JSON.parse(readFileSync(new URL('../packages/content/data/textbook.json', import.meta.url), 'utf8')) as {
+  units: { id: string; vocab: unknown[] }[]
+}
+const firstUnitWordCount = textbookCatalog.units.find((unit) => unit.id === 'so-cap-1-bai-1')!.vocab.length
 
 const VIEWPORTS = [
   { name: 'mobile-360', width: 360, height: 800 },
@@ -32,13 +38,13 @@ test.describe('Step 4 Textbook & Grammar PostgreSQL flow', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Giới thiệu quốc gia và nghề nghiệp')
 
     // Flashcard flip + mark first word Đã thuộc
-    await expect(page.getByText('1 / 12')).toBeVisible()
+    await expect(page.getByText(`1 / ${firstUnitWordCount}`)).toBeVisible()
     await page.locator('.flashcard-card').click()
     await expect(page.locator('.flashcard-card')).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByText('HÀN QUỐC (韓國)').first()).toBeVisible()
 
     await page.getByRole('button', { name: '✓ Đã thuộc' }).click()
-    await expect(page.getByText('1/12 từ')).toBeVisible()
+    await expect(page.getByText(`1/${firstUnitWordCount} từ`)).toBeVisible()
 
     // Switch to Gõ từ vựng mode & check accessible validation + NFC Hangul typing
     await page.getByRole('tab', { name: 'Gõ từ vựng' }).click()
@@ -57,10 +63,10 @@ test.describe('Step 4 Textbook & Grammar PostgreSQL flow', () => {
     await page.getByRole('tab', { name: /Ngữ pháp \(2\)/ }).click()
     await expect(page.getByText('N + 입니다 / 입니까?')).toBeVisible()
 
-    // Switch back to Từ vựng, queue all 12 words to /review, and mark unit completed
-    await page.getByRole('tab', { name: /Từ vựng \(12\)/ }).click()
+    // Switch back to Từ vựng, queue the unit's words, and mark it completed
+    await page.getByRole('tab', { name: `Từ vựng (${firstUnitWordCount})` }).click()
     await page.getByRole('button', { name: '★ Thêm cả bài vào ôn tập' }).click()
-    await expect(page.getByText(/Đã đưa 12 từ vựng của bài vào lịch ôn tập/)).toBeVisible()
+    await expect(page.getByText(`Đã đưa ${firstUnitWordCount} từ vựng của bài vào lịch ôn tập`, { exact: false })).toBeVisible()
 
     await page.getByRole('button', { name: 'Đánh dấu hoàn thành bài' }).click()
     await expect(page.getByRole('button', { name: '✓ Đã hoàn thành bài' })).toBeDisabled()
@@ -68,21 +74,24 @@ test.describe('Step 4 Textbook & Grammar PostgreSQL flow', () => {
     // Reload unit & verify volume progress saved in PostgreSQL
     await page.reload()
     await expect(page.getByRole('button', { name: '✓ Đã hoàn thành bài' })).toBeDisabled()
-    await expect(page.getByText('1/12 từ')).toBeVisible()
+    await expect(page.getByText(`1/${firstUnitWordCount} từ`)).toBeVisible()
 
     await page.getByRole('link', { name: '< Danh sách bài' }).click()
     await expect(page.getByText('1/15 bài (7% hoàn thành)')).toBeVisible()
     await expect(page.getByText('✓ Hoàn thành')).toBeVisible()
 
     // Verify /grammar route renders active Sơ cấp 1 grammar points
-    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Ngữ pháp' }).click()
+    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Ngữ pháp', exact: true }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Ngữ pháp tiếng Hàn' })).toBeVisible()
-    await expect(page.getByText('N + 입니다 / 입니까?').first()).toBeVisible()
+    await page.getByRole('link', { name: /Tiếng Hàn Sơ cấp 1/ }).click()
+    await page.getByRole('link', { name: /Giới thiệu quốc gia và nghề nghiệp/ }).click()
+    await page.getByRole('link', { name: /N \+ 입니다/ }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('N + 입니다 / 입니까?')
 
     // Verify queued textbook word appears on /review
     await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Ôn tập' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Ôn tập thông minh' })).toBeVisible()
-    await expect(page.getByText('Giáo trình')).toBeVisible()
+    await expect(page.getByText('Giáo trình', { exact: true })).toBeVisible()
   })
 
   for (const viewport of VIEWPORTS) {

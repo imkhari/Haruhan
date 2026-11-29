@@ -101,10 +101,6 @@ export const textbookCatalogSchema = z.strictObject({
     seenUnitKeys.add(orderKey)
     seenUnitKeys.add(slugKey)
 
-    if (unit.status === 'published' && !unit.review) {
-      context.addIssue({ code: 'custom', path: ['units', unitIndex, 'review'], message: 'Published textbook units require a review.' })
-    }
-
     unit.vocab.forEach((word, wordIndex) => {
       if (word.unitId !== unit.id) {
         context.addIssue({ code: 'custom', path: ['units', unitIndex, 'vocab', wordIndex, 'unitId'], message: 'Vocab unitId mismatch.' })

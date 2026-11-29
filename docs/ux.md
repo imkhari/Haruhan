@@ -2,15 +2,21 @@
 
 ## Nhận diện thị giác
 
-- **Bảng màu thương hiệu Web và Mobile.** Nút chính và thanh tiến độ dùng cyan `#0E7490`. Chữ nhấn, trạng thái hover và vòng focus Web dùng cyan đậm `#155E75`. Nền mục đang chọn dùng `#CFFAFE` và khối phụ dùng `#ECFEFF`. Giữ nền giấy ấm `#F8F7F2`, thẻ trắng `#FFFFFF`, chữ chính `#172930` và chữ phụ `#41565E`. Màu đỏ báo lỗi và xanh lá báo thành công.
+- **Bảng màu thương hiệu Web và Mobile.** Nút chính và thanh tiến độ dùng cyan `#0E7490`. Chữ nhấn, trạng thái hover và vòng focus Web dùng cyan đậm `#155E75`. Nền mục đang chọn dùng `#CFFAFE` và khối phụ dùng `#ECFEFF`. Trên Web, nền ngoài và các thẻ dùng trắng `#FFFFFF`; chữ chính `#172930` và chữ phụ `#41565E`. Màu đỏ báo lỗi và xanh lá báo thành công.
 - **Kiểu chữ:** `Noto Sans` (tiếng Việt) và `Noto Sans KR` (tiếng Hàn) thông qua Fontsource trên Web và font hệ thống rõ nét trên Mobile. Không dùng nền giấy kẻ ô, chữ viết tay hoặc viền phác thảo.
 - **Tương phản & Tiếp cận:** mọi cặp chữ/nền và điều khiển đạt ngưỡng tối thiểu WCAG 2.2 AA (`>= 4.5:1`), kích thước chạm tối thiểu `44×44 px` trên mobile, tiêu đề và vùng sống (`role="status"` / `role="alert"`) chuẩn hóa cho trình đọc màn hình.
 
 ## Bố cục App Shell & Responsive
 
-- **Desktop Web (`>= 1024 px`):** Sidebar trái (~232 px) bám đầu viewport khi cuộn, chia hai nhóm `HỌC TẬP` và `HỆ THỐNG`, kèm liên kết bỏ qua nội dung chính và nhãn phiên ở chân sidebar. Nội dung bên phải cuộn theo trang. Trang chủ và Lộ trình dùng vùng rộng tối đa 1280 px cho lưới thẻ và trục chặng. Các trang còn lại dùng vùng rộng tối đa 1024 px.
+- **Desktop Web (`>= 1024 px`):** Khung ứng dụng cố định trong viewport. Logo ở đầu sidebar trái (~232 px) cố định; danh sách điều hướng bên dưới và vùng nội dung bên phải cuộn độc lập. Sidebar không có hiệu ứng kéo quá mép; vùng nội dung giữ hiệu ứng cuộn quá mép tự nhiên của trình duyệt mà không truyền cuộn sang khung ngoài. Nội dung nền kẻ ô và chân trang nằm trong hai khối bo góc riêng trong vùng bên phải. Menu Từ vựng và Ngữ pháp có nhóm con; tính năng chưa triển khai được đánh dấu `Sắp ra mắt`.
 - **Mobile Web (`< 1024 px`):** Header sticky gọn (56 px) có nút mở Drawer trượt trái, logo `Haru` và nút `Cài đặt`. Drawer dùng thẻ `<dialog>` mở bằng `showModal()` nên tự động cô lập nền (`inert`), quản lý focus và đóng bằng phím `Esc` hoặc click nền.
-- **Mobile Expo (iOS/Android):** Dùng Expo Router `Stack` tôn trọng safe-area và nút Back hệ thống Android; Trang chủ study-first có bộ chuyển `Theo lộ trình` / `Theo chủ đề`, thẻ tiến độ, các đường dẫn nhanh và màn hình modal `Cài đặt học tập`.
+- **Mobile Expo (iOS/Android):** Dùng Expo Router `Stack` tôn trọng safe-area và nút Back hệ thống Android; nút menu trên header mở điều hướng cuộn được, có nhóm con Từ vựng và Ngữ pháp. Trang chủ có bộ chuyển `Theo lộ trình` / `Theo chủ đề`, thẻ tiến độ và đường dẫn nhanh.
+
+- Khối giấy kẻ ô trên Web cao tối thiểu gần bằng viewport khi nội dung ngắn; chân trang nằm phía dưới và xuất hiện khi cuộn. Khi nội dung dài, khối tự mở rộng theo nội dung.
+
+## Ngữ pháp theo giáo trình
+
+Web và Expo dùng cùng catalog để tìm cấu trúc tiếng Hàn, giải thích và ví dụ tiếng Việt; người học chọn giáo trình → bài → mẫu ngữ pháp. Những quyển chưa có dữ liệu ghi `Sắp ra mắt`. Chi tiết mẫu hiển thị cấu trúc, cách dùng và ví dụ hiện có; không suy diễn tiến độ ngữ pháp từ tiến độ từ vựng. Bài tập và sổ tay ngữ pháp chưa được triển khai.
 
 ## Trang chủ và Lộ trình Web
 

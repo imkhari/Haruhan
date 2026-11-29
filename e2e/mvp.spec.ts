@@ -48,7 +48,7 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     // Check placeholder routes render coming-soon guidance without 404
     await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Tra từ điển' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Tra từ điển Hàn – Việt' })).toBeVisible()
-    await expect(page.getByText('Sắp ra mắt')).toBeVisible()
+    await expect(page.locator('main').getByText('Sắp ra mắt', { exact: true })).toBeVisible()
     await page.getByRole('link', { name: 'Về trang chủ' }).click()
 
     // Primary CTA leads directly to the Hangeul lesson
@@ -254,8 +254,9 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
       if (vp.width >= 1024) {
         const sidebar = page.getByRole('complementary', { name: 'Điều hướng Haru' })
         const initialTop = await sidebar.evaluate((element) => element.getBoundingClientRect().top)
-        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+        const contentScroll = page.locator('.shell-body')
+        await contentScroll.evaluate((element) => { element.scrollTop = element.scrollHeight })
+        await expect.poll(() => contentScroll.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
         await expect.poll(() => sidebar.evaluate((element, top) => (
           Math.abs(element.getBoundingClientRect().top - top)
         ), initialTop)).toBeLessThanOrEqual(1)
@@ -271,11 +272,13 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
       await expect(page.getByRole('heading', { level: 1, name: 'Bảng chữ cái Hangeul' })).toBeVisible()
       const extendedVowels = page.getByRole('button', { name: 'Nguyên âm mở rộng' })
       await extendedVowels.focus()
-      await page.keyboard.press('Enter')
+      await expect(extendedVowels).toBeFocused()
+      await extendedVowels.press('Enter')
       await expect(extendedVowels).toHaveAttribute('aria-pressed', 'true')
       const ye = page.getByRole('button', { name: 'ㅖ', exact: true })
       await ye.focus()
-      await page.keyboard.press('Space')
+      await expect(ye).toBeFocused()
+      await ye.press('Space')
       await expect(ye).toHaveAttribute('aria-pressed', 'true')
       await expect(page.getByRole('heading', { name: 'ㅖ', exact: true })).toBeVisible()
       await checkAccessibilityAndLayout(page)

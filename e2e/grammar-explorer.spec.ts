@@ -1,0 +1,47 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+test('grammar navigation, search, and independently scrollable sidebar', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/grammar')
+  const nav = page.getByRole('navigation', { name: 'Thanh bên Haru' })
+  const sidebar = page.getByRole('complementary', { name: 'Điều hướng Haru' })
+  const brand = sidebar.locator('.sidebar-brand')
+  const brandTop = await brand.evaluate((element) => element.getBoundingClientRect().top)
+  const canScrollIndependently = await sidebar.locator('.sidebar-scroll').evaluate((element) => {
+    const pageY = window.scrollY
+    element.scrollTop = 200
+    return element.scrollTop > 0 && window.scrollY === pageY
+  })
+  expect(canScrollIndependently).toBe(true)
+  expect(await brand.evaluate((element) => element.getBoundingClientRect().top)).toBe(brandTop)
+  expect(await brand.evaluate((element) => getComputedStyle(element).borderBottomWidth)).toBe('0px')
+  expect(await sidebar.evaluate((element) => getComputedStyle(element).borderRightWidth)).toBe('0px')
+  expect(await sidebar.locator('.sidebar-scroll').evaluate((element) => getComputedStyle(element).overscrollBehaviorY)).toBe('none')
+  const content = page.locator('.shell-body')
+  expect(await content.evaluate((element) => getComputedStyle(element).overscrollBehaviorY)).toBe('contain')
+  await content.evaluate((element) => { element.scrollTop = element.scrollHeight })
+  await expect(page.getByRole('contentinfo', { name: 'Thông tin Haru' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Khám phá' }).getByRole('link', { name: 'Giáo trình Sơ cấp 1' })).toBeVisible()
+  expect(await content.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(255, 255, 255)')
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  await content.evaluate((element) => { element.scrollTop = 0 })
+  const toggle = nav.getByRole('button', { name: 'Ngữ pháp', exact: true })
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await toggle.click()
+  const search = page.getByLabel('Tìm mẫu ngữ pháp')
+  await search.fill('kinh trong')
+  await expect(page.getByRole('heading', { name: /Kết quả tìm kiếm/ })).toBeVisible()
+  await expect(page.locator('.grammar-grid a').first()).toBeVisible()
+  await search.fill('zzzzkhongco')
+  await expect(page.getByText('Không tìm thấy mẫu phù hợp. Hãy thử từ khóa khác.')).toBeVisible()
+  await page.getByRole('button', { name: 'Xóa', exact: true }).click()
+  await page.getByRole('link', { name: /Tiếng Hàn Sơ cấp 1/ }).click()
+  await page.getByRole('link', { name: /Giới thiệu quốc gia và nghề nghiệp/ }).click()
+  await page.getByRole('link', { name: /N \+ 입니다/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('N + 입니다 / 입니까?')
+  await expect(page.getByRole('link', { name: 'Mở bài giáo trình' })).toBeVisible()
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze()).violations).toEqual([])
+})

@@ -1,6 +1,7 @@
 import { Pool } from 'pg'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { createApiServer, purgeExpiredSessions } from '../src/app'
+import { loadCatalogIndex } from '../src/catalog-ids'
 import { runMigrations } from '../src/migrate'
 import { startTemporaryPostgresCluster, type TempPostgresCluster } from './pg-test-cluster'
 
@@ -457,7 +458,7 @@ describe('Backend API PostgreSQL integration tests', () => {
       payload: {},
     })
     expect(queueRes.statusCode).toBe(200)
-    expect(queueRes.json()).toEqual({ queuedCount: 12 })
+    expect(queueRes.json()).toEqual({ queuedCount: loadCatalogIndex().textbookVocabIdsByUnit.get('so-cap-1-bai-1')?.length })
 
     const reviewSubmit = await app.inject({
       method: 'POST',
