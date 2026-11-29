@@ -46,8 +46,8 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await expect(page.getByRole('heading', { level: 3, name: 'Hangeul cơ bản' })).toBeVisible()
 
     // Check placeholder routes render coming-soon guidance without 404
-    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Từ vựng' }).click()
-    await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng theo chủ đề' })).toBeVisible()
+    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Tra từ điển' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Tra từ điển Hàn – Việt' })).toBeVisible()
     await expect(page.getByText('Sắp ra mắt')).toBeVisible()
     await page.getByRole('link', { name: 'Về trang chủ' }).click()
 
@@ -169,7 +169,7 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
 
     await page.goto('/')
     const summary = page.getByRole('region', { name: 'Hôm nay học gì?' })
-    await expect(summary.getByRole('alert')).toHaveText('Chưa tải được tiến độ.')
+    await expect(summary.getByRole('alert')).toHaveText(/Mất kết nối PostgreSQL tạm thời\./)
     await expect(summary.getByRole('progressbar')).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Hangeul cơ bản', level: 3 })).toBeVisible()
     progressUnavailable = false
