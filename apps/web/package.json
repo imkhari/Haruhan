@@ -11,17 +11,18 @@
   "dependencies": {
     "@fontsource-variable/noto-sans": "5.3.0",
     "@fontsource-variable/noto-sans-kr": "5.3.1",
+    "@haru/content": "workspace:*",
     "@haru/learning": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-router": "8.5.3",
-    "@haru/content": "workspace:*"
+    "react-router": "8.5.3"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
     "@types/react": "~19.3.0",
     "@types/react-dom": "~19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "fake-indexeddb": "^6.2.8",
     "tailwindcss": "4.3.5",
     "vite": "8.4.0"
   }

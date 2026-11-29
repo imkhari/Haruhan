@@ -1,0 +1,93 @@
+{
+  "lessons": [
+    {
+      "id": "e2e-published-lesson",
+      "slug": "e2e-published-lesson",
+      "schemaVersion": 1,
+      "contentVersion": 1,
+      "order": 1,
+      "status": "published",
+      "titleVi": "Bài đã xuất bản dùng trong kiểm thử",
+      "objectiveVi": "Nhận diện hai ký tự.",
+      "characters": [
+        {
+          "id": "a",
+          "glyph": "ㅏ",
+          "kind": "vowel",
+          "descriptionVi": "Nét ngắn hướng sang phải."
+        },
+        {
+          "id": "eo",
+          "glyph": "ㅓ",
+          "kind": "vowel",
+          "descriptionVi": "Nét ngắn hướng sang trái."
+        }
+      ],
+      "questions": [
+        {
+          "id": "stroke-right",
+          "promptVi": "Ký tự nào có nét ngắn hướng sang phải?",
+          "options": [
+            {
+              "id": "option-a",
+              "characterId": "a"
+            },
+            {
+              "id": "option-eo",
+              "characterId": "eo"
+            }
+          ],
+          "correctOptionId": "option-a",
+          "explanationVi": "Nét ngắn của ㅏ hướng sang phải."
+        }
+      ],
+      "review": {
+        "reviewer": "E2E fixture",
+        "reviewedOn": "2026-11-29"
+      }
+    },
+    {
+      "id": "e2e-draft-lesson",
+      "slug": "e2e-draft-lesson",
+      "schemaVersion": 1,
+      "contentVersion": 1,
+      "order": 2,
+      "status": "draft",
+      "titleVi": "Bài nháp dùng trong kiểm thử",
+      "objectiveVi": "Nhận diện hai ký tự.",
+      "characters": [
+        {
+          "id": "a",
+          "glyph": "ㅏ",
+          "kind": "vowel",
+          "descriptionVi": "Nét ngắn hướng sang phải."
+        },
+        {
+          "id": "eo",
+          "glyph": "ㅓ",
+          "kind": "vowel",
+          "descriptionVi": "Nét ngắn hướng sang trái."
+        }
+      ],
+      "questions": [
+        {
+          "id": "stroke-right",
+          "promptVi": "Ký tự nào có nét ngắn hướng sang phải?",
+          "options": [
+            {
+              "id": "option-a",
+              "characterId": "a"
+            },
+            {
+              "id": "option-eo",
+              "characterId": "eo"
+            }
+          ],
+          "correctOptionId": "option-a",
+          "explanationVi": "Nét ngắn của ㅏ hướng sang phải."
+        }
+      ]
+    }
+  ],
+  "credits": []
+}

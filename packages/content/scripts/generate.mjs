@@ -5,11 +5,6 @@ import { catalogSchema, draftPreviewSchema } from '../src/schema.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'))
-const source = catalogSchema.parse(readJson('data/catalog.json'))
-const fixture = draftPreviewSchema.parse(readJson('fixtures/preview.json'))
-const previewLesson = source.lessons.find((lesson) => lesson.id === fixture.lessonId)
-if (!previewLesson) throw new Error(`Preview lesson ${fixture.lessonId} does not exist.`)
-
 function audioFiles(lessons) {
   return [...new Set(lessons.flatMap((lesson) => lesson.characters.flatMap(
     (character) => character.audio ? [character.audio.src] : [],
@@ -75,34 +70,52 @@ function emit(mode, catalog, fixtureFiles = new Set()) {
   ].join('\n'))
 }
 
-const sourceFiles = audioFiles(source.lessons)
-verifyAudio(sourceFiles, 'audio')
-const published = source.lessons.filter((lesson) => lesson.status === 'published')
-emit('published', { lessons: published, credits: source.credits })
-
-if (previewLesson.status === 'draft') {
-  const characterIds = new Set(previewLesson.characters.map((character) => character.id))
-  for (const characterId of Object.keys(fixture.audioByCharacter)) {
-    if (!characterIds.has(characterId)) throw new Error(`Unknown preview character: ${characterId}`)
-  }
-  const fixtureFiles = new Set(Object.values(fixture.audioByCharacter).map((audio) => audio.src))
-  for (const file of sourceFiles) {
-    if (fixtureFiles.has(file)) throw new Error(`Preview audio name duplicates a catalog file: ${file}`)
-  }
-  verifyAudio(fixtureFiles, 'fixtures/audio')
-  const preview = catalogSchema.parse({
-    lessons: [...published, {
-      ...previewLesson,
-      characters: previewLesson.characters.map((character) => ({
-        ...character,
-        audio: character.audio ?? fixture.audioByCharacter[character.id],
-      })),
-    }],
-    credits: [...source.credits, ...fixture.credits],
-  })
-  emit('preview', preview, fixtureFiles)
+if (process.argv.includes('--e2e-published')) {
+  emitPublished('e2e-published', catalogSchema.parse(readJson('fixtures/e2e/catalog.json')))
 } else {
-  emit('preview', { lessons: published, credits: source.credits })
+  generateCatalog()
 }
 
-console.log(`Catalog validated: ${published.length} published of ${source.lessons.length} lesson(s).`)
+function emitPublished(mode, source) {
+  verifyAudio(audioFiles(source.lessons), 'audio')
+  const published = source.lessons.filter((lesson) => lesson.status === 'published')
+  emit(mode, { lessons: published, credits: source.credits })
+  return published
+}
+
+function generateCatalog() {
+  const source = catalogSchema.parse(readJson('data/catalog.json'))
+  const fixture = draftPreviewSchema.parse(readJson('fixtures/preview.json'))
+  const previewLesson = source.lessons.find((lesson) => lesson.id === fixture.lessonId)
+  if (!previewLesson) throw new Error(`Preview lesson ${fixture.lessonId} does not exist.`)
+
+  const sourceFiles = audioFiles(source.lessons)
+  const published = emitPublished('published', source)
+
+  if (previewLesson.status === 'draft') {
+    const characterIds = new Set(previewLesson.characters.map((character) => character.id))
+    for (const characterId of Object.keys(fixture.audioByCharacter)) {
+      if (!characterIds.has(characterId)) throw new Error(`Unknown preview character: ${characterId}`)
+    }
+    const fixtureFiles = new Set(Object.values(fixture.audioByCharacter).map((audio) => audio.src))
+    for (const file of sourceFiles) {
+      if (fixtureFiles.has(file)) throw new Error(`Preview audio name duplicates a catalog file: ${file}`)
+    }
+    verifyAudio(fixtureFiles, 'fixtures/audio')
+    const preview = catalogSchema.parse({
+      lessons: [...published, {
+        ...previewLesson,
+        characters: previewLesson.characters.map((character) => ({
+          ...character,
+          audio: character.audio ?? fixture.audioByCharacter[character.id],
+        })),
+      }],
+      credits: [...source.credits, ...fixture.credits],
+    })
+    emit('preview', preview, fixtureFiles)
+  } else {
+    emit('preview', { lessons: published, credits: source.credits })
+  }
+
+  console.log(`Catalog validated: ${published.length} published of ${source.lessons.length} lesson(s).`)
+}

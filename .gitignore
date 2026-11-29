@@ -8,3 +8,5 @@ coverage/
 supabase/.temp/
 supabase/.branches/
 packages/content/generated/
+playwright-report/
+test-results/

@@ -5,7 +5,7 @@
 | P00 | Phạm vi MVP, stack web/mobile/backend và quyết định theo mốc | Hoàn tất phần lập kế hoạch ngày 29/11/2026 | [P00 Khởi động](../.github/prompts/haru-00-kickoff.prompt.md) |
 | P01 | pnpm workspace, khung React web và Expo iOS/Android, Supabase local, CI nền | Đã triển khai, còn kiểm tra iOS Simulator và Docker | [P01 Nền tảng](../.github/prompts/haru-01-foundation.prompt.md) |
 | P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Đã triển khai, bài đầu chờ duyệt | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
-| P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Sẵn sàng phát triển với bản xem trước | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
+| P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Đã triển khai với bản xem trước; còn kiểm tra iOS Simulator, VoiceOver/TalkBack và thiết bị thật | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
 | P04 | Supabase Auth và đồng bộ tiến độ giữa web/mobile | Theo nhu cầu sau MVP | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
 | P05 | Preview web, build thử nghiệm iOS/Android và kiểm tra thiết bị thật | Chưa triển khai | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
 
@@ -30,6 +30,15 @@
 - **Audio:** đã tìm và tích hợp âm tiết 아 có ghi công CC BY-SA 4.0 trong bản xem trước. ㅓ có âm thử kỹ thuật, còn ㅗ và ㅜ hiển thị thông báo chưa có bản ghi. Nguồn cho các âm còn thiếu và các điểm cần kiểm tra nằm trong [tài liệu nội dung](content.md).
 - **Đã kiểm tra:** lint, typecheck, 9 unit test, build web và bundle iOS/Android. Web đã thử bàn phím, route lỗi, phát bản ghi, chuyển ký tự/rời màn và thông báo audio lỗi. Android emulator đã thử lộ trình, đổi ký tự, phát âm thử và slug sai. Bản production không chứa ID bài draft hoặc hai audio của bản xem trước.
 - **Còn kiểm tra:** bài và audio chờ xác nhận duyệt trước khi xuất bản. iOS Simulator, VoiceOver và TalkBack còn cần kiểm tra với môi trường phù hợp.
+
+## Kết quả P03
+
+- **Quiz và tiến độ dùng chung:** bổ sung `evaluateLessonQuiz`, `computeLearningPath`, `createGetLearningPath`, `createSubmitLessonQuiz` và port `ProgressRepository` trong `@haru/learning`. Giao diện web và mobile có quiz nhận diện, kiểm tra chọn đủ đáp án, giải thích tiếng Việt, thử lại, giữ phản hồi và cho thử lưu lại khi lỗi, cập nhật tiến độ và CTA **Bắt đầu học** / **Tiếp tục học** / **Xem lộ trình**.
+- **Lưu trữ thiết bị:** adapter web dùng IndexedDB (`haru_learning`) và adapter mobile dùng `expo-sqlite` (`haru_learning.db`) với khóa duy nhất và giao dịch giữ thời điểm hoàn thành đầu tiên khi ghi lặp hoặc đồng thời.
+- **Đã kiểm tra:** lint, typecheck, 19 unit test (catalog, quiz, catalog rỗng, bài đã gỡ, bài tiếp theo, ghi lặp/đồng thời và lỗi lưu cho cả IndexedDB và SQLite), Playwright 12 test trên Chromium và WebKit (luồng học → quiz → lỗi lưu/retry → hoàn thành → reload → nộp lại, responsive 360/768/1440 px, thao tác bàn phím, 404 slug, axe WCAG 2.2 AA và build production với catalog kiểm thử riêng), `check:expo`, bundle iOS/Android và Android emulator `Medium_Phone` qua Expo Go (học, quiz sai/làm lại/đúng, về lộ trình `1/1`, nút Back Android, `am force-stop` và mở lại app giữ nguyên tiến độ SQLite).
+- **Sửa sau rà soát:** quiz khóa đáp án khi nộp và khóa làm lại khi lưu lại. IndexedDB mở lại được sau lỗi đồng bộ tạm thời. Test production dùng catalog riêng có cả bài published và bài draft. Đã chạy lại lint, typecheck, unit test, Playwright, build web và xuất bundle native sau sửa.
+- **Còn kiểm tra:** bài đầu tiên (`nguyen-am-co-ban`) vẫn ở trạng thái `draft` chờ duyệt nội dung và audio ([D01, D02](#quyết-định-cần-xác-nhận-theo-thời-điểm)); iOS Simulator (máy chỉ có Xcode Command Line Tools, chưa có `simctl`), VoiceOver/TalkBack thực tế và kiểm tra trên thiết bị thật.
+- **Bàn giao:** MVP-01–05 đạt trên web và Android emulator với bản xem trước. Nếu ưu tiên tài khoản và đồng bộ giữa các thiết bị, tiếp tục [P04](../.github/prompts/haru-04-sync.prompt.md); nếu hoãn P04, chốt duyệt nội dung bài đầu (D01, D02) rồi chuyển sang [P05](../.github/prompts/haru-05-release.prompt.md).
 
 ## Quyết định cần xác nhận theo thời điểm
 

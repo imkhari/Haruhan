@@ -8,6 +8,19 @@ export type HangeulCharacter = {
   audio?: { src: string; creditId: string }
 }
 
+export type HangeulQuestionOption = {
+  id: string
+  characterId: string
+}
+
+export type HangeulQuestion = {
+  id: string
+  promptVi: string
+  options: readonly HangeulQuestionOption[]
+  correctOptionId: string
+  explanationVi: string
+}
+
 export type HangeulLesson = {
   id: string
   slug: string
@@ -19,13 +32,7 @@ export type HangeulLesson = {
   objectiveVi: string
   review?: { reviewer: string; reviewedOn: string }
   characters: readonly HangeulCharacter[]
-  questions: readonly {
-    id: string
-    promptVi: string
-    options: readonly { id: string; characterId: string }[]
-    correctOptionId: string
-    explanationVi: string
-  }[]
+  questions: readonly HangeulQuestion[]
 }
 
 export type AudioCredit = {

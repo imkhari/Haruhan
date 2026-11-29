@@ -4,7 +4,7 @@
 
 Haru là ứng dụng học tiếng Hàn trên web, iOS và Android hướng tới người Việt. Mục tiêu bản đầu là giúp người mới học một bài Hangeul ngắn, nghe chữ, tự kiểm tra và quay lại đúng bài đang học.
 
-P02 có lộ trình và màn tra bốn nguyên âm Hangeul trên web và mobile. Bài đầu hiện có trong bản xem trước để duyệt nội dung. Trạng thái kiểm thử và việc còn lại nằm trong [lộ trình](docs/roadmap.md).
+P03 bổ sung quiz nhận diện, giải thích tiếng Việt và lưu tiến độ khách trên web (IndexedDB) và mobile (Expo SQLite). Bài đầu hiện có trong bản xem trước để duyệt nội dung. Trạng thái kiểm thử và việc còn lại nằm trong [lộ trình](docs/roadmap.md).
 
 ## Bắt đầu
 
@@ -66,6 +66,7 @@ pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+pnpm test:e2e
 pnpm check:expo
 pnpm build:mobile
 ```
