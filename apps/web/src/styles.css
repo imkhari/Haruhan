@@ -42,12 +42,13 @@
 body {
   margin: 0;
   min-height: 100dvh;
+  background: var(--bg);
   /* Cyan grid paper — thin 1 px lines on light-cyan base, 20 px cells */
   background-color: #e8f9fb;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.09) 1px, transparent 1px);
-  background-size: 20px 20px;
+    linear-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
   color: var(--ink);
   font-size: 1rem;
   line-height: 1.6;
@@ -90,6 +91,7 @@ body {
   min-width: 0;
   display: flex;
   flex-direction: column;
+  background: var(--bg);
   background: transparent;
 }
 
@@ -807,11 +809,28 @@ dialog::backdrop {
   opacity: 0.3;
 }
 
-.textbook-cover[data-volume='2'] { --cover-ground: #a5f3fc; }
-.textbook-cover[data-volume='3'] { --cover-ground: #67d8ee; }
-.textbook-cover[data-volume='4'] { --cover-ground: #0e7490; --cover-ink: #fff; }
-.textbook-cover[data-volume='5'] { --cover-ground: #155e75; --cover-ink: #fff; }
-.textbook-cover[data-volume='6'] { --cover-ground: #123f50; --cover-ink: #fff; }
+.textbook-cover[data-volume='2'] {
+  --cover-ground: #a5f3fc;
+}
+
+.textbook-cover[data-volume='3'] {
+  --cover-ground: #67d8ee;
+}
+
+.textbook-cover[data-volume='4'] {
+  --cover-ground: #0e7490;
+  --cover-ink: #fff;
+}
+
+.textbook-cover[data-volume='5'] {
+  --cover-ground: #155e75;
+  --cover-ink: #fff;
+}
+
+.textbook-cover[data-volume='6'] {
+  --cover-ground: #123f50;
+  --cover-ink: #fff;
+}
 
 .textbook-volume {
   margin: 0;
@@ -952,7 +971,7 @@ dialog::backdrop {
   gap: 0.5rem;
 }
 
-.timeline-stage > .card-description {
+.timeline-stage>.card-description {
   max-width: 68ch;
 }
 
@@ -995,8 +1014,14 @@ dialog::backdrop {
   background: var(--brand-soft);
 }
 
-.lesson-row-copy { grid-area: copy; }
-.lesson-card .lesson-badges { grid-area: status; gap: 0.35rem; }
+.lesson-row-copy {
+  grid-area: copy;
+}
+
+.lesson-card .lesson-badges {
+  grid-area: status;
+  gap: 0.35rem;
+}
 
 .lesson-row-number {
   grid-area: number;
@@ -1401,7 +1426,7 @@ dialog::backdrop {
   }
 }
 
-.hangeul-lesson-group > h3 {
+.hangeul-lesson-group>h3 {
   margin: 0.5rem 0 0;
   color: var(--brand-strong);
   font-size: 0.875rem;
