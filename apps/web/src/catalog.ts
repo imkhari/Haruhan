@@ -1,4 +1,4 @@
-import { audioSources, credits, groups, lessons } from '@haru/content'
+import { audioSources, credits, groups, lessons, textbookUnits, textbookVolumes, vocabItems, vocabTopics } from '@haru/content'
 import { createLessonCatalog, getAlphabetGroups, withPlayableQuiz } from '@haru/learning'
 
 export const lessonCatalog = createLessonCatalog(lessons.map((lesson) => withPlayableQuiz(lesson, (audio) => {
@@ -8,6 +8,7 @@ export const lessonCatalog = createLessonCatalog(lessons.map((lesson) => withPla
 
 export const lessonGroups = groups
 export const alphabetGroups = getAlphabetGroups(groups, lessonCatalog.list())
+export { textbookUnits, textbookVolumes, vocabItems, vocabTopics }
 
 export function findAudio(source: string, creditId: string) {
   const uri = audioSources[source]

@@ -3,13 +3,18 @@ import { Link, Route, Routes, useParams } from 'react-router'
 import { AccountScreen } from './account'
 import { AppShell } from './app-shell'
 import { lessonCatalog } from './catalog'
+import { GrammarPage } from './grammar'
 import { HomePage } from './home'
 import { LearnPathPage } from './learn-path'
 import { LearningProvider } from './learning-context'
 import { LessonScreen } from './lesson'
 import { ModulePlaceholderPage } from './module-placeholder'
 import { PreferencesProvider } from './preferences-context'
+import { ReviewPage } from './review'
 import { SessionProvider, useSession } from './session-context'
+import { TextbookUnitPage } from './textbook-unit'
+import { TextbookVolumePage } from './textbook-volume'
+import { VocabPage } from './vocab'
 
 function LessonRoute() {
   const { slug } = useParams()
@@ -60,36 +65,11 @@ function ScopedLearningApp() {
             <Route path="/learn" element={<LearnPathPage />} />
             <Route path="/learn/hangeul/:slug" element={<LessonRoute />} />
             <Route path="/alphabet" element={<AlphabetPage />} />
-            <Route
-              path="/vocab"
-              element={(
-                <ModulePlaceholderPage
-                  title="Từ vựng theo chủ đề"
-                  subtitle="Kho từ vựng nền tảng TOPIK I chia theo chủ đề đời sống và ví dụ tiếng Việt."
-                  plannedFocus="Nội dung từ vựng đang được biên soạn và gắn bản ghi phát âm. Bạn có thể hoàn thành Hangeul cơ bản trước."
-                />
-              )}
-            />
-            <Route
-              path="/grammar"
-              element={(
-                <ModulePlaceholderPage
-                  title="Ngữ pháp tiếng Hàn"
-                  subtitle="Hệ thống mẫu câu cơ bản, tiểu từ và hướng dẫn tránh nhầm lẫn cho người Việt."
-                  plannedFocus="Chặng ngữ pháp sẽ kết nối với vốn từ vựng TOPIK I sau khi hoàn thiện bảng chữ cái Hangeul."
-                />
-              )}
-            />
-            <Route
-              path="/review"
-              element={(
-                <ModulePlaceholderPage
-                  title="Ôn tập thông minh"
-                  subtitle="Tổng hợp nhanh những ký tự, từ vựng và câu quiz bạn cần củng cố."
-                  plannedFocus="Hệ thống nhắc ôn sẽ dựa trực tiếp trên lịch sử hoàn thành và kết quả quiz lưu trong PostgreSQL."
-                />
-              )}
-            />
+            <Route path="/vocab" element={<VocabPage />} />
+            <Route path="/textbook/:volume" element={<TextbookVolumePage />} />
+            <Route path="/textbook/:volume/:unitSlug" element={<TextbookUnitPage />} />
+            <Route path="/grammar" element={<GrammarPage />} />
+            <Route path="/review" element={<ReviewPage />} />
             <Route
               path="/dictionary"
               element={(

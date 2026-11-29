@@ -1,5 +1,5 @@
 import { copyFile, mkdir } from 'node:fs/promises'
-import { lessons } from '../../../packages/content/generated/published/catalog.ts'
+import { lessons, textbookUnits, textbookVolumes } from '../../../packages/content/generated/published/catalog.ts'
 
 const dist = new URL('../dist/', import.meta.url)
 const entry = new URL('index.html', dist)
@@ -12,6 +12,8 @@ const routes = [
   'review',
   'dictionary',
   ...lessons.map(({ slug }) => `learn/hangeul/${slug}`),
+  ...textbookVolumes.map(({ slug }) => `textbook/${slug}`),
+  ...textbookUnits.map(({ volumeId, slug }) => `textbook/${volumeId}/${slug}`),
 ]
 
 // Pre-materialize entry points for directory-index hosts. The 404 document lets

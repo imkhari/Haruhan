@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { alphabetGroups } from '../src/catalog'
+import { alphabetGroups, lessonCatalog, textbookUnits, textbookVolumes, vocabItems } from '../src/catalog'
 import { useLearning } from '../src/learning-context'
 import { useSession } from '../src/session-context'
 import { ActionButton, PrimaryLink, ProgressSummary, Screen, colors, styles } from '../src/ui'
@@ -32,8 +32,8 @@ const STAGES = [
     title: 'Từ vựng TOPIK I',
     description: 'Từ vựng nền tảng theo chủ đề giao tiếp hàng ngày.',
     href: '/vocab' as const,
-    active: false,
-    cta: 'Xem mục từ vựng',
+    active: vocabItems.length > 0,
+    cta: vocabItems.length > 0 ? 'Học từ vựng' : 'Xem mục từ vựng',
   },
   {
     id: 'stage-4',
@@ -41,17 +41,17 @@ const STAGES = [
     title: 'Ngữ pháp & Ghép câu',
     description: 'Cấu trúc câu cơ bản và luyện phản xạ đọc hiểu ngắn.',
     href: '/grammar' as const,
-    active: false,
-    cta: 'Xem mục ngữ pháp',
+    active: textbookUnits.length > 0,
+    cta: textbookUnits.length > 0 ? 'Học ngữ pháp' : 'Xem mục ngữ pháp',
   },
 ] as const
 
 const TOPICS = [
   { id: 't-learn', title: 'Lộ trình Hangeul', href: '/learn' as const, active: true },
   { id: 't-alphabet', title: 'Bảng chữ cái', href: '/alphabet' as const, active: alphabetGroups.length > 0 },
-  { id: 't-vocab', title: 'Từ vựng', href: '/vocab' as const, active: false },
-  { id: 't-grammar', title: 'Ngữ pháp', href: '/grammar' as const, active: false },
-  { id: 't-review', title: 'Ôn tập', href: '/review' as const, active: false },
+  { id: 't-vocab', title: 'Từ vựng', href: '/vocab' as const, active: vocabItems.length > 0 },
+  { id: 't-grammar', title: 'Ngữ pháp', href: '/grammar' as const, active: textbookUnits.length > 0 },
+  { id: 't-review', title: 'Ôn tập', href: '/review' as const, active: lessonCatalog.list().length > 0 || vocabItems.length > 0 || textbookUnits.length > 0 },
   { id: 't-dict', title: 'Tra từ điển', href: '/dictionary' as const, active: false },
 ] as const
 
@@ -193,6 +193,20 @@ export default function HomeScreen() {
           ))}
         </View>
       )}
+
+      <View style={homeStyle.systemSection}>
+        <Text accessibilityRole="header" style={styles.subtitle}>Tiếng Hàn tổng hợp (Quyển 1–6)</Text>
+        <View style={styles.actionRow}>
+          {textbookVolumes.map((volume) => (
+            <PrimaryLink
+              key={volume.id}
+              href={{ pathname: '/textbook/[volume]', params: { volume: volume.slug } }}
+              label={`Quyển ${volume.number}: ${volume.levelLabel}`}
+              secondary={volume.status !== 'active'}
+            />
+          ))}
+        </View>
+      </View>
 
       <View style={homeStyle.systemSection}>
         <Text accessibilityRole="header" style={styles.subtitle}>Hệ thống & Cài đặt</Text>

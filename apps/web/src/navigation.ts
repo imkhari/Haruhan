@@ -1,4 +1,4 @@
-import { alphabetGroups } from './catalog'
+import { alphabetGroups, lessonCatalog, textbookUnits, vocabItems } from './catalog'
 
 export type NavIconName =
   | 'home'
@@ -67,8 +67,8 @@ export const STUDY_STAGES: readonly StudyStageItem[] = [
     title: 'Từ vựng nền tảng TOPIK I',
     description: 'Học nhóm từ vựng giao tiếp và TOPIK sơ cấp gắn ngữ cảnh hàng ngày.',
     to: '/vocab',
-    status: 'upcoming',
-    ctaLabel: 'Xem chủ đề từ vựng',
+    status: vocabItems.length > 0 ? 'active' : 'upcoming',
+    ctaLabel: vocabItems.length > 0 ? 'Học từ vựng' : 'Xem chủ đề từ vựng',
   },
   {
     id: 'stage-4-grammar',
@@ -77,8 +77,8 @@ export const STUDY_STAGES: readonly StudyStageItem[] = [
     title: 'Ngữ pháp & Ghép câu',
     description: 'Cấu trúc câu cơ bản, trợ từ và thực hành phản xạ đọc hiểu ngắn.',
     to: '/grammar',
-    status: 'upcoming',
-    ctaLabel: 'Xem mục ngữ pháp',
+    status: textbookUnits.length > 0 ? 'active' : 'upcoming',
+    ctaLabel: textbookUnits.length > 0 ? 'Học ngữ pháp' : 'Xem mục ngữ pháp',
   },
 ]
 
@@ -108,23 +108,23 @@ export const STUDY_TOPICS: readonly StudyTopicItem[] = [
   {
     id: 'topic-vocab',
     title: 'Từ vựng theo chủ đề',
-    description: 'Kho từ vựng TOPIK I kèm ví dụ tiếng Việt và âm thanh minh họa.',
+    description: 'Kho từ vựng TOPIK I kèm ví dụ tiếng Việt và lưu tiến độ trên PostgreSQL.',
     to: '/vocab',
-    status: 'upcoming',
+    status: vocabItems.length > 0 ? 'active' : 'upcoming',
   },
   {
     id: 'topic-grammar',
     title: 'Ngữ pháp cốt lõi',
     description: 'Điểm ngữ pháp nền tảng trình bày gọn theo mẫu câu dễ áp dụng.',
     to: '/grammar',
-    status: 'upcoming',
+    status: textbookUnits.length > 0 ? 'active' : 'upcoming',
   },
   {
     id: 'topic-review',
     title: 'Ôn tập ngắt quãng',
-    description: 'Tổng hợp những ký tự và từ dễ nhầm để luyện phản xạ nhớ lâu.',
+    description: 'Tổng hợp những bài Hangeul và từ vựng đã học đến hạn ôn phản xạ nhớ lâu.',
     to: '/review',
-    status: 'upcoming',
+    status: lessonCatalog.list().length > 0 || vocabItems.length > 0 || textbookUnits.length > 0 ? 'active' : 'upcoming',
   },
   {
     id: 'topic-dictionary',

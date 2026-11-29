@@ -20,6 +20,7 @@
   --ko-glyph-size: clamp(3rem, 8vw, 3.75rem);
   --ko-tile-size: 1.9rem;
   --ko-option-size: 2rem;
+  --ko-vocab-size: clamp(1.75rem, 4vw, 2.25rem);
   font-family: 'Noto Sans Variable', 'Noto Sans KR Variable', system-ui, -apple-system, sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -29,6 +30,7 @@
   --ko-glyph-size: clamp(3.8rem, 10vw, 4.75rem);
   --ko-tile-size: 2.35rem;
   --ko-option-size: 2.45rem;
+  --ko-vocab-size: clamp(2.15rem, 5vw, 2.85rem);
 }
 
 *,
@@ -597,7 +599,7 @@ dialog::backdrop {
   width: 100%;
   height: 0.65rem;
   appearance: none;
-  overflow: hidden;
+  overflow: clip;
   border: 0;
   border-radius: 999px;
   background: var(--line);
@@ -1399,4 +1401,449 @@ dialog::backdrop {
   color: var(--brand-strong);
   font-size: 0.875rem;
   font-weight: 750;
+}
+
+/* Vocab & Spaced Review */
+.vocab-topics {
+  justify-self: start;
+}
+
+.vocab-topic-section,
+.review-session {
+  display: grid;
+  gap: 1rem;
+}
+
+.vocab-topic-header h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.vocab-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .vocab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.vocab-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.vocab-card.is-learned {
+  border-color: var(--success-border);
+}
+
+.vocab-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.vocab-korean,
+.review-prompt-ko {
+  margin: 0;
+  font-family: 'Noto Sans KR Variable', 'Noto Sans Variable', sans-serif;
+  font-size: var(--ko-vocab-size);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--brand-strong);
+}
+
+.vocab-meaning,
+.vocab-roman,
+.vocab-example {
+  margin: 0;
+}
+
+.vocab-example {
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.vocab-card-actions {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.review-card {
+  gap: 1rem;
+}
+
+.review-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.review-option-text {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.textbook-cover-link {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.textbook-cover-link:focus-visible {
+  outline: 3px solid var(--brand-strong);
+  outline-offset: 3px;
+  border-radius: 0.45rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--brand-strong);
+  font-weight: 650;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.textbook-units-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .textbook-units-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.textbook-unit-card {
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.textbook-unit-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-1px);
+}
+
+.textbook-unit-card.is-completed {
+  border-color: var(--success-border);
+}
+
+.textbook-unit-num {
+  flex: none;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.6rem;
+  background: var(--brand);
+  color: var(--surface);
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+}
+
+.textbook-unit-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.textbook-unit-ko {
+  font-family: 'Noto Sans KR Variable', sans-serif;
+  font-weight: 750;
+  font-size: 1.1rem;
+  color: var(--brand-strong);
+}
+
+.textbook-unit-vi {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.unit-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.unit-section-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.2rem;
+}
+
+.unit-tab {
+  position: relative;
+  flex: none;
+  padding: 0.65rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem 0.6rem 0 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.unit-tab[aria-selected='true'] {
+  color: var(--brand-strong);
+}
+
+.unit-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -0.2rem;
+  border-block-end: 3px solid var(--brand);
+}
+
+.unit-panel-inner {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.flashcard-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.flashcard-stage {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.flashcard-card {
+  width: 100%;
+  min-height: 15.5rem;
+  padding: 1.5rem;
+  border-radius: 1.1rem;
+  border: 2px solid var(--brand-soft);
+  background: linear-gradient(180deg, var(--brand-soft) 0%, var(--surface) 65%);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.flashcard-card.is-flipped {
+  border-color: var(--brand);
+  background: var(--surface);
+}
+
+.flashcard-face {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+}
+
+.flashcard-korean {
+  margin: 0;
+  font-family: 'Noto Sans KR Variable', 'Noto Sans Variable', sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 800;
+  color: var(--brand-strong);
+}
+
+.flashcard-meaning {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.hanja-line {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #855124;
+  letter-spacing: 0.02em;
+}
+
+.flashcard-audio {
+  display: flex;
+  justify-content: center;
+}
+
+.flashcard-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@media (min-width: 600px) {
+  .flashcard-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.button-danger {
+  background: #a4262c;
+  color: #fff;
+  border-color: #a4262c;
+}
+
+.button-danger:hover {
+  background: #871c22;
+}
+
+.study-modes-bar {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.study-modes-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.unit-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mode-practice-panel {
+  padding: 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-weight: 700;
+}
+
+.form-field input {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: #a4262c;
+  background: #fff5f5;
+}
+
+.toggle-known-btn {
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.unit-vocab-list-section,
+.unit-grammar-sections {
+  display: grid;
+  gap: 1rem;
+}
+
+.unit-grammar-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.grammar-card {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.grammar-card h2,
+.grammar-card h3,
+.grammar-card p {
+  margin: 0;
+}
+
+.grammar-pattern {
+  font-family: 'Noto Sans KR Variable', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--brand-strong);
+}
+
+.grammar-examples {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.grammar-example-item {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.65rem;
+  background: var(--bg);
+}
+
+.grammar-example-ko {
+  font-family: 'Noto Sans KR Variable', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
 }

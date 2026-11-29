@@ -24,6 +24,8 @@ export default function RootLayout() {
               <Stack.Screen name="learn/hangeul/[slug]" options={{ title: 'Bài học Hangeul' }} />
               <Stack.Screen name="alphabet" options={{ title: 'Bảng chữ cái' }} />
               <Stack.Screen name="vocab" options={{ title: 'Từ vựng' }} />
+              <Stack.Screen name="textbook/[volume]" options={{ title: 'Giáo trình' }} />
+              <Stack.Screen name="textbook/[volume]/[slug]" options={{ title: 'Bài giáo trình' }} />
               <Stack.Screen name="grammar" options={{ title: 'Ngữ pháp' }} />
               <Stack.Screen name="review" options={{ title: 'Ôn tập' }} />
               <Stack.Screen name="dictionary" options={{ title: 'Tra từ điển' }} />

@@ -1,32 +1,26 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { Link } from 'react-router'
+import { textbookVolumes } from './catalog'
 import { STUDY_STAGES, STUDY_TOPICS } from './navigation'
 import { StudySummary } from './study-summary'
 
 type StudyViewMode = 'path' | 'topic'
-
-const TEXTBOOK_VOLUMES = [
-  { number: 1, level: 'Sơ cấp', glyph: '초' },
-  { number: 2, level: 'Sơ cấp', glyph: '초' },
-  { number: 3, level: 'Trung cấp', glyph: '중' },
-  { number: 4, level: 'Trung cấp', glyph: '중' },
-  { number: 5, level: 'Cao cấp', glyph: '고' },
-  { number: 6, level: 'Cao cấp', glyph: '고' },
-] as const
 
 function TextbookShelf() {
   return (
     <section className="textbook-shelf" id="tieng-han-tong-hop" aria-labelledby="textbook-heading">
       <header className="textbook-heading">
         <h3 id="textbook-heading">Tiếng Hàn tổng hợp</h3>
-        <p>Nội dung học theo giáo trình đang được chuẩn bị.</p>
+        <p>Chọn quyển giáo trình để học từ vựng, ngữ pháp, flashcard và ôn tập theo từng bài.</p>
       </header>
       <ol className="textbook-grid" aria-label="Sáu quyển Tiếng Hàn tổng hợp">
-        {TEXTBOOK_VOLUMES.map(({ number, level, glyph }) => (
-          <li key={number} className="textbook-cover" data-volume={number}>
-            <p className="textbook-volume">Quyển {number}</p>
-            <span className="textbook-glyph" lang="ko" aria-hidden="true">{glyph}</span>
-            <h4>{level}</h4>
+        {textbookVolumes.map((volume) => (
+          <li key={volume.id} className="textbook-cover" data-volume={volume.number}>
+            <Link className="textbook-cover-link" to={`/textbook/${volume.slug}`}>
+              <p className="textbook-volume">Quyển {volume.number}</p>
+              <span className="textbook-glyph" lang="ko" aria-hidden="true">{volume.glyph}</span>
+              <h4>{volume.levelLabel}</h4>
+            </Link>
           </li>
         ))}
       </ol>
