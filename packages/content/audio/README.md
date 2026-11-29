@@ -11,4 +11,4 @@ Các tệp dưới đây do **HappyMidnight** thu và phát hành theo [CC BY-SA
 | [ko-gan.mp3](ko-gan.mp3) | 간 | Patchim và CVC | [간 trên Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ko-%EA%B0%84.ogg) |
 | [ko-jota.mp3](ko-jota.mp3) | 좋다 | Quy tắc phát âm, ví dụ bật hơi hóa | [좋다 trên Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ko-%EC%A2%8B%EB%8B%A4.ogg) |
 
-Các bản ghi đang dùng trong catalog draft. Âm thử kỹ thuật `haru-test-tone.wav` thuộc fixture và có ghi công riêng.
+Các bản ghi trên đã được duyệt (`review.reviewer: "Tuan Khai (Haru Team)"`). Trong bản xem trước/MVP hiện tại, toàn bộ 40 chữ cái Hangeul (39 tệp âm tiết duy nhất), các âm tiết ghép CV tương ứng và 18 từ vựng TOPIK I dùng đồng nhất một giọng macOS `Yuna (ko_KR)` (`ko-yuna-*.m4a`), còn `ko-gak.mp3`, `ko-gan.mp3`, `ko-jota.mp3` tiếp tục dùng bản ghi của HappyMidnight; cần thay bộ tệp `ko-yuna-*.m4a` bằng bản thu hoặc Cloud TTS có giấy phép phân phối công khai trước khi phát hành rộng rãi. Âm thử kỹ thuật `haru-test-tone.wav` thuộc fixture và có ghi công riêng.

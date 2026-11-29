@@ -1,0 +1,805 @@
+{
+  "volumes": [
+    {
+      "id": "so-cap-1",
+      "number": 1,
+      "slug": "so-cap-1",
+      "titleVi": "Tiếng Hàn Sơ cấp 1",
+      "subtitleVi": "Sơ cấp 1 — 15 bài nền tảng cho người mới bắt đầu",
+      "levelLabel": "Sơ cấp",
+      "glyph": "초",
+      "plannedUnitCount": 15,
+      "status": "active"
+    },
+    {
+      "id": "so-cap-2",
+      "number": 2,
+      "slug": "so-cap-2",
+      "titleVi": "Tiếng Hàn Sơ cấp 2",
+      "subtitleVi": "Sơ cấp 2 — Giao tiếp sinh hoạt mở rộng",
+      "levelLabel": "Sơ cấp",
+      "glyph": "초",
+      "plannedUnitCount": 15,
+      "status": "upcoming"
+    },
+    {
+      "id": "trung-cap-1",
+      "number": 3,
+      "slug": "trung-cap-1",
+      "titleVi": "Tiếng Hàn Trung cấp 1",
+      "subtitleVi": "Trung cấp 1 — Cấu trúc câu ghép và biểu đạt ý kiến",
+      "levelLabel": "Trung cấp",
+      "glyph": "중",
+      "plannedUnitCount": 15,
+      "status": "upcoming"
+    },
+    {
+      "id": "trung-cap-2",
+      "number": 4,
+      "slug": "trung-cap-2",
+      "titleVi": "Tiếng Hàn Trung cấp 2",
+      "subtitleVi": "Trung cấp 2 — Đọc hiểu báo ngắn và hội thoại công việc",
+      "levelLabel": "Trung cấp",
+      "glyph": "중",
+      "plannedUnitCount": 15,
+      "status": "upcoming"
+    },
+    {
+      "id": "cao-cap-1",
+      "number": 5,
+      "slug": "cao-cap-1",
+      "titleVi": "Tiếng Hàn Cao cấp 1",
+      "subtitleVi": "Cao cấp 1 — Diễn đạt học thuật và thành ngữ",
+      "levelLabel": "Cao cấp",
+      "glyph": "고",
+      "plannedUnitCount": 15,
+      "status": "upcoming"
+    },
+    {
+      "id": "cao-cap-2",
+      "number": 6,
+      "slug": "cao-cap-2",
+      "titleVi": "Tiếng Hàn Cao cấp 2",
+      "subtitleVi": "Cao cấp 2 — Phân tích văn bản chuyên sâu",
+      "levelLabel": "Cao cấp",
+      "glyph": "고",
+      "plannedUnitCount": 15,
+      "status": "upcoming"
+    }
+  ],
+  "units": [
+    {
+      "id": "so-cap-1-bai-1",
+      "volumeId": "so-cap-1",
+      "order": 1,
+      "slug": "bai-1",
+      "titleKo": "소개",
+      "titleVi": "Giới thiệu quốc gia và nghề nghiệp",
+      "objectiveVi": "Làm quen từ vựng quốc gia, nghề nghiệp và mẫu câu giới thiệu lịch sự với -입니다 và -은/는.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "vocab": [
+        {
+          "id": "sc1-b1-hanguk",
+          "unitId": "so-cap-1-bai-1",
+          "order": 1,
+          "korean": "한국",
+          "hanjaVi": "HÀN QUỐC (韓國)",
+          "romanization": "han-guk",
+          "meaningVi": "Hàn Quốc",
+          "partOfSpeech": "noun",
+          "exampleKo": "저는 한국에서 공부해요.",
+          "exampleVi": "Tôi học tập tại Hàn Quốc.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-hanguk.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-beteunam",
+          "unitId": "so-cap-1-bai-1",
+          "order": 2,
+          "korean": "베트남",
+          "romanization": "be-teu-nam",
+          "meaningVi": "Việt Nam",
+          "partOfSpeech": "noun",
+          "exampleKo": "저는 베트남 사람입니다.",
+          "exampleVi": "Tôi là người Việt Nam.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-beteunam.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-miguk",
+          "unitId": "so-cap-1-bai-1",
+          "order": 3,
+          "korean": "미국",
+          "hanjaVi": "MỸ QUỐC (美國)",
+          "romanization": "mi-guk",
+          "meaningVi": "Mỹ, Hoa Kỳ",
+          "partOfSpeech": "noun",
+          "exampleKo": "제 친구는 미국에 살아요.",
+          "exampleVi": "Bạn của tôi sống ở Mỹ.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-miguk.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-ilbon",
+          "unitId": "so-cap-1-bai-1",
+          "order": 4,
+          "korean": "일본",
+          "hanjaVi": "NHẬT BẢN (日本)",
+          "romanization": "il-bon",
+          "meaningVi": "Nhật Bản",
+          "partOfSpeech": "noun",
+          "exampleKo": "언니는 일본 음식을 좋아해요.",
+          "exampleVi": "Chị tôi thích món ăn Nhật Bản.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-ilbon.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-haksaeng",
+          "unitId": "so-cap-1-bai-1",
+          "order": 5,
+          "korean": "학생",
+          "hanjaVi": "HỌC SINH (學生)",
+          "romanization": "hak-saeng",
+          "meaningVi": "Học sinh, sinh viên",
+          "partOfSpeech": "noun",
+          "exampleKo": "민수 씨는 대학 학생입니다.",
+          "exampleVi": "Anh Minsu là sinh viên.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-haksaeng.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-seonsaengnim",
+          "unitId": "so-cap-1-bai-1",
+          "order": 6,
+          "korean": "선생님",
+          "hanjaVi": "TIÊN SINH (先生)",
+          "romanization": "seon-saeng-nim",
+          "meaningVi": "Giáo viên, thầy/cô giáo",
+          "partOfSpeech": "noun",
+          "exampleKo": "김 선생님은 한국어를 가르쳐요.",
+          "exampleVi": "Thầy/Cô Kim dạy tiếng Hàn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-seonsaengnim.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-hoesawon",
+          "unitId": "so-cap-1-bai-1",
+          "order": 7,
+          "korean": "회사원",
+          "hanjaVi": "HỘI XÃ VIÊN (會社員)",
+          "romanization": "hoe-sa-won",
+          "meaningVi": "Nhân viên văn phòng",
+          "partOfSpeech": "noun",
+          "exampleKo": "우리 형은 회사원이에요.",
+          "exampleVi": "Anh trai tôi là nhân viên công ty.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-hoesawon.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-uisa",
+          "unitId": "so-cap-1-bai-1",
+          "order": 8,
+          "korean": "의사",
+          "hanjaVi": "Y SĨ (醫師)",
+          "romanization": "ui-sa",
+          "meaningVi": "Bác sĩ",
+          "partOfSpeech": "noun",
+          "exampleKo": "누나는 병원에서 일하는 의사입니다.",
+          "exampleVi": "Chị gái tôi là bác sĩ làm việc ở bệnh viện.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-uisa.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-yorisa",
+          "unitId": "so-cap-1-bai-1",
+          "order": 9,
+          "korean": "요리사",
+          "hanjaVi": "LIỆU LÝ SƯ (料理師)",
+          "romanization": "yo-ri-sa",
+          "meaningVi": "Đầu bếp",
+          "partOfSpeech": "noun",
+          "exampleKo": "삼촌은 유명한 요리사예요.",
+          "exampleVi": "Chú tôi là một đầu bếp nổi tiếng.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-yorisa.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-ireum",
+          "unitId": "so-cap-1-bai-1",
+          "order": 10,
+          "korean": "이름",
+          "romanization": "i-reum",
+          "meaningVi": "Tên gọi",
+          "partOfSpeech": "noun",
+          "exampleKo": "제 이름은 하준입니다.",
+          "exampleVi": "Tên tôi là Hajun.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-ireum.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-saram",
+          "unitId": "so-cap-1-bai-1",
+          "order": 11,
+          "korean": "사람",
+          "romanization": "sa-ram",
+          "meaningVi": "Người",
+          "partOfSpeech": "noun",
+          "exampleKo": "이분은 한국 사람이에요.",
+          "exampleVi": "Vị này là người Hàn Quốc.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-saram.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b1-nara",
+          "unitId": "so-cap-1-bai-1",
+          "order": 12,
+          "korean": "나라",
+          "romanization": "na-ra",
+          "meaningVi": "Đất nước, quốc gia",
+          "partOfSpeech": "noun",
+          "exampleKo": "어느 나라에서 오셨어요?",
+          "exampleVi": "Bạn đến từ đất nước nào ạ?",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b1-nara.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b1-g-imnida",
+          "unitId": "so-cap-1-bai-1",
+          "order": 1,
+          "pattern": "N + 입니다 / 입니까?",
+          "titleVi": "Đuôi câu khẳng định & nghi vấn lịch sự trang trọng \"Là...\"",
+          "explanationVi": "Gắn trực tiếp sau danh từ (không phụ thuộc có hay không có patchim). Dùng -입니다 để khẳng định và -입니까? để đặt câu hỏi trong tình huống giao tiếp trang trọng.",
+          "examples": [
+            {
+              "korean": "저는 베트남 사람입니다.",
+              "romanization": "jeo-neun be-teu-nam sa-ram-im-ni-da.",
+              "vietnamese": "Tôi là người Việt Nam."
+            },
+            {
+              "korean": "민수 씨는 학생입니까?",
+              "romanization": "min-su ssi-neun hak-saeng-im-ni-kka?",
+              "vietnamese": "Anh Minsu có phải là học sinh không?"
+            }
+          ]
+        },
+        {
+          "id": "sc1-b1-g-eunneun",
+          "unitId": "so-cap-1-bai-1",
+          "order": 2,
+          "pattern": "N + 은 / 는",
+          "titleVi": "Tiểu từ chủ đề câu",
+          "explanationVi": "Đứng sau danh từ làm chủ đề hoặc để đối chiếu: danh từ có patchim dùng -은 (선생님은), danh từ không có patchim dùng -는 (저는).",
+          "examples": [
+            {
+              "korean": "저는 회사원입니다.",
+              "romanization": "jeo-neun hoe-sa-won-im-ni-da.",
+              "vietnamese": "Tôi là nhân viên văn phòng."
+            },
+            {
+              "korean": "선생님은 한국 사람입니다.",
+              "romanization": "seon-saeng-nim-eun han-guk sa-ram-im-ni-da.",
+              "vietnamese": "Giáo viên là người Hàn Quốc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-2",
+      "volumeId": "so-cap-1",
+      "order": 2,
+      "slug": "bai-2",
+      "titleKo": "학교와 물건",
+      "titleVi": "Trường học, địa điểm và đồ vật",
+      "objectiveVi": "Gọi tên các địa điểm quen thuộc, đồ dùng học tập và nói vị trí tồn tại với -이/가 있어요.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "vocab": [
+        {
+          "id": "sc1-b2-hakgyo",
+          "unitId": "so-cap-1-bai-2",
+          "order": 1,
+          "korean": "학교",
+          "hanjaVi": "HỌC HIỆU (學校)",
+          "romanization": "hak-gyo",
+          "meaningVi": "Trường học",
+          "partOfSpeech": "noun",
+          "exampleKo": "우리 학교는 도서관 옆에 있어요.",
+          "exampleVi": "Trường của chúng tôi ở cạnh thư viện.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-hakgyo.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-gyosil",
+          "unitId": "so-cap-1-bai-2",
+          "order": 2,
+          "korean": "교실",
+          "hanjaVi": "GIÁO THẤT (敎室)",
+          "romanization": "gyo-sil",
+          "meaningVi": "Phòng học",
+          "partOfSpeech": "noun",
+          "exampleKo": "교실에 학생이 많아요.",
+          "exampleVi": "Trong phòng học có nhiều học sinh.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-gyosil.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-doseogwan",
+          "unitId": "so-cap-1-bai-2",
+          "order": 3,
+          "korean": "도서관",
+          "hanjaVi": "ĐỒ THƯ QUÁN (圖書館)",
+          "romanization": "do-seo-gwan",
+          "meaningVi": "Thư viện",
+          "partOfSpeech": "noun",
+          "exampleKo": "저는 도서관에서 책을 읽어요.",
+          "exampleVi": "Tôi đọc sách ở thư viện.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-doseogwan.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-hoesa",
+          "unitId": "so-cap-1-bai-2",
+          "order": 4,
+          "korean": "회사",
+          "hanjaVi": "HỘI XÃ (會社)",
+          "romanization": "hoe-sa",
+          "meaningVi": "Công ty",
+          "partOfSpeech": "noun",
+          "exampleKo": "회사가 집에서 가까워요.",
+          "exampleVi": "Công ty gần nhà tôi.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-hoesa.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-sikdang",
+          "unitId": "so-cap-1-bai-2",
+          "order": 5,
+          "korean": "식당",
+          "hanjaVi": "THỰC ĐƯỜNG (食堂)",
+          "romanization": "sik-dang",
+          "meaningVi": "Nhà ăn, quán ăn",
+          "partOfSpeech": "noun",
+          "exampleKo": "점심에 학교 식당에 가요.",
+          "exampleVi": "Buổi trưa tôi đến nhà ăn của trường.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-sikdang.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-chaek",
+          "unitId": "so-cap-1-bai-2",
+          "order": 6,
+          "korean": "책",
+          "hanjaVi": "SÁCH (冊)",
+          "romanization": "chaek",
+          "meaningVi": "Quyển sách",
+          "partOfSpeech": "noun",
+          "exampleKo": "책상 위에 한국어 책이 있어요.",
+          "exampleVi": "Trên bàn có sách tiếng Hàn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-chaek.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-gabang",
+          "unitId": "so-cap-1-bai-2",
+          "order": 7,
+          "korean": "가방",
+          "romanization": "ga-bang",
+          "meaningVi": "Cặp sách, túi xách",
+          "partOfSpeech": "noun",
+          "exampleKo": "가방 안에 공책이 있어요.",
+          "exampleVi": "Bên trong cặp có quyển vở.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-gabang.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-gongchaek",
+          "unitId": "so-cap-1-bai-2",
+          "order": 8,
+          "korean": "공책",
+          "hanjaVi": "KHÔNG SÁCH (空冊)",
+          "romanization": "gong-chaek",
+          "meaningVi": "Quyển vở",
+          "partOfSpeech": "noun",
+          "exampleKo": "새 공책에 단어를 써요.",
+          "exampleVi": "Tôi viết từ vựng vào quyển vở mới.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-gongchaek.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-keompyuteo",
+          "unitId": "so-cap-1-bai-2",
+          "order": 9,
+          "korean": "컴퓨터",
+          "romanization": "keom-pyu-teo",
+          "meaningVi": "Máy vi tính",
+          "partOfSpeech": "noun",
+          "exampleKo": "사무실에 컴퓨터가 있어요.",
+          "exampleVi": "Ở văn phòng có máy tính.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-keompyuteo.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-uija",
+          "unitId": "so-cap-1-bai-2",
+          "order": 10,
+          "korean": "의자",
+          "hanjaVi": "Ỷ TỬ (椅子)",
+          "romanization": "ui-ja",
+          "meaningVi": "Cái ghế",
+          "partOfSpeech": "noun",
+          "exampleKo": "교실에 의자가 열 개 있어요.",
+          "exampleVi": "Trong lớp có mười cái ghế.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-uija.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-chaeksang",
+          "unitId": "so-cap-1-bai-2",
+          "order": 11,
+          "korean": "책상",
+          "hanjaVi": "SÁCH SÀNG (冊床)",
+          "romanization": "chaek-sang",
+          "meaningVi": "Bàn học, bàn làm việc",
+          "partOfSpeech": "noun",
+          "exampleKo": "제 방에 작은 책상이 있어요.",
+          "exampleVi": "Trong phòng tôi có một chiếc bàn nhỏ.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-chaeksang.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b2-jeonhwa",
+          "unitId": "so-cap-1-bai-2",
+          "order": 12,
+          "korean": "전화",
+          "hanjaVi": "ĐIỆN THOẠI (電話)",
+          "romanization": "jeon-hwa",
+          "meaningVi": "Điện thoại",
+          "partOfSpeech": "noun",
+          "exampleKo": "가방에 전화가 없어요.",
+          "exampleVi": "Trong túi không có điện thoại.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b2-jeonhwa.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b2-g-iga",
+          "unitId": "so-cap-1-bai-2",
+          "order": 1,
+          "pattern": "N + 이 / 가",
+          "titleVi": "Tiểu từ chủ ngữ",
+          "explanationVi": "Đứng sau danh từ làm chủ ngữ: danh từ có patchim dùng -이 (책이), danh từ không có patchim dùng -가 (의자가).",
+          "examples": [
+            {
+              "korean": "책이 책상 위에 있어요.",
+              "romanization": "chaeg-i chaek-sang wi-e i-sseo-yo.",
+              "vietnamese": "Quyển sách ở trên bàn."
+            },
+            {
+              "korean": "의자가 교실에 있어요.",
+              "romanization": "ui-ja-ga gyo-sil-e i-sseo-yo.",
+              "vietnamese": "Cái ghế ở trong lớp học."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b2-g-isseoyo",
+          "unitId": "so-cap-1-bai-2",
+          "order": 2,
+          "pattern": "N(địa điểm) + 에 N + 이/가 있어요 / 없어요",
+          "titleVi": "Diễn đạt có / không có ở một vị trí",
+          "explanationVi": "Dùng -에 sau danh từ chỉ nơi chốn kết hợp 있어요 (có / ở) hoặc 없어요 (không có / không ở).",
+          "examples": [
+            {
+              "korean": "교실에 컴퓨터가 있어요.",
+              "romanization": "gyo-sil-e keom-pyu-teo-ga i-sseo-yo.",
+              "vietnamese": "Trong phòng học có máy tính."
+            },
+            {
+              "korean": "도서관에 식당이 없어요.",
+              "romanization": "do-seo-gwan-e sik-dang-i eop-seo-yo.",
+              "vietnamese": "Trong thư viện không có nhà ăn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "so-cap-1-bai-3",
+      "volumeId": "so-cap-1",
+      "order": 3,
+      "slug": "bai-3",
+      "titleKo": "일상 생활",
+      "titleVi": "Hoạt động hằng ngày",
+      "objectiveVi": "Sử dụng động từ, tính từ sơ cấp với đuôi câu thân mật lịch sự -아요 / -어요 và tiểu từ tân ngữ -을/를.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "vocab": [
+        {
+          "id": "sc1-b3-gada",
+          "unitId": "so-cap-1-bai-3",
+          "order": 1,
+          "korean": "가다",
+          "romanization": "ga-da",
+          "meaningVi": "Đi",
+          "partOfSpeech": "verb",
+          "exampleKo": "아침에 학교에 가요.",
+          "exampleVi": "Buổi sáng tôi đi đến trường.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-gada.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-oda",
+          "unitId": "so-cap-1-bai-3",
+          "order": 2,
+          "korean": "오다",
+          "romanization": "o-da",
+          "meaningVi": "Đến, tới",
+          "partOfSpeech": "verb",
+          "exampleKo": "친구가 우리 집에 와요.",
+          "exampleVi": "Bạn tôi đến nhà tôi.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-oda.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-meokda",
+          "unitId": "so-cap-1-bai-3",
+          "order": 3,
+          "korean": "먹다",
+          "romanization": "meok-da",
+          "meaningVi": "Ăn",
+          "partOfSpeech": "verb",
+          "exampleKo": "식당에서 점심을 먹어요.",
+          "exampleVi": "Tôi ăn trưa ở quán ăn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-meokda.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-masida",
+          "unitId": "so-cap-1-bai-3",
+          "order": 4,
+          "korean": "마시다",
+          "romanization": "ma-si-da",
+          "meaningVi": "Uống",
+          "partOfSpeech": "verb",
+          "exampleKo": "아침마다 따뜻한 물을 마셔요.",
+          "exampleVi": "Mỗi sáng tôi uống nước ấm.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-masida.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-ikda",
+          "unitId": "so-cap-1-bai-3",
+          "order": 5,
+          "korean": "읽다",
+          "romanization": "ik-da",
+          "meaningVi": "Đọc",
+          "partOfSpeech": "verb",
+          "exampleKo": "저녁에 한국어 책을 읽어요.",
+          "exampleVi": "Buổi tối tôi đọc sách tiếng Hàn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-ikda.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-sseuda",
+          "unitId": "so-cap-1-bai-3",
+          "order": 6,
+          "korean": "쓰다",
+          "romanization": "sseu-da",
+          "meaningVi": "Viết; dùng",
+          "partOfSpeech": "verb",
+          "exampleKo": "공책에 한글을 써요.",
+          "exampleVi": "Tôi viết Hangeul vào vở.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-sseuda.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-jada",
+          "unitId": "so-cap-1-bai-3",
+          "order": 7,
+          "korean": "자다",
+          "romanization": "ja-da",
+          "meaningVi": "Ngủ",
+          "partOfSpeech": "verb",
+          "exampleKo": "밤 열한 시에 자요.",
+          "exampleVi": "Tôi đi ngủ lúc 11 giờ đêm.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-jada.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-gongbuhada",
+          "unitId": "so-cap-1-bai-3",
+          "order": 8,
+          "korean": "공부하다",
+          "hanjaVi": "CÔNG PHU (工夫)",
+          "romanization": "gong-bu-ha-da",
+          "meaningVi": "Học bài, học tập",
+          "partOfSpeech": "verb",
+          "exampleKo": "매일 하루 앱으로 공부해요.",
+          "exampleVi": "Mỗi ngày tôi học bằng ứng dụng Haru.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-gongbuhada.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-ilhada",
+          "unitId": "so-cap-1-bai-3",
+          "order": 9,
+          "korean": "일하다",
+          "romanization": "il-ha-da",
+          "meaningVi": "Làm việc",
+          "partOfSpeech": "verb",
+          "exampleKo": "아버지는 회사에서 일해요.",
+          "exampleVi": "Bố tôi làm việc ở công ty.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-ilhada.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-jota",
+          "unitId": "so-cap-1-bai-3",
+          "order": 10,
+          "korean": "좋다",
+          "romanization": "jo-ta",
+          "meaningVi": "Tốt, thích",
+          "partOfSpeech": "adjective",
+          "exampleKo": "오늘 날씨가 아주 좋아요.",
+          "exampleVi": "Thời tiết hôm nay rất đẹp.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-jota.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-keuda",
+          "unitId": "so-cap-1-bai-3",
+          "order": 11,
+          "korean": "크다",
+          "romanization": "keu-da",
+          "meaningVi": "To, lớn",
+          "partOfSpeech": "adjective",
+          "exampleKo": "우리 학교 도서관이 커요.",
+          "exampleVi": "Thư viện trường tôi rất lớn.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-keuda.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        },
+        {
+          "id": "sc1-b3-jakda",
+          "unitId": "so-cap-1-bai-3",
+          "order": 12,
+          "korean": "작다",
+          "romanization": "jak-da",
+          "meaningVi": "Nhỏ, bé",
+          "partOfSpeech": "adjective",
+          "exampleKo": "이 가방은 조금 작아요.",
+          "exampleVi": "Chiếc túi này hơi nhỏ một chút.",
+          "audio": {
+            "src": "ko-yuna-tb-sc1-b3-jakda.m4a",
+            "creditId": "macos-yuna-tts"
+          }
+        }
+      ],
+      "grammar": [
+        {
+          "id": "sc1-b3-g-aoyo",
+          "unitId": "so-cap-1-bai-3",
+          "order": 1,
+          "pattern": "V/A + -아요 / -어요 / -해요",
+          "titleVi": "Đuôi câu hiện tại thân mật lịch sự",
+          "explanationVi": "Gốc động/tính từ có nguyên âm ㅏ hoặc ㅗ gắn -아요 (가요, 좋아요); các nguyên âm khác gắn -어요 (먹어요, 읽어요); động từ kết thúc bằng -하다 đổi thành -해요 (공부해요).",
+          "examples": [
+            {
+              "korean": "저는 한국어를 공부해요.",
+              "romanization": "jeo-neun han-gu-geo-reul gong-bu-hae-yo.",
+              "vietnamese": "Tôi học tiếng Hàn."
+            },
+            {
+              "korean": "동생이 사과를 먹어요.",
+              "romanization": "dong-saeng-i sa-gwa-reul meo-geo-yo.",
+              "vietnamese": "Em tôi ăn táo."
+            }
+          ]
+        },
+        {
+          "id": "sc1-b3-g-eulleul",
+          "unitId": "so-cap-1-bai-3",
+          "order": 2,
+          "pattern": "N + 을 / 를",
+          "titleVi": "Tiểu từ tân ngữ trực tiếp",
+          "explanationVi": "Đứng sau danh từ chịu tác động của ngoại động từ: có patchim dùng -을 (책을 읽어요), không có patchim dùng -를 (물을 마셔요 → không patchim như 커피를).",
+          "examples": [
+            {
+              "korean": "도서관에서 책을 읽어요.",
+              "romanization": "do-seo-gwan-e-seo chaeg-eul il-geo-yo.",
+              "vietnamese": "Tôi đọc sách ở thư viện."
+            },
+            {
+              "korean": "아침에 커피를 마셔요.",
+              "romanization": "a-chim-e keo-pi-reul ma-syeo-yo.",
+              "vietnamese": "Buổi sáng tôi uống cà phê."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

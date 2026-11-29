@@ -1,75 +1,140 @@
 {
+  "groups": [
+    {
+      "id": "basic-vowels",
+      "order": 1,
+      "titleVi": "Nguyên âm cơ bản",
+      "showInAlphabet": true
+    },
+    {
+      "id": "extended-vowels",
+      "order": 2,
+      "titleVi": "Nguyên âm mở rộng",
+      "showInAlphabet": true
+    },
+    {
+      "id": "basic-consonants",
+      "order": 3,
+      "titleVi": "Phụ âm cơ bản",
+      "showInAlphabet": true
+    },
+    {
+      "id": "aspirated-tense",
+      "order": 4,
+      "titleVi": "Phụ âm bật hơi và căng",
+      "showInAlphabet": true
+    },
+    {
+      "id": "syllables-cv",
+      "order": 5,
+      "titleVi": "Ghép âm tiết",
+      "showInAlphabet": true
+    },
+    {
+      "id": "final-consonants",
+      "order": 6,
+      "titleVi": "Patchim và âm tiết CVC",
+      "showInAlphabet": false
+    },
+    {
+      "id": "sound-rules",
+      "order": 7,
+      "titleVi": "Quy tắc phát âm",
+      "showInAlphabet": false
+    }
+  ],
   "lessons": [
     {
       "id": "hangeul-basic-vowels",
       "slug": "nguyen-am-co-ban",
       "schemaVersion": 1,
-      "contentVersion": 3,
+      "contentVersion": 12,
       "order": 1,
-      "status": "draft",
+      "groupId": "basic-vowels",
+      "status": "published",
       "titleVi": "Nguyên âm cơ bản",
       "objectiveVi": "Đọc và phân biệt 10 nguyên âm mở đầu qua hướng nét, số nét ngắn và cách ghép với ㅇ.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
       "characters": [
         {
           "id": "a",
           "glyph": "ㅏ",
           "kind": "vowel",
+          "nameKo": "아",
           "descriptionVi": "Nét dài đứng, một nét ngắn hướng sang phải. Bản ghi đọc âm tiết 아, với ㅇ đầu giữ chỗ và không phát âm.",
           "romanization": "a",
           "example": "아",
           "audio": {
-            "src": "ko-a.mp3",
-            "creditId": "commons-ko-a"
-          },
-          "nameKo": "아"
+            "src": "ko-yuna-c544.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "eo",
           "glyph": "ㅓ",
           "kind": "vowel",
+          "nameKo": "어",
           "descriptionVi": "Nét dài đứng, nét ngắn hướng sang trái.",
           "romanization": "eo",
           "example": "어",
-          "nameKo": "어"
+          "audio": {
+            "src": "ko-yuna-c5b4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "o",
           "glyph": "ㅗ",
           "kind": "vowel",
+          "nameKo": "오",
           "descriptionVi": "Nét dài ngang, nét ngắn hướng lên trên.",
           "romanization": "o",
           "example": "오",
-          "nameKo": "오"
+          "audio": {
+            "src": "ko-yuna-c624.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "u",
           "glyph": "ㅜ",
           "kind": "vowel",
+          "nameKo": "우",
           "descriptionVi": "Nét dài ngang, nét ngắn hướng xuống dưới.",
           "romanization": "u",
           "example": "우",
-          "nameKo": "우"
+          "audio": {
+            "src": "ko-yuna-c6b0.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "eu",
           "glyph": "ㅡ",
           "kind": "vowel",
           "nameKo": "으",
+          "descriptionVi": "Một nét ngang. Ghép ㅇ ở trên và ㅡ ở dưới thành 으.",
           "romanization": "eu",
           "example": "으",
-          "descriptionVi": "Một nét ngang. Ghép ㅇ ở trên và ㅡ ở dưới thành 으."
+          "audio": {
+            "src": "ko-yuna-c73c.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "i",
           "glyph": "ㅣ",
           "kind": "vowel",
           "nameKo": "이",
+          "descriptionVi": "Một nét đứng. Ghép ㅇ bên trái và ㅣ bên phải thành 이. Bản ghi đọc âm tiết 이.",
           "romanization": "i",
           "example": "이",
-          "descriptionVi": "Một nét đứng. Ghép ㅇ bên trái và ㅣ bên phải thành 이. Bản ghi đọc âm tiết 이.",
           "audio": {
-            "src": "ko-i.mp3",
-            "creditId": "commons-ko-i"
+            "src": "ko-yuna-c774.m4a",
+            "creditId": "macos-yuna-tts"
           }
         },
         {
@@ -77,36 +142,52 @@
           "glyph": "ㅑ",
           "kind": "vowel",
           "nameKo": "야",
+          "descriptionVi": "Nét đứng có hai nét ngắn bên phải. Đọc với âm lướt đầu như trong 야.",
           "romanization": "ya",
           "example": "야",
-          "descriptionVi": "Nét đứng có hai nét ngắn bên phải. Đọc với âm lướt đầu như trong 야."
+          "audio": {
+            "src": "ko-yuna-c57c.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "yeo",
           "glyph": "ㅕ",
           "kind": "vowel",
           "nameKo": "여",
+          "descriptionVi": "Nét đứng có hai nét ngắn bên trái. Đối chiếu 여 với 어.",
           "romanization": "yeo",
           "example": "여",
-          "descriptionVi": "Nét đứng có hai nét ngắn bên trái. Đối chiếu 여 với 어."
+          "audio": {
+            "src": "ko-yuna-c5ec.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "yo",
           "glyph": "ㅛ",
           "kind": "vowel",
           "nameKo": "요",
+          "descriptionVi": "Nét ngang có hai nét ngắn hướng lên. Đối chiếu 요 với 오.",
           "romanization": "yo",
           "example": "요",
-          "descriptionVi": "Nét ngang có hai nét ngắn hướng lên. Đối chiếu 요 với 오."
+          "audio": {
+            "src": "ko-yuna-c694.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "yu",
           "glyph": "ㅠ",
           "kind": "vowel",
           "nameKo": "유",
+          "descriptionVi": "Nét ngang có hai nét ngắn hướng xuống. Đối chiếu 유 với 우.",
           "romanization": "yu",
           "example": "유",
-          "descriptionVi": "Nét ngang có hai nét ngắn hướng xuống. Đối chiếu 유 với 우."
+          "audio": {
+            "src": "ko-yuna-c720.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         }
       ],
       "questions": [
@@ -145,6 +226,7 @@
         {
           "id": "hear-a",
           "kind": "listening",
+          "audioCharacterId": "a",
           "promptVi": "Nghe âm tiết rồi chọn nguyên âm bạn nghe được.",
           "options": [
             {
@@ -161,121 +243,167 @@
             }
           ],
           "correctOptionId": "option-a",
-          "explanationVi": "Bản ghi phát âm 아. Chữ ㅇ ở đầu không phát âm, nên nguyên âm nghe được là ㅏ.",
-          "audioCharacterId": "a"
+          "explanationVi": "Bản ghi phát âm 아. Chữ ㅇ ở đầu không phát âm, nên nguyên âm nghe được là ㅏ."
         }
-      ],
-      "groupId": "basic-vowels"
+      ]
     },
     {
       "id": "hangeul-extended-vowels",
       "slug": "nguyen-am-mo-rong",
       "schemaVersion": 1,
-      "contentVersion": 2,
+      "contentVersion": 13,
       "order": 2,
       "groupId": "extended-vowels",
-      "status": "draft",
+      "status": "published",
       "titleVi": "Đọc 11 nguyên âm mở rộng",
       "objectiveVi": "Nhận diện 11 nguyên âm còn lại theo một nhóm học về tổ hợp nét. Nhóm này gồm cả chữ ghi nguyên âm đơn và chữ ghi nguyên âm đôi.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
       "characters": [
         {
           "id": "ae",
           "glyph": "ㅐ",
           "kind": "vowel",
           "nameKo": "애",
+          "descriptionVi": "Viết ㅏ rồi thêm một nét đứng ở bên phải.",
           "romanization": "ae",
           "example": "애",
-          "descriptionVi": "Viết ㅏ rồi thêm một nét đứng ở bên phải."
+          "audio": {
+            "src": "ko-yuna-c560.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "yae",
           "glyph": "ㅒ",
           "kind": "vowel",
           "nameKo": "얘",
+          "descriptionVi": "Viết ㅑ rồi thêm một nét đứng bên phải, giữ hai nét ngắn của ㅑ.",
           "romanization": "yae",
           "example": "얘",
-          "descriptionVi": "Viết ㅑ rồi thêm một nét đứng bên phải, giữ hai nét ngắn của ㅑ."
+          "audio": {
+            "src": "ko-yuna-c598.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "e",
           "glyph": "ㅔ",
           "kind": "vowel",
           "nameKo": "에",
+          "descriptionVi": "Viết ㅓ rồi thêm một nét đứng ở bên phải.",
           "romanization": "e",
           "example": "에",
-          "descriptionVi": "Viết ㅓ rồi thêm một nét đứng ở bên phải."
+          "audio": {
+            "src": "ko-yuna-c5d0.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ye",
           "glyph": "ㅖ",
           "kind": "vowel",
           "nameKo": "예",
+          "descriptionVi": "Viết ㅕ rồi thêm một nét đứng bên phải, giữ hai nét ngắn của ㅕ.",
           "romanization": "ye",
           "example": "예",
-          "descriptionVi": "Viết ㅕ rồi thêm một nét đứng bên phải, giữ hai nét ngắn của ㅕ."
+          "audio": {
+            "src": "ko-yuna-c608.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "wa",
           "glyph": "ㅘ",
           "kind": "vowel",
           "nameKo": "와",
+          "descriptionVi": "Đặt ㅗ ở dưới và ㅏ về bên phải. Trong 와, ㅇ đứng đầu khối.",
           "romanization": "wa",
           "example": "와",
-          "descriptionVi": "Đặt ㅗ ở dưới và ㅏ về bên phải. Trong 와, ㅇ đứng đầu khối."
+          "audio": {
+            "src": "ko-yuna-c640.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "wae",
           "glyph": "ㅙ",
           "kind": "vowel",
           "nameKo": "왜",
+          "descriptionVi": "Ghép ㅗ với ㅐ. So với ㅘ, bên phải có thêm một nét đứng.",
           "romanization": "wae",
           "example": "왜",
-          "descriptionVi": "Ghép ㅗ với ㅐ. So với ㅘ, bên phải có thêm một nét đứng."
+          "audio": {
+            "src": "ko-yuna-c65c.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "oe",
           "glyph": "ㅚ",
           "kind": "vowel",
           "nameKo": "외",
+          "descriptionVi": "Ghép ㅗ với ㅣ. Chuẩn phát âm cho phép đọc ㅚ như nguyên âm đơn hoặc nguyên âm đôi. Ví dụ, 외 có thể được đọc gần [웨].",
           "romanization": "oe",
           "example": "외",
-          "descriptionVi": "Ghép ㅗ với ㅣ. Chuẩn phát âm cho phép đọc ㅚ như nguyên âm đơn hoặc nguyên âm đôi. Ví dụ, 외 có thể được đọc gần [웨]."
+          "audio": {
+            "src": "ko-yuna-c678.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "wo",
           "glyph": "ㅝ",
           "kind": "vowel",
           "nameKo": "워",
+          "descriptionVi": "Ghép ㅜ với ㅓ. Giữ nét ngắn đi xuống của ㅜ.",
           "romanization": "wo",
           "example": "워",
-          "descriptionVi": "Ghép ㅜ với ㅓ. Giữ nét ngắn đi xuống của ㅜ."
+          "audio": {
+            "src": "ko-yuna-c6cc.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "we",
           "glyph": "ㅞ",
           "kind": "vowel",
           "nameKo": "웨",
+          "descriptionVi": "Ghép ㅜ với ㅔ. So với ㅝ, bên phải có thêm một nét đứng.",
           "romanization": "we",
           "example": "웨",
-          "descriptionVi": "Ghép ㅜ với ㅔ. So với ㅝ, bên phải có thêm một nét đứng."
+          "audio": {
+            "src": "ko-yuna-c6e8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "wi",
           "glyph": "ㅟ",
           "kind": "vowel",
           "nameKo": "위",
+          "descriptionVi": "Ghép ㅜ với ㅣ. Chuẩn phát âm cho phép đọc ㅟ như nguyên âm đơn hoặc nguyên âm đôi. Đối chiếu mặt chữ ㅟ với ㅚ.",
           "romanization": "wi",
           "example": "위",
-          "descriptionVi": "Ghép ㅜ với ㅣ. Chuẩn phát âm cho phép đọc ㅟ như nguyên âm đơn hoặc nguyên âm đôi. Đối chiếu mặt chữ ㅟ với ㅚ."
+          "audio": {
+            "src": "ko-yuna-c704.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ui",
           "glyph": "ㅢ",
           "kind": "vowel",
           "nameKo": "의",
+          "descriptionVi": "Ghép ㅡ với ㅣ. Luyện 의 ở đầu từ trước. Ngoài âm tiết đầu, 의 có thể đọc [이]; trợ từ sở hữu 의 có thể đọc [에]. Sau một phụ âm đầu được phát âm, ㅢ đọc [ㅣ].",
           "romanization": "ui",
           "example": "의",
-          "descriptionVi": "Ghép ㅡ với ㅣ. Luyện 의 ở đầu từ trước. Ngoài âm tiết đầu, 의 có thể đọc [이]; trợ từ sở hữu 의 có thể đọc [에]. Sau một phụ âm đầu được phát âm, ㅢ đọc [ㅣ]."
+          "audio": {
+            "src": "ko-yuna-c758.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         }
       ],
       "questions": [
@@ -348,92 +476,136 @@
       "id": "hangeul-basic-consonants",
       "slug": "phu-am-co-ban",
       "schemaVersion": 1,
-      "contentVersion": 2,
+      "contentVersion": 14,
       "order": 3,
       "groupId": "basic-consonants",
-      "status": "draft",
+      "status": "published",
       "titleVi": "Đọc tên và nhận diện phụ âm",
       "objectiveVi": "Nhận diện 10 chữ qua hình dạng, tên chữ và âm tiết mẫu. Tên chữ dùng để gọi chữ; cách đọc phụ âm thay đổi theo vị trí trong âm tiết.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
       "characters": [
         {
           "id": "giyeok",
           "glyph": "ㄱ",
           "kind": "consonant",
           "nameKo": "기역",
+          "descriptionVi": "Nét ngang rồi hạ xuống ở đầu bên phải. Trong 가, ㄱ đứng trước ㅏ.",
           "example": "가",
-          "descriptionVi": "Nét ngang rồi hạ xuống ở đầu bên phải. Trong 가, ㄱ đứng trước ㅏ."
+          "audio": {
+            "src": "ko-yuna-ac00.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "nieun",
           "glyph": "ㄴ",
           "kind": "consonant",
           "nameKo": "니은",
+          "descriptionVi": "Nét đứng rồi kéo ngang sang phải ở đáy. So sánh góc của ㄴ với ㄱ.",
           "example": "나",
-          "descriptionVi": "Nét đứng rồi kéo ngang sang phải ở đáy. So sánh góc của ㄴ với ㄱ."
+          "audio": {
+            "src": "ko-yuna-b098.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "digeut",
           "glyph": "ㄷ",
           "kind": "consonant",
           "nameKo": "디귿",
+          "descriptionVi": "Hai nét ngang nối ở bên trái, hở bên phải. Đọc trong khối 다.",
           "example": "다",
-          "descriptionVi": "Hai nét ngang nối ở bên trái, hở bên phải. Đọc trong khối 다."
+          "audio": {
+            "src": "ko-yuna-b2e4.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "rieul",
           "glyph": "ㄹ",
           "kind": "consonant",
           "nameKo": "리을",
+          "descriptionVi": "Các đoạn ngang và đứng nối thành nét gấp khúc. Trong 라, đầu lưỡi chạm nhanh khi phát âm đầu ㄹ. Trong 달, đầu lưỡi giữ tiếp xúc ở âm cuối.",
           "example": "라",
-          "descriptionVi": "Các đoạn ngang và đứng nối thành nét gấp khúc. Trong 라, đầu lưỡi chạm nhanh khi phát âm đầu ㄹ. Trong 달, đầu lưỡi giữ tiếp xúc ở âm cuối."
+          "audio": {
+            "src": "ko-yuna-b77c.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "mieum",
           "glyph": "ㅁ",
           "kind": "consonant",
           "nameKo": "미음",
+          "descriptionVi": "Bốn cạnh khép thành một ô. Ở âm đầu 마, luồng hơi đi qua mũi.",
           "example": "마",
-          "descriptionVi": "Bốn cạnh khép thành một ô. Ở âm đầu 마, luồng hơi đi qua mũi."
+          "audio": {
+            "src": "ko-yuna-b9c8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "bieup",
           "glyph": "ㅂ",
           "kind": "consonant",
           "nameKo": "비읍",
+          "descriptionVi": "Hai nét đứng nối với hai nét ngang, phần trên nhô lên. Đối chiếu 바 và 마.",
           "example": "바",
-          "descriptionVi": "Hai nét đứng nối với hai nét ngang, phần trên nhô lên. Đối chiếu 바 và 마."
+          "audio": {
+            "src": "ko-yuna-bc14.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "siot",
           "glyph": "ㅅ",
           "kind": "consonant",
           "nameKo": "시옷",
+          "descriptionVi": "Hai nét xiên gặp nhau ở phía trên. Luyện âm đầu trong 사.",
           "example": "사",
-          "descriptionVi": "Hai nét xiên gặp nhau ở phía trên. Luyện âm đầu trong 사."
+          "audio": {
+            "src": "ko-yuna-c0ac.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ieung",
           "glyph": "ㅇ",
           "kind": "consonant",
           "nameKo": "이응",
+          "descriptionVi": "Một vòng tròn. Tên chữ là 이응. Trong 아, ㅇ đầu chỉ giữ chỗ; ở cuối 앙, ㅇ biểu thị âm mũi ng.",
           "example": "아",
-          "descriptionVi": "Một vòng tròn. Tên chữ là 이응. Trong 아, ㅇ đầu chỉ giữ chỗ; ở cuối 앙, ㅇ biểu thị âm mũi ng."
+          "audio": {
+            "src": "ko-yuna-c544.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "jieut",
           "glyph": "ㅈ",
           "kind": "consonant",
           "nameKo": "지읒",
+          "descriptionVi": "Dạng hai nét xiên với một nét ngang phía trên. Đối chiếu ㅈ với ㅅ.",
           "example": "자",
-          "descriptionVi": "Dạng hai nét xiên với một nét ngang phía trên. Đối chiếu ㅈ với ㅅ."
+          "audio": {
+            "src": "ko-yuna-c790.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "hieut",
           "glyph": "ㅎ",
           "kind": "consonant",
           "nameKo": "히읗",
+          "descriptionVi": "Một vòng tròn ở dưới các nét phía trên. Luyện âm đầu trong 하.",
           "example": "하",
-          "descriptionVi": "Một vòng tròn ở dưới các nét phía trên. Luyện âm đầu trong 하."
+          "audio": {
+            "src": "ko-yuna-d558.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         }
       ],
       "questions": [
@@ -506,84 +678,124 @@
       "id": "hangeul-aspirated-tense",
       "slug": "phu-am-bat-hoi-va-cang",
       "schemaVersion": 1,
-      "contentVersion": 2,
+      "contentVersion": 11,
       "order": 4,
       "groupId": "aspirated-tense",
-      "status": "draft",
+      "status": "published",
       "titleVi": "Phân biệt âm bật hơi và âm căng",
       "objectiveVi": "Nhận diện bốn chữ bật hơi và năm chữ căng. Đối chiếu các bộ 가–카–까 và 다–타–따 để thấy chúng giữ cùng nguyên âm ㅏ và chỉ đổi phụ âm đầu.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
       "characters": [
         {
           "id": "kieuk",
           "glyph": "ㅋ",
           "kind": "consonant",
           "nameKo": "키읔",
+          "descriptionVi": "Dạng ㄱ có thêm nét ngang. Trong bộ 가–카–까, 카 có phụ âm đầu bật hơi ㅋ.",
           "example": "카",
-          "descriptionVi": "Dạng ㄱ có thêm nét ngang. Trong bộ 가–카–까, 카 có phụ âm đầu bật hơi ㅋ."
+          "audio": {
+            "src": "ko-yuna-ce74.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "tieut",
           "glyph": "ㅌ",
           "kind": "consonant",
           "nameKo": "티읕",
+          "descriptionVi": "Dạng ㄷ có thêm nét ngang bên trong. Trong bộ 다–타–따, 타 có phụ âm đầu bật hơi ㅌ.",
           "example": "타",
-          "descriptionVi": "Dạng ㄷ có thêm nét ngang bên trong. Trong bộ 다–타–따, 타 có phụ âm đầu bật hơi ㅌ."
+          "audio": {
+            "src": "ko-yuna-d0c0.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "pieup",
           "glyph": "ㅍ",
           "kind": "consonant",
           "nameKo": "피읖",
+          "descriptionVi": "Hai nét ngang vượt qua hai nét đứng. Đối chiếu 파 với 바.",
           "example": "파",
-          "descriptionVi": "Hai nét ngang vượt qua hai nét đứng. Đối chiếu 파 với 바."
+          "audio": {
+            "src": "ko-yuna-d30c.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "chieut",
           "glyph": "ㅊ",
           "kind": "consonant",
           "nameKo": "치읓",
+          "descriptionVi": "Dạng ㅈ có thêm một nét ngắn phía trên. Đối chiếu 차 với 자.",
           "example": "차",
-          "descriptionVi": "Dạng ㅈ có thêm một nét ngắn phía trên. Đối chiếu 차 với 자."
+          "audio": {
+            "src": "ko-yuna-cc28.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ssang-giyeok",
           "glyph": "ㄲ",
           "kind": "consonant",
           "nameKo": "쌍기역",
+          "descriptionVi": "Hai ㄱ đặt cạnh nhau. Trong bộ 가–카–까, 까 có phụ âm đầu căng ㄲ.",
           "example": "까",
-          "descriptionVi": "Hai ㄱ đặt cạnh nhau. Trong bộ 가–카–까, 까 có phụ âm đầu căng ㄲ."
+          "audio": {
+            "src": "ko-yuna-ae4c.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ssang-digeut",
           "glyph": "ㄸ",
           "kind": "consonant",
           "nameKo": "쌍디귿",
+          "descriptionVi": "Hai ㄷ đặt cạnh nhau. Trong bộ 다–타–따, 따 có phụ âm đầu căng ㄸ.",
           "example": "따",
-          "descriptionVi": "Hai ㄷ đặt cạnh nhau. Trong bộ 다–타–따, 따 có phụ âm đầu căng ㄸ."
+          "audio": {
+            "src": "ko-yuna-b530.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ssang-bieup",
           "glyph": "ㅃ",
           "kind": "consonant",
           "nameKo": "쌍비읍",
+          "descriptionVi": "Hai ㅂ đặt cạnh nhau. Đối chiếu 빠 với 바 và 파.",
           "example": "빠",
-          "descriptionVi": "Hai ㅂ đặt cạnh nhau. Đối chiếu 빠 với 바 và 파."
+          "audio": {
+            "src": "ko-yuna-be60.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ssang-siot",
           "glyph": "ㅆ",
           "kind": "consonant",
           "nameKo": "쌍시옷",
+          "descriptionVi": "Hai ㅅ đặt cạnh nhau. Đối chiếu 싸 với 사.",
           "example": "싸",
-          "descriptionVi": "Hai ㅅ đặt cạnh nhau. Đối chiếu 싸 với 사."
+          "audio": {
+            "src": "ko-yuna-c2f8.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "ssang-jieut",
           "glyph": "ㅉ",
           "kind": "consonant",
           "nameKo": "쌍지읒",
+          "descriptionVi": "Hai ㅈ đặt cạnh nhau. Đối chiếu 짜 với 자 và 차.",
           "example": "짜",
-          "descriptionVi": "Hai ㅈ đặt cạnh nhau. Đối chiếu 짜 với 자 và 차."
+          "audio": {
+            "src": "ko-yuna-c9dc.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         }
       ],
       "questions": [
@@ -656,12 +868,16 @@
       "id": "hangeul-syllables-cv",
       "slug": "ghep-am-tiet-cv",
       "schemaVersion": 1,
-      "contentVersion": 2,
+      "contentVersion": 4,
       "order": 5,
       "groupId": "syllables-cv",
-      "status": "draft",
+      "status": "published",
       "titleVi": "Đặt âm đầu và nguyên âm đúng vị trí",
       "objectiveVi": "Ghép âm đầu với nguyên âm trong một khối. Trong 가, nguyên âm nằm bên phải; trong 고 và 구, nguyên âm nằm bên dưới; trong 과, nguyên âm chiếm cả hai vị trí.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
       "characters": [
         {
           "id": "ga",
@@ -670,8 +886,8 @@
           "descriptionVi": "ㄱ đứng bên trái ㅏ vì ㅏ là nguyên âm có trục đứng. Bản ghi đọc cả âm tiết 가.",
           "romanization": "ga",
           "audio": {
-            "src": "ko-ga.mp3",
-            "creditId": "commons-ko-ga"
+            "src": "ko-yuna-ac00.m4a",
+            "creditId": "macos-yuna-tts"
           }
         },
         {
@@ -679,7 +895,11 @@
           "glyph": "나",
           "kind": "syllable",
           "descriptionVi": "ㄴ đứng bên trái ㅏ. Đổi âm đầu của 가 sang ㄴ sẽ được 나.",
-          "romanization": "na"
+          "romanization": "na",
+          "audio": {
+            "src": "ko-yuna-b098.m4a",
+            "creditId": "macos-yuna-tts"
+          }
         },
         {
           "id": "go",
@@ -709,8 +929,8 @@
           "descriptionVi": "ㅇ giữ chỗ âm đầu và không phát âm. ㅏ nằm bên phải. Bản ghi đọc cả âm tiết 아.",
           "romanization": "a",
           "audio": {
-            "src": "ko-a.mp3",
-            "creditId": "commons-ko-a"
+            "src": "ko-yuna-c544.m4a",
+            "creditId": "macos-yuna-tts"
           }
         }
       ],
@@ -787,9 +1007,13 @@
       "contentVersion": 2,
       "order": 6,
       "groupId": "final-consonants",
-      "status": "draft",
+      "status": "published",
       "titleVi": "Đọc bảy âm cuối cơ bản",
       "objectiveVi": "Xác định vị trí patchim và bảy âm cuối cơ bản qua âm tiết mẫu.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
       "characters": [
         {
           "id": "gak",
@@ -936,9 +1160,13 @@
       "contentVersion": 2,
       "order": 7,
       "groupId": "sound-rules",
-      "status": "draft",
+      "status": "published",
       "titleVi": "Đọc từ khi các âm gặp nhau",
       "objectiveVi": "Đọc sáu ví dụ có ngữ cảnh để nhận ra nối âm trước đuôi hoặc tiểu từ, bật hơi hóa với ㅎ, và mũi hóa trước ㄴ hoặc ㅁ.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
       "characters": [
         {
           "id": "meogeoyo",
@@ -1061,7 +1289,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EC%95%84.ogg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Bản chuyển mã MP3 của Wikimedia Commons. Nội dung bản ghi giữ nguyên."
+      "changes": "Bản chuyển mã MP3 của Wikimedia Commons. Nội dung bản ghi giữ nguyên.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      }
     },
     {
       "id": "commons-ko-i",
@@ -1069,7 +1301,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EC%9D%B4.ogg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      }
     },
     {
       "id": "commons-ko-ga",
@@ -1077,7 +1313,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EA%B0%80.ogg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      }
     },
     {
       "id": "commons-ko-gak",
@@ -1085,7 +1325,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EA%B0%81.ogg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      }
     },
     {
       "id": "commons-ko-gan",
@@ -1093,7 +1337,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EA%B0%84.ogg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      }
     },
     {
       "id": "commons-ko-jota",
@@ -1101,51 +1349,23 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EC%A2%8B%EB%8B%A4.ogg",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
-    }
-  ],
-  "groups": [
-    {
-      "id": "basic-vowels",
-      "titleVi": "Nguyên âm cơ bản",
-      "order": 1,
-      "showInAlphabet": true
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm.",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      }
     },
     {
-      "id": "extended-vowels",
-      "titleVi": "Nguyên âm mở rộng",
-      "order": 2,
-      "showInAlphabet": true
-    },
-    {
-      "id": "basic-consonants",
-      "titleVi": "Phụ âm cơ bản",
-      "order": 3,
-      "showInAlphabet": true
-    },
-    {
-      "id": "aspirated-tense",
-      "titleVi": "Phụ âm bật hơi và căng",
-      "order": 4,
-      "showInAlphabet": true
-    },
-    {
-      "id": "syllables-cv",
-      "titleVi": "Ghép âm tiết",
-      "order": 5,
-      "showInAlphabet": true
-    },
-    {
-      "id": "final-consonants",
-      "titleVi": "Patchim và âm tiết CVC",
-      "order": 6,
-      "showInAlphabet": false
-    },
-    {
-      "id": "sound-rules",
-      "titleVi": "Quy tắc phát âm",
-      "order": 7,
-      "showInAlphabet": false
+      "id": "macos-yuna-tts",
+      "author": "Apple macOS Speech Synthesis (Yuna ko_KR)",
+      "sourceUrl": "https://support.apple.com/guide/mac-help/change-the-voice-your-mac-uses-to-speak-text-mchlp2290/mac",
+      "license": "Tổng hợp cục bộ macOS (kiểm thử nội bộ)",
+      "changes": "Tổng hợp giọng Yuna (ko_KR) qua say + afconvert AAC .m4a.",
+      "synthetic": true,
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      }
     }
   ]
 }

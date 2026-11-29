@@ -1,0 +1,384 @@
+{
+  "topics": [
+    {
+      "id": "greetings",
+      "order": 1,
+      "titleVi": "Chào hỏi & Giao tiếp cơ bản",
+      "descriptionVi": "Các câu chào hỏi, cảm ơn và phản hồi lịch sự dùng hàng ngày."
+    },
+    {
+      "id": "numbers",
+      "order": 2,
+      "titleVi": "Số đếm nền tảng",
+      "descriptionVi": "Làm quen số thuần Hàn và số Hán Hàn thông dụng ở trình độ TOPIK I."
+    },
+    {
+      "id": "daily-life",
+      "order": 3,
+      "titleVi": "Gia đình & Sinh hoạt",
+      "descriptionVi": "Danh từ quen thuộc về người thân, ăn uống, bạn bè và trường lớp."
+    }
+  ],
+  "items": [
+    {
+      "id": "annyeonghaseyo",
+      "topicId": "greetings",
+      "order": 1,
+      "korean": "안녕하세요",
+      "romanization": "annyeonghaseyo",
+      "meaningVi": "Xin chào (lịch sự)",
+      "partOfSpeech": "phrase",
+      "exampleKo": "선생님, 안녕하세요?",
+      "exampleVi": "Em chào thầy/cô ạ.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-annyeonghaseyo.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "gamsahamnida",
+      "topicId": "greetings",
+      "order": 2,
+      "korean": "감사합니다",
+      "romanization": "gamsahamnida",
+      "meaningVi": "Xin cảm ơn",
+      "partOfSpeech": "phrase",
+      "exampleKo": "도와주셔서 감사합니다.",
+      "exampleVi": "Cảm ơn vì đã giúp đỡ tôi.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-gamsahamnida.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "joesonghamnida",
+      "topicId": "greetings",
+      "order": 3,
+      "korean": "죄송합니다",
+      "romanization": "joesonghamnida",
+      "meaningVi": "Xin lỗi (trang trọng)",
+      "partOfSpeech": "phrase",
+      "exampleKo": "늦어서 죄송합니다.",
+      "exampleVi": "Xin lỗi vì tôi đến muộn.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-joesonghamnida.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "ne",
+      "topicId": "greetings",
+      "order": 4,
+      "korean": "네",
+      "romanization": "ne",
+      "meaningVi": "Vâng / Đúng vậy",
+      "partOfSpeech": "adverb",
+      "exampleKo": "네, 알겠습니다.",
+      "exampleVi": "Vâng, tôi hiểu rồi.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-ne.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "aniyo",
+      "topicId": "greetings",
+      "order": 5,
+      "korean": "아니요",
+      "romanization": "aniyo",
+      "meaningVi": "Không / Không phải",
+      "partOfSpeech": "adverb",
+      "exampleKo": "아니요, 괜찮습니다.",
+      "exampleVi": "Không, tôi ổn ạ.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-aniyo.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "mannaseo-bangapseumnida",
+      "topicId": "greetings",
+      "order": 6,
+      "korean": "만나서 반갑습니다",
+      "romanization": "mannaseo bangapseumnida",
+      "meaningVi": "Rất vui được gặp bạn",
+      "partOfSpeech": "phrase",
+      "exampleKo": "처음 뵙겠습니다. 만나서 반갑습니다.",
+      "exampleVi": "Lần đầu gặp mặt. Rất hân hạnh được gặp bạn.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-mannaseo-bangapseumnida.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "hana",
+      "topicId": "numbers",
+      "order": 1,
+      "korean": "하나",
+      "romanization": "hana",
+      "meaningVi": "Một (thuần Hàn)",
+      "partOfSpeech": "number",
+      "exampleKo": "사과 하나 주세요.",
+      "exampleVi": "Cho tôi một quả táo.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-hana.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "dul",
+      "topicId": "numbers",
+      "order": 2,
+      "korean": "둘",
+      "romanization": "dul",
+      "meaningVi": "Hai (thuần Hàn)",
+      "partOfSpeech": "number",
+      "exampleKo": "친구가 둘 있어요.",
+      "exampleVi": "Tôi có hai người bạn.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-dul.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "set",
+      "topicId": "numbers",
+      "order": 3,
+      "korean": "셋",
+      "romanization": "set",
+      "meaningVi": "Ba (thuần Hàn)",
+      "partOfSpeech": "number",
+      "exampleKo": "우리는 셋이에요.",
+      "exampleVi": "Chúng tôi có ba người.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-set.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "il-number",
+      "topicId": "numbers",
+      "order": 4,
+      "korean": "일",
+      "romanization": "il",
+      "meaningVi": "Một (Hán Hàn)",
+      "partOfSpeech": "number",
+      "exampleKo": "오늘은 일월 일일이에요.",
+      "exampleVi": "Hôm nay là ngày 1 tháng 1.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-il-number.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "i-number",
+      "topicId": "numbers",
+      "order": 5,
+      "korean": "이",
+      "romanization": "i",
+      "meaningVi": "Hai (Hán Hàn)",
+      "partOfSpeech": "number",
+      "exampleKo": "이층으로 올라가세요.",
+      "exampleVi": "Xin mời đi lên tầng hai.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-i-number.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "sam-number",
+      "topicId": "numbers",
+      "order": 6,
+      "korean": "삼",
+      "romanization": "sam",
+      "meaningVi": "Ba (Hán Hàn)",
+      "partOfSpeech": "number",
+      "exampleKo": "삼 번 출구에서 만나요.",
+      "exampleVi": "Mình gặp nhau ở cửa ra số 3 nhé.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-sam-number.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "gajok",
+      "topicId": "daily-life",
+      "order": 1,
+      "korean": "가족",
+      "romanization": "gajok",
+      "meaningVi": "Gia đình",
+      "partOfSpeech": "noun",
+      "exampleKo": "우리 가족은 네 명이에요.",
+      "exampleVi": "Gia đình tôi có bốn người.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-gajok.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "jip",
+      "topicId": "daily-life",
+      "order": 2,
+      "korean": "집",
+      "romanization": "jip",
+      "meaningVi": "Nhà",
+      "partOfSpeech": "noun",
+      "exampleKo": "지금 집에 가요.",
+      "exampleVi": "Bây giờ tôi về nhà.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-jip.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "mul",
+      "topicId": "daily-life",
+      "order": 3,
+      "korean": "물",
+      "romanization": "mul",
+      "meaningVi": "Nước",
+      "partOfSpeech": "noun",
+      "exampleKo": "물 한 잔 주세요.",
+      "exampleVi": "Cho tôi một ly nước.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-mul.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "bap",
+      "topicId": "daily-life",
+      "order": 4,
+      "korean": "밥",
+      "romanization": "bap",
+      "meaningVi": "Cơm / Bữa ăn",
+      "partOfSpeech": "noun",
+      "exampleKo": "아침에 밥을 먹어요.",
+      "exampleVi": "Buổi sáng tôi ăn cơm.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-bap.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "chingu",
+      "topicId": "daily-life",
+      "order": 5,
+      "korean": "친구",
+      "romanization": "chingu",
+      "meaningVi": "Bạn bè",
+      "partOfSpeech": "noun",
+      "exampleKo": "오늘 친구를 만나요.",
+      "exampleVi": "Hôm nay tôi gặp bạn.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-chingu.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    },
+    {
+      "id": "hakgyo",
+      "topicId": "daily-life",
+      "order": 6,
+      "korean": "학교",
+      "romanization": "hakgyo",
+      "meaningVi": "Trường học",
+      "partOfSpeech": "noun",
+      "exampleKo": "학교에서 한국어를 배워요.",
+      "exampleVi": "Tôi học tiếng Hàn ở trường.",
+      "status": "published",
+      "review": {
+        "reviewer": "Tuan Khai (Haru Team)",
+        "reviewedOn": "2026-11-29"
+      },
+      "audio": {
+        "src": "ko-yuna-vocab-hakgyo.m4a",
+        "creditId": "macos-yuna-tts"
+      }
+    }
+  ]
+}
