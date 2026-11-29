@@ -1,6 +1,6 @@
 import { Pool } from 'pg'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { createApiServer } from '../src/app'
+import { createApiServer, purgeExpiredSessions } from '../src/app'
 import { runMigrations } from '../src/migrate'
 import { startTemporaryPostgresCluster, type TempPostgresCluster } from './pg-test-cluster'
 
@@ -16,6 +16,7 @@ describe('Backend API PostgreSQL integration tests', () => {
     pool = new Pool({ connectionString: cluster.databaseUrl })
     const appliedFirst = await runMigrations(pool)
     expect(appliedFirst).toContain('001_initial.sql')
+    expect(appliedFirst).toContain('002_vocab_and_review.sql')
 
     // Verify migrations are completely idempotent when run repeatedly
     const appliedSecond = await runMigrations(pool)
@@ -25,11 +26,12 @@ describe('Backend API PostgreSQL integration tests', () => {
       pool,
       authSecret: TEST_AUTH_SECRET,
       corsOrigins: ['http://localhost:5173'],
+      allowClientTimestamp: true,
     })
   }, 30_000)
 
   beforeEach(async () => {
-    await pool.query('TRUNCATE TABLE lesson_progress, learning_preferences, sessions, users CASCADE')
+    await pool.query('TRUNCATE TABLE review_records, vocab_progress, lesson_progress, learning_preferences, sessions, users CASCADE')
   })
 
   afterAll(async () => {
@@ -207,13 +209,13 @@ describe('Backend API PostgreSQL integration tests', () => {
     const [raceA, raceB] = await Promise.all([
       app.inject({
         method: 'POST',
-        url: '/progress/lessons/hangeul-second-lesson/complete',
+        url: '/progress/lessons/hangeul-extended-vowels/complete',
         headers: { authorization: `Bearer ${token}` },
         payload: { completedAt: '2026-11-29T04:00:00.000Z' },
       }),
       app.inject({
         method: 'POST',
-        url: '/progress/lessons/hangeul-second-lesson/complete',
+        url: '/progress/lessons/hangeul-extended-vowels/complete',
         headers: { authorization: `Bearer ${token}` },
         payload: { completedAt: '2026-11-29T05:00:00.000Z' },
       }),
@@ -282,5 +284,197 @@ describe('Backend API PostgreSQL integration tests', () => {
       headers: { authorization: 'Bearer forged-token-12345' },
     })
     expect(forged.statusCode).toBe(401)
+  })
+
+  it('rejects unknown catalog IDs, persists vocab/review progress idempotently per user, and purges expired sessions', async () => {
+    const userARes = await app.inject({ method: 'POST', url: '/auth/guest' })
+    const userBRes = await app.inject({ method: 'POST', url: '/auth/guest' })
+    const tokenA = userARes.json<{ token: string }>().token
+    const tokenB = userBRes.json<{ token: string }>().token
+
+    // Unknown lesson, vocab, or review target returns 404 without writing DB rows
+    const badLesson = await app.inject({
+      method: 'POST',
+      url: '/progress/lessons/nonexistent-lesson/complete',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    expect(badLesson.statusCode).toBe(404)
+
+    const badVocab = await app.inject({
+      method: 'POST',
+      url: '/vocab/nonexistent-word/learn',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    expect(badVocab.statusCode).toBe(404)
+
+    const badReview = await app.inject({
+      method: 'POST',
+      url: '/review/submit',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: { itemType: 'vocab', itemId: 'nonexistent-word', isCorrect: true },
+    })
+    expect(badReview.statusCode).toBe(404)
+
+    // Mark vocab learned idempotently (same earliest learnedAt preserved)
+    const learnFirst = await app.inject({
+      method: 'POST',
+      url: '/vocab/annyeonghaseyo/learn',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    expect(learnFirst.statusCode).toBe(200)
+    expect(learnFirst.json().item).toMatchObject({
+      vocabId: 'annyeonghaseyo',
+      topicId: 'greetings',
+    })
+
+    const learnRepeat = await app.inject({
+      method: 'POST',
+      url: '/vocab/annyeonghaseyo/learn',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    expect(learnRepeat.json().item).toEqual(learnFirst.json().item)
+
+    // Submit review streak progression (0 -> 1 -> 2 -> reset 0 on mistake)
+    const rev1 = await app.inject({
+      method: 'POST',
+      url: '/review/submit',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: { itemType: 'vocab', itemId: 'annyeonghaseyo', isCorrect: true },
+    })
+    expect(rev1.statusCode).toBe(200)
+    expect(rev1.json().record.correctStreak).toBe(1)
+
+    const rev2 = await app.inject({
+      method: 'POST',
+      url: '/review/submit',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: { itemType: 'vocab', itemId: 'annyeonghaseyo', isCorrect: true },
+    })
+    expect(rev2.json().record.correctStreak).toBe(2)
+
+    const revMiss = await app.inject({
+      method: 'POST',
+      url: '/review/submit',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: { itemType: 'vocab', itemId: 'annyeonghaseyo', isCorrect: false },
+    })
+    expect(revMiss.json().record.correctStreak).toBe(0)
+
+    // User B stays completely isolated from User A vocab & review rows
+    const vocabB = await app.inject({
+      method: 'GET',
+      url: '/vocab/progress',
+      headers: { authorization: `Bearer ${tokenB}` },
+    })
+    expect(vocabB.json().learned).toEqual([])
+
+    const reviewB = await app.inject({
+      method: 'GET',
+      url: '/review/records',
+      headers: { authorization: `Bearer ${tokenB}` },
+    })
+    expect(reviewB.json().records).toEqual([])
+
+    // Expired sessions are removed by purgeExpiredSessions while valid ones remain
+    await pool.query(
+      "INSERT INTO sessions (id, user_id, token_hash, expires_at) VALUES (gen_random_uuid(), $1, 'expired-hash-test', NOW() - INTERVAL '1 day')",
+      [userARes.json<{ user: { id: string } }>().user.id],
+    )
+    const purgedCount = await purgeExpiredSessions(pool)
+    expect(purgedCount).toBe(1)
+
+    const stillActiveA = await app.inject({
+      method: 'GET',
+      url: '/auth/me',
+      headers: { authorization: `Bearer ${tokenA}` },
+    })
+    expect(stillActiveA.statusCode).toBe(200)
+  })
+
+  it('persists textbook unit completion, known/unknown states, review queue sync, and user isolation', async () => {
+    const userARes = await app.inject({ method: 'POST', url: '/auth/guest' })
+    const userBRes = await app.inject({ method: 'POST', url: '/auth/guest' })
+    const tokenA = userARes.json<{ token: string }>().token
+    const tokenB = userBRes.json<{ token: string }>().token
+
+    // Unknown unit / vocab ID rejected cleanly with 404
+    const badUnit = await app.inject({
+      method: 'POST',
+      url: '/textbook/units/nonexistent-unit/complete',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    expect(badUnit.statusCode).toBe(404)
+
+    // Toggle word known -> unknown -> known in PostgreSQL
+    const knownRes = await app.inject({
+      method: 'PUT',
+      url: '/textbook/vocab/sc1-b1-hanguk/state',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: { status: 'known' },
+    })
+    expect(knownRes.statusCode).toBe(200)
+    expect(knownRes.json().entry).toMatchObject({
+      vocabId: 'sc1-b1-hanguk',
+      unitId: 'so-cap-1-bai-1',
+      status: 'known',
+    })
+
+    const unknownRes = await app.inject({
+      method: 'PUT',
+      url: '/textbook/vocab/sc1-b1-hanguk/state',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: { status: 'unknown' },
+    })
+    expect(unknownRes.statusCode).toBe(200)
+    expect(unknownRes.json().entry.status).toBe('unknown')
+
+    // Complete unit idempotently
+    const complete1 = await app.inject({
+      method: 'POST',
+      url: '/textbook/units/so-cap-1-bai-1/complete',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    const complete2 = await app.inject({
+      method: 'POST',
+      url: '/textbook/units/so-cap-1-bai-1/complete',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    expect(complete1.statusCode).toBe(200)
+    expect(complete2.json().completion).toEqual(complete1.json().completion)
+
+    // Queue all unit words into SRS review_records
+    const queueRes = await app.inject({
+      method: 'POST',
+      url: '/textbook/units/so-cap-1-bai-1/queue-review',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: {},
+    })
+    expect(queueRes.statusCode).toBe(200)
+    expect(queueRes.json()).toEqual({ queuedCount: 12 })
+
+    const reviewSubmit = await app.inject({
+      method: 'POST',
+      url: '/review/submit',
+      headers: { authorization: `Bearer ${tokenA}` },
+      payload: { itemType: 'textbook_vocab', itemId: 'sc1-b1-hanguk', isCorrect: true },
+    })
+    expect(reviewSubmit.statusCode).toBe(200)
+    expect(reviewSubmit.json().record.correctStreak).toBe(1)
+
+    // User B remains isolated
+    const progressB = await app.inject({
+      method: 'GET',
+      url: '/textbook/progress',
+      headers: { authorization: `Bearer ${tokenB}` },
+    })
+    expect(progressB.statusCode).toBe(200)
+    expect(progressB.json()).toEqual({ completions: [], vocabStates: [] })
   })
 })

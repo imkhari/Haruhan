@@ -3,10 +3,17 @@ import cors from '@fastify/cors'
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
 import type { Pool, PoolClient } from 'pg'
 import {
+  computeNextReviewSchedule,
   DEFAULT_LEARNING_PREFERENCES,
   normalizeLearningPreferences,
   type LearningPreferences,
   type LessonCompletion,
+  type ReviewItemType,
+  type ReviewRecord,
+  type TextbookVocabStateEntry,
+  type TextbookVocabStatus,
+  type UnitProgressEntry,
+  type VocabProgressEntry,
 } from '@haru/learning'
 import {
   createSessionToken,
@@ -17,11 +24,16 @@ import {
   SESSION_TTL_MS,
   verifyPassword,
 } from './auth'
+import { loadCatalogIndex } from './catalog-ids'
+import { createSlidingWindowRateLimiter } from './rate-limit'
 import {
   authCredentialsSchema,
   completeLessonBodySchema,
   lessonIdSchema,
   preferencesBodySchema,
+  slugIdSchema,
+  submitReviewBodySchema,
+  textbookVocabStateBodySchema,
 } from './validation'
 
 export interface ApiUser {
@@ -54,10 +66,49 @@ interface PreferencesRow {
   updated_at: Date | string
 }
 
+interface VocabProgressRow {
+  vocab_id: string
+  topic_id: string
+  learned_at: Date | string
+}
+
+interface ReviewRecordRow {
+  item_type: ReviewItemType
+  item_id: string
+  correct_streak: number
+  last_reviewed_at: Date | string
+  next_review_at: Date | string
+}
+
+interface TextbookUnitProgressRow {
+  unit_id: string
+  completed_at: Date | string
+}
+
+interface TextbookVocabStateRow {
+  vocab_id: string
+  unit_id: string
+  status: TextbookVocabStatus
+  updated_at: Date | string
+}
+
 export interface CreateApiServerOptions {
   readonly pool: Pool
   readonly authSecret: string
   readonly corsOrigins?: readonly string[]
+  readonly enableLogging?: boolean
+  readonly allowClientTimestamp?: boolean
+  readonly rateLimit?: { readonly maxRequests: number; readonly windowMs: number } | false
+  readonly validLessonIds?: ReadonlySet<string>
+  readonly validVocabTopicById?: ReadonlyMap<string, string>
+  readonly validTextbookUnitIds?: ReadonlySet<string>
+  readonly validTextbookUnitVocabById?: ReadonlyMap<string, string>
+  readonly validTextbookVocabIdsByUnit?: ReadonlyMap<string, readonly string[]>
+}
+
+export async function purgeExpiredSessions(pool: Pool): Promise<number> {
+  const result = await pool.query('DELETE FROM sessions WHERE expires_at <= NOW()')
+  return result.rowCount ?? 0
 }
 
 function toIsoTimestamp(value: Date | string): string {
@@ -78,6 +129,40 @@ function mapPreferences(row: PreferencesRow): LearningPreferences {
     textScale: row.text_scale as LearningPreferences['textScale'],
     updatedAt: toIsoTimestamp(row.updated_at),
   })
+}
+
+function mapVocabProgress(row: VocabProgressRow): VocabProgressEntry {
+  return {
+    vocabId: row.vocab_id,
+    topicId: row.topic_id,
+    learnedAt: toIsoTimestamp(row.learned_at),
+  }
+}
+
+function mapReviewRecord(row: ReviewRecordRow): ReviewRecord {
+  return {
+    itemType: row.item_type,
+    itemId: row.item_id,
+    correctStreak: Number(row.correct_streak),
+    lastReviewedAt: toIsoTimestamp(row.last_reviewed_at),
+    nextReviewAt: toIsoTimestamp(row.next_review_at),
+  }
+}
+
+function mapUnitProgress(row: TextbookUnitProgressRow): UnitProgressEntry {
+  return {
+    unitId: row.unit_id,
+    completedAt: toIsoTimestamp(row.completed_at),
+  }
+}
+
+function mapTextbookVocabState(row: TextbookVocabStateRow): TextbookVocabStateEntry {
+  return {
+    vocabId: row.vocab_id,
+    unitId: row.unit_id,
+    status: row.status,
+    updatedAt: toIsoTimestamp(row.updated_at),
+  }
 }
 
 async function withTransaction<T>(pool: Pool, fn: (client: PoolClient) => Promise<T>): Promise<T> {
@@ -113,9 +198,43 @@ function isConnectionError(error: unknown): boolean {
 }
 
 export function createApiServer(options: CreateApiServerOptions): FastifyInstance {
-  const { pool, authSecret, corsOrigins = [] } = options
+  const {
+    pool,
+    authSecret,
+    corsOrigins = [],
+    enableLogging = false,
+    allowClientTimestamp = false,
+    rateLimit = { maxRequests: 60, windowMs: 60_000 },
+  } = options
+
+  const defaultCatalog = !options.validLessonIds ||
+    !options.validVocabTopicById ||
+    !options.validTextbookUnitIds ||
+    !options.validTextbookUnitVocabById ||
+    !options.validTextbookVocabIdsByUnit
+    ? loadCatalogIndex()
+    : undefined
+  const validLessonIds = options.validLessonIds ?? defaultCatalog!.lessonIds
+  const validVocabTopicById = options.validVocabTopicById ?? defaultCatalog!.vocabTopicById
+  const validTextbookUnitIds = options.validTextbookUnitIds ?? defaultCatalog!.textbookUnitIds
+  const validTextbookUnitVocabById =
+    options.validTextbookUnitVocabById ?? defaultCatalog!.textbookUnitVocabById
+  const validTextbookVocabIdsByUnit =
+    options.validTextbookVocabIdsByUnit ?? defaultCatalog!.textbookVocabIdsByUnit
+
+  const limiter = rateLimit ? createSlidingWindowRateLimiter(rateLimit) : null
   const allowedOrigins = new Set(corsOrigins)
-  const app = Fastify({ logger: false })
+
+  const app = Fastify({
+    logger: enableLogging
+      ? {
+          redact: {
+            paths: ['req.headers.authorization', 'req.headers.cookie', 'req.body.password', '*.password'],
+            censor: '[REDACTED]',
+          },
+        }
+      : false,
+  })
 
   app.addContentTypeParser('application/json', { parseAs: 'string' }, (_request, body, done) => {
     const text = typeof body === 'string' ? body.trim() : ''
@@ -144,8 +263,9 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     },
   })
 
-  app.setErrorHandler((error, _request, reply) => {
+  app.setErrorHandler((error, request, reply) => {
     if (isConnectionError(error)) {
+      request.log.warn({ errCode: 'DATABASE_UNAVAILABLE' }, 'PostgreSQL connection unavailable')
       reply.status(503).send({
         error: 'DATABASE_UNAVAILABLE',
         message: 'Không thể kết nối cơ sở dữ liệu PostgreSQL.',
@@ -163,11 +283,27 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
       return
     }
 
+    request.log.error({ errName: error instanceof Error ? error.name : 'UnknownError' }, 'Unhandled API error')
     reply.status(500).send({
       error: 'INTERNAL_SERVER_ERROR',
       message: 'Máy chủ gặp lỗi khi xử lý yêu cầu.',
     })
   })
+
+  function enforceRateLimit(request: FastifyRequest, reply: FastifyReply, bucket: string): boolean {
+    if (!limiter) return true
+    const key = `${bucket}:${request.ip || 'local'}`
+    const outcome = limiter.consume(key)
+    if (!outcome.allowed) {
+      reply.header('Retry-After', String(outcome.retryAfterSeconds))
+      reply.status(429).send({
+        error: 'RATE_LIMITED',
+        message: 'Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.',
+      })
+      return false
+    }
+    return true
+  }
 
   async function resolveSession(request: FastifyRequest): Promise<AuthenticatedContext | null> {
     const rawToken = parseBearerToken(request.headers.authorization)
@@ -238,7 +374,9 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     }
   })
 
-  app.post('/auth/guest', async (_request, reply) => {
+  app.post('/auth/guest', async (request, reply) => {
+    if (!enforceRateLimit(request, reply, 'auth:guest')) return
+
     const created = await withTransaction(pool, async (client) => {
       const userId = randomUUID()
       await client.query(
@@ -271,6 +409,8 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
   })
 
   app.post('/auth/register', async (request, reply) => {
+    if (!enforceRateLimit(request, reply, 'auth:register')) return
+
     const parsed = authCredentialsSchema.safeParse(request.body)
     if (!parsed.success) {
       return reply.status(400).send({
@@ -357,6 +497,8 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
   })
 
   app.post('/auth/login', async (request, reply) => {
+    if (!enforceRateLimit(request, reply, 'auth:login')) return
+
     const parsed = authCredentialsSchema.safeParse(request.body)
     if (!parsed.success) {
       return reply.status(400).send({
@@ -446,6 +588,14 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
       })
     }
 
+    const lessonId = parsedLessonId.data
+    if (!validLessonIds.has(lessonId)) {
+      return reply.status(404).send({
+        error: 'UNKNOWN_LESSON',
+        message: 'Không tìm thấy bài học hợp lệ.',
+      })
+    }
+
     const parsedBody = completeLessonBodySchema.safeParse(request.body)
     if (!parsedBody.success) {
       return reply.status(400).send({
@@ -454,8 +604,7 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
       })
     }
 
-    const lessonId = parsedLessonId.data
-    const completedAt = parsedBody.data?.completedAt ?? null
+    const completedAt = allowClientTimestamp ? (parsedBody.data?.completedAt ?? null) : null
 
     const completion = await withTransaction(pool, async (client) => {
       const inserted = await client.query<CompletionRow>(
@@ -532,6 +681,311 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     return reply.status(200).send({
       preferences: mapPreferences(result.rows[0]),
     })
+  })
+
+  app.get('/vocab/progress', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const result = await pool.query<VocabProgressRow>(
+      `
+      SELECT vocab_id, topic_id, learned_at
+      FROM vocab_progress
+      WHERE user_id = $1
+      ORDER BY learned_at ASC
+      `,
+      [auth.user.id],
+    )
+    return reply.status(200).send({
+      learned: result.rows.map(mapVocabProgress),
+    })
+  })
+
+  app.post<{ Params: { vocabId: string } }>('/vocab/:vocabId/learn', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const parsedVocabId = slugIdSchema.safeParse(request.params.vocabId)
+    if (!parsedVocabId.success) {
+      return reply.status(400).send({
+        error: 'VALIDATION_ERROR',
+        message: parsedVocabId.error.issues[0]?.message ?? 'Mã từ vựng không hợp lệ.',
+      })
+    }
+
+    const vocabId = parsedVocabId.data
+    const topicId = validVocabTopicById.get(vocabId)
+    if (!topicId) {
+      return reply.status(404).send({
+        error: 'UNKNOWN_VOCAB',
+        message: 'Không tìm thấy từ vựng hợp lệ.',
+      })
+    }
+
+    const item = await withTransaction(pool, async (client) => {
+      const inserted = await client.query<VocabProgressRow>(
+        `
+        INSERT INTO vocab_progress (user_id, vocab_id, topic_id, learned_at)
+        VALUES ($1, $2, $3, NOW())
+        ON CONFLICT (user_id, vocab_id) DO NOTHING
+        RETURNING vocab_id, topic_id, learned_at
+        `,
+        [auth.user.id, vocabId, topicId],
+      )
+      if (inserted.rows[0]) {
+        return mapVocabProgress(inserted.rows[0])
+      }
+
+      const existing = await client.query<VocabProgressRow>(
+        `
+        SELECT vocab_id, topic_id, learned_at
+        FROM vocab_progress
+        WHERE user_id = $1 AND vocab_id = $2
+        LIMIT 1
+        `,
+        [auth.user.id, vocabId],
+      )
+      return mapVocabProgress(existing.rows[0])
+    })
+
+    return reply.status(200).send({ item })
+  })
+
+  app.get('/review/records', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const result = await pool.query<ReviewRecordRow>(
+      `
+      SELECT item_type, item_id, correct_streak, last_reviewed_at, next_review_at
+      FROM review_records
+      WHERE user_id = $1
+      ORDER BY next_review_at ASC
+      `,
+      [auth.user.id],
+    )
+    return reply.status(200).send({
+      records: result.rows.map(mapReviewRecord),
+    })
+  })
+
+  app.post('/review/submit', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const parsed = submitReviewBodySchema.safeParse(request.body)
+    if (!parsed.success) {
+      return reply.status(400).send({
+        error: 'VALIDATION_ERROR',
+        message: 'Dữ liệu kết quả ôn tập không hợp lệ.',
+      })
+    }
+
+    const { itemType, itemId, isCorrect } = parsed.data
+    const existsInCatalog =
+      itemType === 'lesson'
+        ? validLessonIds.has(itemId)
+        : itemType === 'textbook_vocab'
+          ? validTextbookUnitVocabById.has(itemId)
+          : validVocabTopicById.has(itemId)
+    if (!existsInCatalog) {
+      return reply.status(404).send({
+        error: 'UNKNOWN_REVIEW_ITEM',
+        message: 'Không tìm thấy mục ôn tập hợp lệ.',
+      })
+    }
+
+    const record = await withTransaction(pool, async (client) => {
+      const existing = await client.query<{ correct_streak: number }>(
+        `
+        SELECT correct_streak
+        FROM review_records
+        WHERE user_id = $1 AND item_type = $2 AND item_id = $3
+        FOR UPDATE
+        `,
+        [auth.user.id, itemType, itemId],
+      )
+      const previousStreak = existing.rows[0]?.correct_streak ?? 0
+      const nowIso = new Date().toISOString()
+      const schedule = computeNextReviewSchedule(previousStreak, isCorrect, nowIso)
+
+      const saved = await client.query<ReviewRecordRow>(
+        `
+        INSERT INTO review_records (user_id, item_type, item_id, correct_streak, last_reviewed_at, next_review_at)
+        VALUES ($1, $2, $3, $4, $5::timestamptz, $6::timestamptz)
+        ON CONFLICT (user_id, item_type, item_id) DO UPDATE
+        SET correct_streak = EXCLUDED.correct_streak,
+            last_reviewed_at = EXCLUDED.last_reviewed_at,
+            next_review_at = EXCLUDED.next_review_at
+        RETURNING item_type, item_id, correct_streak, last_reviewed_at, next_review_at
+        `,
+        [auth.user.id, itemType, itemId, schedule.nextStreak, nowIso, schedule.nextReviewAt],
+      )
+      return mapReviewRecord(saved.rows[0])
+    })
+
+    return reply.status(200).send({ record })
+  })
+
+  app.get('/textbook/progress', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const [completionsResult, vocabStatesResult] = await Promise.all([
+      pool.query<TextbookUnitProgressRow>(
+        `
+        SELECT unit_id, completed_at
+        FROM textbook_unit_progress
+        WHERE user_id = $1
+        ORDER BY completed_at ASC
+        `,
+        [auth.user.id],
+      ),
+      pool.query<TextbookVocabStateRow>(
+        `
+        SELECT vocab_id, unit_id, status, updated_at
+        FROM textbook_vocab_states
+        WHERE user_id = $1
+        ORDER BY updated_at ASC
+        `,
+        [auth.user.id],
+      ),
+    ])
+
+    return reply.status(200).send({
+      completions: completionsResult.rows.map(mapUnitProgress),
+      vocabStates: vocabStatesResult.rows.map(mapTextbookVocabState),
+    })
+  })
+
+  app.post<{ Params: { unitId: string } }>('/textbook/units/:unitId/complete', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const parsedUnitId = slugIdSchema.safeParse(request.params.unitId)
+    if (!parsedUnitId.success) {
+      return reply.status(400).send({
+        error: 'VALIDATION_ERROR',
+        message: parsedUnitId.error.issues[0]?.message ?? 'Mã bài học không hợp lệ.',
+      })
+    }
+
+    const unitId = parsedUnitId.data
+    if (!validTextbookUnitIds.has(unitId)) {
+      return reply.status(404).send({
+        error: 'UNKNOWN_TEXTBOOK_UNIT',
+        message: 'Không tìm thấy bài giáo trình hợp lệ.',
+      })
+    }
+
+    const completion = await withTransaction(pool, async (client) => {
+      const inserted = await client.query<TextbookUnitProgressRow>(
+        `
+        INSERT INTO textbook_unit_progress (user_id, unit_id, completed_at)
+        VALUES ($1, $2, NOW())
+        ON CONFLICT (user_id, unit_id) DO NOTHING
+        RETURNING unit_id, completed_at
+        `,
+        [auth.user.id, unitId],
+      )
+      if (inserted.rows[0]) {
+        return mapUnitProgress(inserted.rows[0])
+      }
+
+      const existing = await client.query<TextbookUnitProgressRow>(
+        `
+        SELECT unit_id, completed_at
+        FROM textbook_unit_progress
+        WHERE user_id = $1 AND unit_id = $2
+        LIMIT 1
+        `,
+        [auth.user.id, unitId],
+      )
+      return mapUnitProgress(existing.rows[0])
+    })
+
+    return reply.status(200).send({ completion })
+  })
+
+  app.put<{ Params: { vocabId: string } }>('/textbook/vocab/:vocabId/state', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const parsedVocabId = slugIdSchema.safeParse(request.params.vocabId)
+    if (!parsedVocabId.success) {
+      return reply.status(400).send({
+        error: 'VALIDATION_ERROR',
+        message: parsedVocabId.error.issues[0]?.message ?? 'Mã từ vựng không hợp lệ.',
+      })
+    }
+
+    const parsedBody = textbookVocabStateBodySchema.safeParse(request.body)
+    if (!parsedBody.success) {
+      return reply.status(400).send({
+        error: 'VALIDATION_ERROR',
+        message: 'Trạng thái từ vựng phải là known hoặc unknown.',
+      })
+    }
+
+    const vocabId = parsedVocabId.data
+    const unitId = validTextbookUnitVocabById.get(vocabId)
+    if (!unitId) {
+      return reply.status(404).send({
+        error: 'UNKNOWN_TEXTBOOK_VOCAB',
+        message: 'Không tìm thấy từ vựng giáo trình hợp lệ.',
+      })
+    }
+
+    const saved = await pool.query<TextbookVocabStateRow>(
+      `
+      INSERT INTO textbook_vocab_states (user_id, vocab_id, unit_id, status, updated_at)
+      VALUES ($1, $2, $3, $4, NOW())
+      ON CONFLICT (user_id, vocab_id) DO UPDATE
+      SET status = EXCLUDED.status,
+          updated_at = NOW()
+      RETURNING vocab_id, unit_id, status, updated_at
+      `,
+      [auth.user.id, vocabId, unitId, parsedBody.data.status],
+    )
+
+    return reply.status(200).send({ entry: mapTextbookVocabState(saved.rows[0]) })
+  })
+
+  app.post<{ Params: { unitId: string } }>('/textbook/units/:unitId/queue-review', async (request, reply) => {
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+
+    const parsedUnitId = slugIdSchema.safeParse(request.params.unitId)
+    if (!parsedUnitId.success) {
+      return reply.status(400).send({
+        error: 'VALIDATION_ERROR',
+        message: parsedUnitId.error.issues[0]?.message ?? 'Mã bài học không hợp lệ.',
+      })
+    }
+
+    const unitId = parsedUnitId.data
+    const vocabIds = validTextbookVocabIdsByUnit.get(unitId)
+    if (!vocabIds) {
+      return reply.status(404).send({
+        error: 'UNKNOWN_TEXTBOOK_UNIT',
+        message: 'Không tìm thấy bài giáo trình hợp lệ.',
+      })
+    }
+
+    await withTransaction(pool, async (client) => {
+      for (const vocabId of vocabIds) {
+        await client.query(
+          `
+          INSERT INTO review_records (user_id, item_type, item_id, correct_streak, last_reviewed_at, next_review_at)
+          VALUES ($1, 'textbook_vocab', $2, 0, NOW(), NOW())
+          ON CONFLICT (user_id, item_type, item_id) DO NOTHING
+          `,
+          [auth.user.id, vocabId],
+        )
+      }
+    })
+
+    return reply.status(200).send({ queuedCount: vocabIds.length })
   })
 
   return app

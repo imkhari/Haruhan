@@ -18,12 +18,14 @@ export const authCredentialsSchema = z.object({
   password: passwordSchema,
 })
 
-export const lessonIdSchema = z
+export const slugIdSchema = z
   .string()
   .trim()
-  .min(1, 'Mã bài học không hợp lệ.')
-  .max(100, 'Mã bài học quá dài.')
-  .regex(/^[a-z0-9-]+$/, 'Mã bài học chỉ gồm chữ thường, số và dấu gạch ngang.')
+  .min(1, 'Mã mục không hợp lệ.')
+  .max(100, 'Mã mục quá dài.')
+  .regex(/^[a-z0-9-]+$/, 'Mã mục chỉ gồm chữ thường, số và dấu gạch ngang.')
+
+export const lessonIdSchema = slugIdSchema
 
 export const completeLessonBodySchema = z
   .object({
@@ -35,4 +37,14 @@ export const preferencesBodySchema = z.object({
   showRomanization: z.boolean(),
   audioSpeed: z.union([z.literal(0.8), z.literal(1), z.literal(1.25)]),
   textScale: z.enum(['default', 'large']),
+})
+
+export const submitReviewBodySchema = z.object({
+  itemType: z.enum(['lesson', 'vocab', 'textbook_vocab']),
+  itemId: slugIdSchema,
+  isCorrect: z.boolean(),
+})
+
+export const textbookVocabStateBodySchema = z.object({
+  status: z.enum(['known', 'unknown']),
 })

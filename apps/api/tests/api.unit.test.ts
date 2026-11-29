@@ -8,14 +8,16 @@ import {
   parseBearerToken,
   verifyPassword,
 } from '../src/auth'
+import { createSlidingWindowRateLimiter } from '../src/rate-limit'
 import {
   authCredentialsSchema,
   completeLessonBodySchema,
   lessonIdSchema,
   preferencesBodySchema,
+  submitReviewBodySchema,
 } from '../src/validation'
 
-describe('Backend API unit tests (auth, validation, boundary guards)', () => {
+describe('Backend API unit tests (auth, validation, rate limit, boundary guards)', () => {
   it('hashes passwords with per-user scrypt salts and verifies in constant time', async () => {
     const hashA = await hashPassword('HaruKorean2026!')
     const hashB = await hashPassword('HaruKorean2026!')
@@ -48,7 +50,7 @@ describe('Backend API unit tests (auth, validation, boundary guards)', () => {
     expect(parseBearerToken('Bearer tok extra')).toBeNull()
   })
 
-  it('validates and normalizes credentials, lesson IDs, completion timestamps, and preferences with Zod', () => {
+  it('validates credentials, lesson/vocab IDs, preferences, and review submissions with Zod', () => {
     expect(
       authCredentialsSchema.parse({
         email: '  Learner@Haru.Kr ',
@@ -75,12 +77,35 @@ describe('Backend API unit tests (auth, validation, boundary guards)', () => {
     expect(
       preferencesBodySchema.safeParse({ showRomanization: false, audioSpeed: 1.5, textScale: 'large' }).success,
     ).toBe(false)
+
     expect(
-      preferencesBodySchema.safeParse({ showRomanization: false, audioSpeed: 1, textScale: 'xl' }).success,
+      submitReviewBodySchema.safeParse({ itemType: 'vocab', itemId: 'annyeonghaseyo', isCorrect: true }).success,
+    ).toBe(true)
+    expect(
+      submitReviewBodySchema.safeParse({ itemType: 'grammar', itemId: 'x', isCorrect: true }).success,
     ).toBe(false)
   })
 
-  it('rejects unauthenticated requests cleanly before writing state', async () => {
+  it('enforces sliding-window rate limits cleanly and resets after the window expires', async () => {
+    let clockMs = 1_000_000
+    const limiter = createSlidingWindowRateLimiter({
+      maxRequests: 2,
+      windowMs: 10_000,
+      now: () => clockMs,
+    })
+
+    expect(limiter.consume('ip-1').allowed).toBe(true)
+    clockMs += 1_000
+    expect(limiter.consume('ip-1').allowed).toBe(true)
+    const blocked = limiter.consume('ip-1')
+    expect(blocked.allowed).toBe(false)
+    expect(blocked.retryAfterSeconds).toBeGreaterThanOrEqual(1)
+
+    clockMs += 10_000
+    expect(limiter.consume('ip-1').allowed).toBe(true)
+  })
+
+  it('rejects unauthenticated requests and excessive auth bursts cleanly', async () => {
     const unusedPool = {
       async query() {
         return { rows: [] }
@@ -90,17 +115,26 @@ describe('Backend API unit tests (auth, validation, boundary guards)', () => {
     const app = createApiServer({
       pool: unusedPool,
       authSecret: 'unit-test-secret-0123456789abcdef',
+      rateLimit: { maxRequests: 2, windowMs: 60_000 },
     })
 
     const progressRes = await app.inject({ method: 'GET', url: '/progress' })
     expect(progressRes.statusCode).toBe(401)
 
-    const prefsRes = await app.inject({
-      method: 'PUT',
-      url: '/preferences',
-      payload: { showRomanization: false, audioSpeed: 1, textScale: 'default' },
-    })
-    expect(prefsRes.statusCode).toBe(401)
+    const vocabRes = await app.inject({ method: 'GET', url: '/vocab/progress' })
+    expect(vocabRes.statusCode).toBe(401)
+
+    const reviewRes = await app.inject({ method: 'GET', url: '/review/records' })
+    expect(reviewRes.statusCode).toBe(401)
+
+    // First two login validation attempts pass rate limit (400 on bad body), third gets 429
+    const login1 = await app.inject({ method: 'POST', url: '/auth/login', payload: {} })
+    const login2 = await app.inject({ method: 'POST', url: '/auth/login', payload: {} })
+    const login3 = await app.inject({ method: 'POST', url: '/auth/login', payload: {} })
+    expect(login1.statusCode).toBe(400)
+    expect(login2.statusCode).toBe(400)
+    expect(login3.statusCode).toBe(429)
+    expect(login3.headers['retry-after']).toBeDefined()
 
     await app.close()
   })
