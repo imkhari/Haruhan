@@ -1,26 +1,28 @@
-# Hướng UI/UX của Haru
+# Hướng dẫn UI/UX Haru
 
-## Quan sát từ tài liệu tham khảo
+## Nhận diện thị giác
 
-Ảnh Nhại TOPIK có điều hướng rõ theo tác vụ, thẻ bài tách bạch, tiêu đề Việt/Hàn, tiến độ ở lộ trình và nút tiếp tục nổi bật. Ảnh từ điển đưa ô tìm kiếm lên đầu, dễ nhận biết tác vụ chính. Trong lần xem, trình duyệt chuyển URL bảng chữ cái sang trang hệ sinh thái. Các nhận xét thị giác về màn học, lộ trình và từ điển dựa trên ảnh người dùng gửi. [Trang bảng chữ cái được yêu cầu](https://nhaitopik.com/alphabet)
+- **Bảng màu thương hiệu Web và Mobile.** Nút chính và thanh tiến độ dùng cyan `#0E7490`. Chữ nhấn, trạng thái hover và vòng focus Web dùng cyan đậm `#155E75`. Nền mục đang chọn dùng `#CFFAFE` và khối phụ dùng `#ECFEFF`. Giữ nền giấy ấm `#F8F7F2`, thẻ trắng `#FFFFFF`, chữ chính `#172930` và chữ phụ `#41565E`. Màu đỏ báo lỗi và xanh lá báo thành công.
+- **Kiểu chữ:** `Noto Sans` (tiếng Việt) và `Noto Sans KR` (tiếng Hàn) thông qua Fontsource trên Web và font hệ thống rõ nét trên Mobile. Không dùng nền giấy kẻ ô, chữ viết tay hoặc viền phác thảo.
+- **Tương phản & Tiếp cận:** mọi cặp chữ/nền và điều khiển đạt ngưỡng tối thiểu WCAG 2.2 AA (`>= 4.5:1`), kích thước chạm tối thiểu `44×44 px` trên mobile, tiêu đề và vùng sống (`role="status"` / `role="alert"`) chuẩn hóa cho trình đọc màn hình.
 
-## Định hướng riêng của Haru
+## Bố cục App Shell & Responsive
 
-- Dùng wordmark `haru.`, cảm giác nhẹ nhàng của ảnh thương hiệu và tagline “Learn Korean. Every day.”. Màu đề xuất: xanh thương hiệu `#087553`, nền ấm `#F8F7F2`, chữ đậm `#172822`, trắng cho bề mặt. Xác minh tương phản theo cặp màu thực tế và có riêng token focus, lỗi, thành công.
-- Dùng nền phẳng, đường viền mảnh, thẻ bo vừa và khoảng trống quanh chữ Hàn. Chọn Noto Sans cho tiếng Việt và Noto Sans KR cho nội dung tiếng Hàn (đặt `lang="ko"` trên web), với fallback hệ thống. Kiểm tra dấu tiếng Việt và chữ Hàn trên thiết bị thật.
-- Trang chủ có một hành động chính theo tiến độ. Lộ trình dùng danh sách theo trình tự với tên chặng, trạng thái chữ và nút tiếp tục. Màn bài học ưu tiên mục tiêu, lưới chữ, vùng chi tiết và CTA làm quiz.
-- Dùng tài sản thương hiệu Haru đã được duyệt hoặc wordmark dạng văn bản trong giai đoạn prototype. Thẻ bài, thanh tiến độ và lưới ký tự là mẫu tương tác tham khảo. Logo, linh vật, nội dung bài, phối nền kẻ ô và đổ bóng đậm của trang đối chiếu thuộc bản tham khảo.
+- **Desktop Web (`>= 1024 px`):** Sidebar trái (~232 px) bám đầu viewport khi cuộn, chia hai nhóm `HỌC TẬP` và `HỆ THỐNG`, kèm liên kết bỏ qua nội dung chính và nhãn phiên ở chân sidebar. Nội dung bên phải cuộn theo trang. Trang chủ và Lộ trình dùng vùng rộng tối đa 1280 px cho lưới thẻ và trục chặng. Các trang còn lại dùng vùng rộng tối đa 1024 px.
+- **Mobile Web (`< 1024 px`):** Header sticky gọn (56 px) có nút mở Drawer trượt trái, logo `Haru` và nút `Cài đặt`. Drawer dùng thẻ `<dialog>` mở bằng `showModal()` nên tự động cô lập nền (`inert`), quản lý focus và đóng bằng phím `Esc` hoặc click nền.
+- **Mobile Expo (iOS/Android):** Dùng Expo Router `Stack` tôn trọng safe-area và nút Back hệ thống Android; Trang chủ study-first có bộ chuyển `Theo lộ trình` / `Theo chủ đề`, thẻ tiến độ, các đường dẫn nhanh và màn hình modal `Cài đặt học tập`.
 
-## Web responsive và tương tác
+## Trang chủ và Lộ trình Web
 
-| Kích thước kiểm tra | Bố cục đề xuất |
-| --- | --- |
-| 360–599 px | Một cột, tiêu đề ngắn, điều hướng trên cùng gọn, chi tiết chữ nằm dưới lưới, tránh che nội dung bằng CTA cố định. |
-| 600–1023 px | Tăng số cột lưới dựa trên chiều rộng thực, duy trì thứ tự đọc tự nhiên. |
-| Từ 1024 px | Dùng thanh điều hướng bên trái khi có đủ nội dung, ghép lưới và vùng chi tiết ở hai cột. |
+- Trang chủ đặt bài kế tiếp và tiến độ trong thẻ **Hôm nay học gì?**. Tab **Theo lộ trình** hiển thị các chặng Haru và kệ sáu quyển **Tiếng Hàn tổng hợp** với thiết kế bìa riêng. Kệ ghi rõ nội dung học theo giáo trình đang được chuẩn bị.
+- Lộ trình hiển thị các chặng theo trục dọc, mở danh sách bài theo nhóm trong chặng Hangeul và dùng nhãn **Sắp ra mắt** cho các chặng chưa mở. Mỗi bài là một hàng liên kết có số thứ tự, tên bài, mục tiêu và trạng thái khi có dữ liệu.
 
-Dùng semantic HTML cho chữ, nút nghe, lựa chọn quiz và thanh tiến độ. Vùng chạm ưu tiên 44 × 44 CSS px. Có focus nhìn rõ, thao tác bàn phím, hỗ trợ giảm chuyển động và thông báo phản hồi phù hợp cho trình đọc màn hình. Phát tối đa một audio tại một thời điểm. Kiểm tra loading, thiếu audio, lỗi mạng/lưu, chưa học, đã học và retry. Với UI có nhập Hangul, tôn trọng IME composition trước khi xử lý Enter.
+## Bảng chữ cái và bài học Hangeul
 
-## App iOS và Android
+- Web và Expo dùng cùng catalog để tra chữ, tên/cách đọc, cấu tạo và mẫu ghép. Các nhóm trong bảng chữ cái là cách chia để học; phần giải thích âm dùng quy tắc phát âm đã dẫn nguồn.
+- Cài đặt áp dụng cho phiên âm, cỡ chữ Hàn và tốc độ audio. Khi thiếu bản ghi, hiển thị trạng thái ngay trong phần chi tiết. Phát tối đa một bản ghi và dừng khi đổi chữ hoặc rời màn.
+- Trang chủ gợi ý bài chưa hoàn thành đầu tiên. Màn bài học mở bài đứng tiếp theo trong thứ tự của chặng sau khi lưu thành công.
 
-Giữ màu, nhịp chữ và thứ tự luồng học như web. Dùng màn native cho trang chủ, lộ trình và bài học. Tôn trọng safe area, nút quay lại của Android, cỡ chữ hệ thống và trạng thái khi app vào nền. Dùng nhãn và trạng thái truy cập cho lựa chọn quiz, nút nghe và tiến độ. Kiểm tra VoiceOver, TalkBack và hành vi dừng phát khi rời màn hoặc bị gián đoạn.
+## Phản hồi trạng thái mạng & cơ sở dữ liệu
+
+- Phân biệt đang tải, chưa đăng nhập, chưa có bài xuất bản, lỗi tải tiến độ và tiến độ đã xác nhận. Khi lỗi, hiển thị **Thử lại** trong thẻ tiến độ và tiếp tục hiển thị danh mục có sẵn.

@@ -1,56 +1,38 @@
 import { Stack } from 'expo-router'
-import { useEffect } from 'react'
-import { AccountProvider, useAccount } from '@haru/account'
-import { authClient } from '../src/auth-client'
-import { AppState, StatusBar, Text } from 'react-native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { LearningProvider } from '../src/learning-context'
+import { PreferencesProvider } from '../src/preferences-context'
+import { SessionProvider } from '../src/session-context'
 import { colors } from '../src/ui'
 
-export default function Layout() {
-  useEffect(() => {
-    const client = authClient
-    if (!client) return
-    const refreshSession = (state: string | null | undefined) => {
-      if (state === 'active') void client.auth.startAutoRefresh()
-      else void client.auth.stopAutoRefresh()
-    }
-    refreshSession(AppState.currentState)
-    const subscription = AppState.addEventListener('change', refreshSession)
-    return () => {
-      subscription.remove()
-      void client.auth.stopAutoRefresh()
-    }
-  }, [])
-
+export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <AccountProvider client={authClient} fallback={<Text accessibilityLiveRegion="polite">Đang khôi phục phiên đăng nhập…</Text>}>
-        <LearningLayout />
-      </AccountProvider>
+      <SessionProvider>
+        <PreferencesProvider>
+          <LearningProvider>
+            <Stack
+              screenOptions={{
+                headerStyle: { backgroundColor: colors.background },
+                headerTintColor: colors.ink,
+                headerShadowVisible: false,
+                contentStyle: { backgroundColor: colors.background },
+              }}
+            >
+              <Stack.Screen name="index" options={{ title: 'Haru' }} />
+              <Stack.Screen name="learn/index" options={{ title: 'Lộ trình' }} />
+              <Stack.Screen name="learn/hangeul/[slug]" options={{ title: 'Bài học Hangeul' }} />
+              <Stack.Screen name="alphabet" options={{ title: 'Bảng chữ cái' }} />
+              <Stack.Screen name="vocab" options={{ title: 'Từ vựng' }} />
+              <Stack.Screen name="grammar" options={{ title: 'Ngữ pháp' }} />
+              <Stack.Screen name="review" options={{ title: 'Ôn tập' }} />
+              <Stack.Screen name="dictionary" options={{ title: 'Tra từ điển' }} />
+              <Stack.Screen name="settings" options={{ title: 'Cài đặt học tập', presentation: 'modal' }} />
+              <Stack.Screen name="account" options={{ title: 'Tài khoản' }} />
+            </Stack>
+          </LearningProvider>
+        </PreferencesProvider>
+      </SessionProvider>
     </SafeAreaProvider>
-  )
-}
-
-function LearningLayout() {
-  const { account } = useAccount()
-  return (
-    <LearningProvider key={account?.id ?? 'guest'}>
-      <StatusBar barStyle="dark-content" />
-      <Stack screenOptions={{
-        headerStyle: { backgroundColor: colors.background },
-        headerTintColor: colors.brandDark,
-        headerShadowVisible: false,
-        headerBackButtonDisplayMode: 'minimal',
-        contentStyle: { backgroundColor: colors.background },
-      }}>
-        <Stack.Screen name="index" options={{ title: 'haru.' }} />
-        <Stack.Screen name="learn/index" options={{ title: 'Lộ trình' }} />
-        <Stack.Screen name="learn/hangeul/[slug]" options={{ title: 'Bài học' }} />
-        <Stack.Screen name="account" options={{ title: 'Tài khoản' }} />
-        <Stack.Screen name="auth/callback" options={{ title: 'Đăng nhập' }} />
-        <Stack.Screen name="+not-found" options={{ title: 'Haru' }} />
-      </Stack>
-    </LearningProvider>
   )
 }

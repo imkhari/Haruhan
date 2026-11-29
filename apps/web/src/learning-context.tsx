@@ -1,120 +1,155 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { createAccountProgressRepository, useAccount } from '@haru/account'
-import { createGetLearningPath, createSubmitLessonQuiz } from '@haru/learning'
-import type {
-  HangeulLesson,
-  LearningPath,
-  SaveCompletionResult,
-  SubmitQuizResult,
+import {
+  createGetLearningPath,
+  createSubmitLessonQuiz,
+  type HangeulLesson,
+  type LearningPath,
+  type SaveCompletionResult,
+  type SubmitQuizResult,
 } from '@haru/learning'
-import { lessonCatalog, progressRepository as guestProgress } from './catalog'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { ApiRequestError, createHttpProgressRepository } from './api'
+import { lessonCatalog } from './catalog'
+import { useSession } from './session-context'
 
-export type LearningPathState =
+export type LearningState =
   | { readonly status: 'loading' }
+  | { readonly status: 'unauthenticated' }
   | { readonly status: 'error'; readonly errorMessage: string }
   | { readonly status: 'ready'; readonly path: LearningPath }
 
-type LearningContextValue = {
-  state: LearningPathState
-  refresh: () => Promise<void>
-  importGuestProgress: () => Promise<number>
-  submitQuiz: (
-    lesson: HangeulLesson,
-    answers: Readonly<Record<string, string | undefined>>,
-  ) => Promise<SubmitQuizResult>
-  retrySaveQuiz: (lessonId: string) => Promise<SaveCompletionResult>
+interface LearningContextValue {
+  readonly state: LearningState
+  refresh(): Promise<void>
+  submitQuiz(lesson: HangeulLesson, answers: Readonly<Record<string, string>>): Promise<SubmitQuizResult>
+  retrySaveQuiz(lessonId: string): Promise<SaveCompletionResult>
 }
 
 const LearningContext = createContext<LearningContextValue | null>(null)
 
 export function LearningProvider({ children }: { children: ReactNode }) {
-  const { account, client } = useAccount()
-  const userId = account?.id
-  const accountProgress = useMemo(
-    () => client && userId ? createAccountProgressRepository(client, userId) : null,
-    [client, userId],
-  )
-  const useCases = useMemo(() => {
-    const storage = accountProgress ?? guestProgress
-    return {
-      getPath: createGetLearningPath(lessonCatalog, storage),
-      submit: createSubmitLessonQuiz(storage),
-    }
-  }, [accountProgress])
-  const [state, setState] = useState<LearningPathState>({ status: 'loading' })
-  const loadSequence = useRef(0)
+  const { state: sessionState, apiClient, retryConnection, handleUnauthorized } = useSession()
+  const activeUserId = sessionState.status === 'ready' ? sessionState.user.id : null
+  const activeToken = sessionState.status === 'ready' ? sessionState.token : null
+  const activeUserRef = useRef<string | null>(activeUserId)
+  activeUserRef.current = activeUserId
 
-  const loadPath = useCallback(async (showLoading: boolean) => {
-    const load = ++loadSequence.current
-    if (showLoading) setState({ status: 'loading' })
+  const repository = useMemo(() => createHttpProgressRepository(apiClient), [apiClient])
+  const getLearningPath = useMemo(() => createGetLearningPath(lessonCatalog, repository), [repository])
+  const submitLessonQuiz = useMemo(() => createSubmitLessonQuiz(repository), [repository])
+
+  const [state, setState] = useState<LearningState>({ status: 'loading' })
+
+  const refresh = useCallback(async () => {
+    if (sessionState.status === 'loading') {
+      setState({ status: 'loading' })
+      return
+    }
+    if (sessionState.status === 'error') {
+      await retryConnection()
+      return
+    }
+    if (sessionState.status === 'signed_out') {
+      setState({ status: 'unauthenticated' })
+      return
+    }
+
+    const requestUserId = sessionState.user.id
+    setState({ status: 'loading' })
     try {
-      const path = await useCases.getPath.execute()
-      if (load === loadSequence.current) setState({ status: 'ready', path })
+      const path = await getLearningPath.execute()
+      if (activeUserRef.current !== requestUserId) return
+      setState({ status: 'ready', path })
     } catch (error) {
-      if (load === loadSequence.current) {
-        setState({
-          status: 'error',
-          errorMessage: error instanceof Error ? error.message : 'Không tải được tiến độ đã lưu.',
-        })
+      if (activeUserRef.current !== requestUserId) return
+      if (error instanceof ApiRequestError && error.status === 401) {
+        handleUnauthorized()
+        return
       }
+      setState({
+        status: 'error',
+        errorMessage:
+          error instanceof Error
+            ? error.message
+            : 'Không tải được tiến độ học từ PostgreSQL.',
+      })
     }
-  }, [useCases])
+  }, [sessionState, retryConnection, getLearningPath, handleUnauthorized])
 
   useEffect(() => {
-    void loadPath(false)
-    return () => { loadSequence.current++ }
-  }, [loadPath])
-
-  const importGuestProgress = useCallback(async () => {
-    if (!accountProgress) throw new Error('Đăng nhập để nhập tiến độ khách.')
-    const completions = await guestProgress.listCompleted()
-    await accountProgress.merge(completions)
-    await loadPath(false)
-    return completions.length
-  }, [accountProgress, loadPath])
-
-
-  useEffect(() => {
-    if (!accountProgress) return
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') void loadPath(false)
+    if (sessionState.status === 'loading') {
+      setState({ status: 'loading' })
+      return
     }
-    document.addEventListener('visibilitychange', onVisible)
-    return () => document.removeEventListener('visibilitychange', onVisible)
-  }, [accountProgress, loadPath])
-
-  const refresh = useCallback(() => loadPath(true), [loadPath])
-
-  const submitQuiz = useCallback(async (
-    lesson: HangeulLesson,
-    answers: Readonly<Record<string, string | undefined>>,
-  ): Promise<SubmitQuizResult> => {
-    const result = await useCases.submit.execute(lesson, answers)
-    if (result.status === 'graded' && result.passed && result.saveStatus === 'saved') {
-      await loadPath(false)
+    if (sessionState.status === 'error') {
+      setState({ status: 'error', errorMessage: sessionState.errorMessage })
+      return
     }
-    return result
-  }, [loadPath, useCases])
-
-  const retrySaveQuiz = useCallback(async (lessonId: string): Promise<SaveCompletionResult> => {
-    const result = await useCases.submit.retrySave(lessonId)
-    if (result.ok) {
-      await loadPath(false)
+    if (sessionState.status === 'signed_out') {
+      setState({ status: 'unauthenticated' })
+      return
     }
-    return result
-  }, [loadPath, useCases])
+    void refresh()
+  }, [sessionState.status, activeUserId, activeToken, refresh, sessionState])
 
-  return (
-    <LearningContext.Provider value={{ state, refresh, importGuestProgress, submitQuiz, retrySaveQuiz }}>
-      {children}
-    </LearningContext.Provider>
+  const submitQuiz = useCallback(
+    async (lesson: HangeulLesson, answers: Readonly<Record<string, string>>): Promise<SubmitQuizResult> => {
+      const requestUserId = activeUserRef.current
+      const outcome = await submitLessonQuiz.execute(lesson, answers)
+      if (outcome.status === 'graded' && outcome.passed && outcome.saveStatus === 'saved') {
+        try {
+          const path = await getLearningPath.execute()
+          if (activeUserRef.current === requestUserId) {
+            setState({ status: 'ready', path })
+          }
+        } catch {
+          // Keep graded saved result cleanly visible even if background path refresh fails
+        }
+      }
+      return outcome
+    },
+    [submitLessonQuiz, getLearningPath],
   )
+
+  const retrySaveQuiz = useCallback(
+    async (lessonId: string): Promise<SaveCompletionResult> => {
+      const requestUserId = activeUserRef.current
+      try {
+        const completion = await repository.markCompleted(lessonId)
+        try {
+          const path = await getLearningPath.execute()
+          if (activeUserRef.current === requestUserId) {
+            setState({ status: 'ready', path })
+          }
+        } catch {
+          // Non-fatal if completion already saved
+        }
+        return { ok: true, completion }
+      } catch (error) {
+        if (error instanceof ApiRequestError && error.status === 401) {
+          handleUnauthorized()
+        }
+        return {
+          ok: false,
+          errorMessage:
+            error instanceof Error
+              ? error.message
+              : 'Chưa lưu được tiến độ vào PostgreSQL. Bạn có thể thử lại.',
+        }
+      }
+    },
+    [repository, getLearningPath, handleUnauthorized],
+  )
+
+  const value = useMemo<LearningContextValue>(
+    () => ({ state, refresh, submitQuiz, retrySaveQuiz }),
+    [state, refresh, submitQuiz, retrySaveQuiz],
+  )
+
+  return <LearningContext.Provider value={value}>{children}</LearningContext.Provider>
 }
 
 export function useLearning() {
-  const context = useContext(LearningContext)
-  if (!context) {
-    throw new Error('useLearning must be used inside LearningProvider.')
-  }
-  return context
+  const ctx = useContext(LearningContext)
+  if (!ctx) throw new Error('LearningProvider is missing')
+  return ctx
 }

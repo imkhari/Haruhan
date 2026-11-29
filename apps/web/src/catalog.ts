@@ -1,11 +1,13 @@
-import { audioSources, credits, lessons } from '@haru/content'
-import {
-  createLessonCatalog,
-} from '@haru/learning'
-import { createIndexedDbProgressRepository } from './progress'
+import { audioSources, credits, groups, lessons } from '@haru/content'
+import { createLessonCatalog, getAlphabetGroups, withPlayableQuiz } from '@haru/learning'
 
-export const lessonCatalog = createLessonCatalog(lessons)
-export const progressRepository = createIndexedDbProgressRepository()
+export const lessonCatalog = createLessonCatalog(lessons.map((lesson) => withPlayableQuiz(lesson, (audio) => {
+  const source = findAudio(audio.src, audio.creditId)
+  return source !== undefined && !source.credit.testOnly
+})))
+
+export const lessonGroups = groups
+export const alphabetGroups = getAlphabetGroups(groups, lessonCatalog.list())
 
 export function findAudio(source: string, creditId: string) {
   const uri = audioSources[source]

@@ -3,7 +3,16 @@ import { lessons } from '../../../packages/content/generated/published/catalog.t
 
 const dist = new URL('../dist/', import.meta.url)
 const entry = new URL('index.html', dist)
-const routes = ['learn', 'account', ...lessons.map(({ slug }) => `learn/hangeul/${slug}`)]
+const routes = [
+  'learn',
+  'account',
+  'alphabet',
+  'vocab',
+  'grammar',
+  'review',
+  'dictionary',
+  ...lessons.map(({ slug }) => `learn/hangeul/${slug}`),
+]
 
 // Pre-materialize entry points for directory-index hosts. The 404 document lets
 // React Router render its own missing-page screen on hosts that support it.

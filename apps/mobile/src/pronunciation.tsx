@@ -1,16 +1,31 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createAudioPlayer } from 'expo-audio'
 import { useFocusEffect } from 'expo-router'
 import { AppState, Linking, Pressable, Text, View } from 'react-native'
 import type { AudioCredit } from '@haru/learning'
+import { usePreferences } from './preferences-context'
 import { styles } from './ui'
 
 type Playback = 'idle' | 'loading' | 'playing' | 'error'
 type AudioPlayer = ReturnType<typeof createAudioPlayer>
 
+let stopCurrent: (() => void) | undefined
+
+export function stopPronunciation() {
+  stopCurrent?.()
+}
+
 export function Pronunciation({ asset, credit, glyph }: { asset: number; credit: AudioCredit; glyph: string }) {
+  const { state: preferencesState } = usePreferences()
+  const audioSpeed = preferencesState.preferences.audioSpeed
   const current = useRef<{ player: AudioPlayer; unsubscribe: () => void } | null>(null)
   const [playback, setPlayback] = useState<Playback>('idle')
+
+  useEffect(() => {
+    if (current.current?.player) {
+      current.current.player.setPlaybackRate(audioSpeed)
+    }
+  }, [audioSpeed])
 
   const release = useCallback(() => {
     const active = current.current
@@ -21,30 +36,37 @@ export function Pronunciation({ asset, credit, glyph }: { asset: number; credit:
     }
   }, [])
 
+  const stop = useCallback(() => {
+    release()
+    if (stopCurrent === stop) stopCurrent = undefined
+    setPlayback('idle')
+  }, [release])
+
   useFocusEffect(useCallback(() => {
     setPlayback('idle')
     const subscription = AppState.addEventListener('change', (state) => {
       if (state !== 'active') {
-        release()
-        setPlayback('idle')
+        stop()
       }
     })
     return () => {
       subscription.remove()
+      if (stopCurrent === stop) stopCurrent = undefined
       release()
     }
-  }, [release]))
+  }, [release, stop]))
 
   const { licenseUrl } = credit
   const active = playback === 'loading' || playback === 'playing'
 
   function togglePlayback() {
-    release()
     if (active) {
-      setPlayback('idle')
+      stop()
       return
     }
 
+    stopPronunciation()
+    stopCurrent = stop
     setPlayback('loading')
     try {
       const player = createAudioPlayer(asset)
@@ -52,12 +74,13 @@ export function Pronunciation({ asset, credit, glyph }: { asset: number; credit:
       const events = player.addListener('playbackStatusUpdate', (status) => {
         if (current.current?.player !== player) return
         if (status.error) setPlayback('error')
-        else if (status.didJustFinish) setPlayback('idle')
+        else if (status.didJustFinish) stop()
         else if (status.playing) setPlayback('playing')
         else if (status.isBuffering) setPlayback('loading')
         else if (status.isLoaded && !status.playing) setPlayback((phase) => phase === 'playing' ? 'idle' : phase)
       })
       current.current.unsubscribe = () => events.remove()
+      player.setPlaybackRate(audioSpeed)
       player.play()
     } catch {
       release()
@@ -86,7 +109,8 @@ export function Pronunciation({ asset, credit, glyph }: { asset: number; credit:
       {status ? <Text accessibilityLiveRegion="polite" style={styles.body}>{status}</Text> : null}
       {credit.testOnly ? <Text style={styles.body}>Âm thử kỹ thuật. Dùng để kiểm tra nút nghe.</Text> : (
         <Text style={styles.body}>
-          Audio của <Text style={styles.textLink} accessibilityRole="link" onPress={() => { void Linking.openURL(credit.sourceUrl).catch(() => {}) }}>{credit.author}</Text>
+          {credit.synthetic ? 'Giọng tổng hợp từ ' : 'Audio của '}
+          <Text style={styles.textLink} accessibilityRole="link" onPress={() => { void Linking.openURL(credit.sourceUrl).catch(() => {}) }}>{credit.author}</Text>
           {' · '}{licenseUrl ? (
             <Text style={styles.textLink} accessibilityRole="link" onPress={() => { void Linking.openURL(licenseUrl).catch(() => {}) }}>{credit.license}</Text>
           ) : credit.license}

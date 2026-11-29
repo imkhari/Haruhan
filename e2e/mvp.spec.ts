@@ -2,262 +2,298 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const VIEWPORTS = [
-  { name: 'mobile-360', width: 360, height: 780 },
+  { name: 'mobile-360', width: 360, height: 800 },
   { name: 'tablet-768', width: 768, height: 1024 },
   { name: 'desktop-1440', width: 1440, height: 900 },
 ] as const
 
-async function readStoredCompletions(page: Page): Promise<{ lessonId: string; completedAt: string }[]> {
-  return page.evaluate(async () => {
-    const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open('haru_learning', 1)
-      req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains('lesson_completions')) {
-          req.result.createObjectStore('lesson_completions', { keyPath: 'lessonId' })
-        }
-      }
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
-    })
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction('lesson_completions', 'readonly')
-      const req = tx.objectStore('lesson_completions').getAll()
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
-    })
-  })
+async function checkAccessibilityAndLayout(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([])
+
+  const hasHorizontalOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  )
+  expect(hasHorizontalOverflow).toBe(false)
 }
 
-async function installProgressReadGate(page: Page) {
-  await page.addInitScript(() => {
-    const descriptor = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete')!
-    Object.defineProperty(IDBTransaction.prototype, 'oncomplete', {
-      ...descriptor,
-      set(this: IDBTransaction, callback: ((event: Event) => void) | null) {
-        if (this.mode !== 'readonly' || !callback || document.documentElement.dataset.holdProgressRead !== 'true') {
-          descriptor.set!.call(this, callback)
-          return
-        }
-        descriptor.set!.call(this, (event: Event) => {
-          document.documentElement.dataset.progressReadPending = 'true'
-          window.addEventListener('haru-release-progress-read', () => callback.call(this, event), { once: true })
-        })
-      },
-    })
-  })
+async function selectQuizOption(page: Page, questionText: string, glyph: string) {
+  const group = page.getByRole('group', { name: new RegExp(questionText) })
+  await group.getByRole('radio', { name: glyph }).click()
 }
 
-async function holdProgressRead(page: Page) {
-  await page.evaluate(() => { document.documentElement.dataset.holdProgressRead = 'true' })
-}
-
-async function releaseProgressRead(page: Page) {
-  await page.evaluate(() => {
-    delete document.documentElement.dataset.holdProgressRead
-    delete document.documentElement.dataset.progressReadPending
-    window.dispatchEvent(new Event('haru-release-progress-read'))
-  })
-}
-
-test.describe('Haru MVP learning and quiz flow (preview catalog)', () => {
-  test('completes full flow: home -> lesson -> quiz validation -> fail/retry -> pass -> reload -> repeat submit', async ({ page }) => {
-    const consoleErrors: string[] = []
-    page.on('pageerror', (err) => consoleErrors.push(err.message))
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') consoleErrors.push(msg.text())
-    })
-
-    await page.setViewportSize({ width: 360, height: 780 })
-    await page.goto('/')
-
-    await expect(page.getByText('0/1 bài đã hoàn thành')).toBeVisible()
-    const startLink = page.getByRole('link', { name: 'Bắt đầu học' })
-    await expect(startLink).toBeVisible()
-    await startLink.click()
-
-    await expect(page).toHaveURL('/learn/hangeul/nguyen-am-co-ban')
-    await expect(page.getByRole('heading', { level: 1, name: 'Nguyên âm cơ bản' })).toBeVisible()
-
-    // Inspect character detail & missing audio fallback (MVP-02)
-    await page.getByRole('button', { name: 'ㅗ' }).click()
-    await expect(page.getByText('Chưa có bản ghi phát âm cho ký tự này.')).toBeVisible()
-    await page.getByRole('button', { name: 'ㅏ' }).click()
-    await expect(page.getByRole('button', { name: 'Nghe phát âm cho ㅏ' })).toBeVisible()
-
-    // Submit empty quiz -> blocked with Vietnamese error & focus on first missing option (MVP-03)
-    await page.getByRole('button', { name: 'Nộp bài' }).click()
-    await expect(page.getByRole('alert')).toContainText('Vui lòng chọn đáp án cho tất cả câu hỏi trước khi nộp.')
-    await expect(page.getByText('⚠ Vui lòng chọn một ký tự cho câu này.')).toHaveCount(2)
-    const focusedValue = await page.evaluate(() => (document.activeElement as HTMLInputElement | null)?.value)
-    expect(focusedValue).toBe('option-a')
-
-    // Answer 1 wrong, 1 right -> shows Vietnamese explanation and retry without completing
-    const groups = page.locator('fieldset.quiz-question')
-    await groups.nth(0).locator('input[value="option-eo"]').check()
-    await groups.nth(1).locator('input[value="option-u"]').check()
-    await page.getByRole('button', { name: 'Nộp bài' }).click()
-
-    await expect(page.getByRole('status').filter({ hasText: 'Bạn trả lời đúng 1/2 câu' })).toBeVisible()
-    await expect(page.getByText('✕ Chưa đúng (Bạn chọn ㅓ, đáp án là ㅏ)')).toBeVisible()
-    await expect(page.getByText('✓ Đúng (ㅜ)')).toBeVisible()
-    await expect(page.getByText('Nét ngắn của ㅏ hướng sang phải, còn của ㅓ hướng sang trái.')).toBeVisible()
-
-    // Retry and pass 2/2
-    await page.getByRole('button', { name: 'Làm lại quiz' }).click()
-    await groups.nth(0).locator('input[value="option-a"]').check()
-    await groups.nth(1).locator('input[value="option-u"]').check()
-    await page.getByRole('button', { name: 'Nộp bài' }).click()
-
-    await expect(page.getByRole('status').filter({ hasText: 'Hoàn thành bài học (2/2 câu đúng)' })).toBeVisible()
-    const firstSaved = await readStoredCompletions(page)
-    expect(firstSaved).toHaveLength(1)
-    expect(firstSaved[0].lessonId).toBe('hangeul-basic-vowels')
-
-    // Reload and verify persistence on Home & Learning Path (MVP-04)
-    await page.goto('/')
-    await page.reload()
-    await expect(page.getByText('1/1 bài đã hoàn thành')).toBeVisible()
-    await expect(page.getByText('✓ Đã hoàn thành')).toBeVisible()
-
-    await page.getByRole('link', { name: 'Xem lộ trình' }).click()
-    await expect(page).toHaveURL('/learn')
-    await expect(page.getByText('1/1 bài đã hoàn thành')).toBeVisible()
-    await expect(page.getByText('✓ Đã hoàn thành')).toBeVisible()
-
-    // Re-open and submit again -> keeps total 1/1 and original completedAt
-    await page.getByRole('link', { name: /Nguyên âm cơ bản/ }).click()
-    await expect(page.getByText('✓ Đã hoàn thành bài học')).toBeVisible()
-    await groups.nth(0).locator('input[value="option-a"]').check()
-    await groups.nth(1).locator('input[value="option-u"]').check()
-    await page.getByRole('button', { name: 'Nộp bài' }).click()
-    await expect(page.getByRole('status').filter({ hasText: 'Hoàn thành bài học (2/2 câu đúng)' })).toBeVisible()
-
-    const afterRepeat = await readStoredCompletions(page)
-    expect(afterRepeat).toEqual(firstSaved)
-    expect(consoleErrors).toEqual([])
-  })
-
-  test('locks the submitted answers until the progress update finishes', async ({ page }) => {
-    await installProgressReadGate(page)
-    await page.goto('/')
-    await page.getByRole('link', { name: 'Bắt đầu học' }).click()
-    await page.locator('input[value="option-a"]').check()
-    await page.locator('input[value="option-u"]').check()
-
-    await holdProgressRead(page)
-    await page.getByRole('button', { name: 'Nộp bài' }).click()
-    await expect(page.locator('html')).toHaveAttribute('data-progress-read-pending', 'true')
-    await expect(page.locator('input[value="option-eo"]')).toBeDisabled()
-    await expect(page.locator('input[value="option-o"]')).toBeDisabled()
-
-    await releaseProgressRead(page)
-    await expect(page.getByRole('status').filter({ hasText: 'Hoàn thành bài học (2/2 câu đúng)' })).toBeVisible()
-    await expect(page.locator('input[value="option-a"]')).toBeChecked()
-  })
-
-  test('preserves quiz feedback and blocks restart during retry save', async ({ page }) => {
-    await installProgressReadGate(page)
-    await page.addInitScript(() => {
-      const flagKey = '__haru_fail_once_done'
-      const originalAdd = IDBObjectStore.prototype.add
-      IDBObjectStore.prototype.add = function patchedAdd(value, key) {
-        if (!sessionStorage.getItem(flagKey)) {
-          sessionStorage.setItem(flagKey, '1')
-          throw new Error('QuotaExceededError simulated')
-        }
-        return originalAdd.call(this, value, key)
-      }
-    })
-
-    await page.goto('/learn/hangeul/nguyen-am-co-ban')
-    const groups = page.locator('fieldset.quiz-question')
-    await groups.nth(0).locator('input[value="option-a"]').check()
-    await groups.nth(1).locator('input[value="option-u"]').check()
-    await page.getByRole('button', { name: 'Nộp bài' }).click()
-
-    await expect(page.getByRole('alert')).toContainText('chưa lưu được tiến độ')
-    await expect(page.getByRole('alert')).toContainText('QuotaExceededError simulated')
-    // Feedback stays intact while save failed
-    await expect(page.getByText('✓ Đúng (ㅏ)')).toBeVisible()
-    await expect(page.getByText('✓ Đúng (ㅜ)')).toBeVisible()
-    expect(await readStoredCompletions(page)).toEqual([])
-
-    // A pending retry cannot overwrite a newly restarted quiz.
-    await holdProgressRead(page)
-    await page.getByRole('button', { name: 'Thử lưu lại' }).click()
-    await expect(page.locator('html')).toHaveAttribute('data-progress-read-pending', 'true')
-    await expect(page.getByRole('button', { name: 'Làm lại quiz' })).toBeDisabled()
-    await expect(page.getByText('✓ Đúng (ㅏ)')).toBeVisible()
-    await releaseProgressRead(page)
-    await expect(page.getByRole('status').filter({ hasText: 'Tiến độ đã được lưu.' })).toBeVisible()
-
-    await page.reload()
-    await expect(page.getByText('✓ Đã hoàn thành bài học')).toBeVisible()
-    expect(await readStoredCompletions(page)).toHaveLength(1)
-  })
-
-  test('supports direct URL 404 recovery and keyboard-only quiz operation', async ({ page }) => {
-    await page.goto('/learn/hangeul/khong-ton-tai')
-    await expect(page.getByRole('heading', { level: 1, name: 'Không tìm thấy trang' })).toBeVisible()
-    await page.getByRole('link', { name: 'Về lộ trình' }).click()
-    await expect(page).toHaveURL('/learn')
-
+test.describe('Haru PostgreSQL + App Shell E2E', () => {
+  test('supports study-first dashboard, learning quiz persistence, settings sync, account upgrade/login, and retry recovery', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/')
+
+    // Guest session starts cleanly against PostgreSQL and renders Study-first Dashboard
+    await expect(page.getByRole('heading', { level: 1, name: 'Hôm nay học gì?' })).toBeVisible()
+    await expect(page.getByText('0/7 bài (0%)')).toBeVisible()
+    await expect(page.getByLabel('Thanh bên Haru')).toBeVisible()
+
+    // Mode switcher tabs switch cleanly without color-only state
+    const topicTab = page.getByRole('tab', { name: /Theo chủ đề/ })
+    await topicTab.click()
+    await expect(topicTab).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByRole('heading', { level: 3, name: 'Từ vựng theo chủ đề' })).toBeVisible()
+
+    const pathTab = page.getByRole('tab', { name: /Theo lộ trình/ })
+    await pathTab.click()
+    await expect(pathTab).toHaveAttribute('aria-selected', 'true')
+    await expect(page.getByRole('heading', { level: 3, name: 'Hangeul cơ bản' })).toBeVisible()
+
+    // Check placeholder routes render coming-soon guidance without 404
+    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Từ vựng' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Từ vựng theo chủ đề' })).toBeVisible()
+    await expect(page.getByText('Sắp ra mắt')).toBeVisible()
+    await page.getByRole('link', { name: 'Về trang chủ' }).click()
+
+    // Primary CTA leads directly to the Hangeul lesson
+    await page.getByRole('link', { name: 'Bắt đầu học' }).click()
+    await expect(page).toHaveURL(/\/learn\/hangeul\/nguyen-am-co-ban/)
+    await expect(page.getByText(/Phiên âm:\s*a/)).toBeVisible()
+
+    // Update learning preferences and verify PostgreSQL persistence + live effect across reload
+    await page.getByLabel('Thanh bên Haru').getByRole('button', { name: 'Cài đặt học tập' }).click()
+    const settingsDialog = page.locator('dialog.settings-dialog')
+    await expect(settingsDialog).toBeVisible()
+    await settingsDialog.getByLabel('Hiển thị phiên âm Latinh').uncheck()
+    await settingsDialog.getByRole('radio', { name: '0.8x · Chậm' }).click()
+    await settingsDialog.getByRole('radio', { name: 'Lớn' }).click()
+    await settingsDialog.getByRole('button', { name: 'Lưu cài đặt' }).click()
+    await expect(settingsDialog.getByText('Đã lưu cài đặt học tập vào PostgreSQL.')).toBeVisible()
+    await settingsDialog.getByRole('button', { name: 'Đóng' }).last().click()
+    await expect(settingsDialog).toBeHidden()
+
+    await page.reload()
+    await expect(page.getByText('Phiên âm Latinh đang tắt trong Cài đặt học tập.')).toBeVisible()
+    await expect(page.locator('.app-shell')).toHaveClass(/text-scale-large/)
+    const audioRate = await page.locator('.character-detail audio').evaluate((el: HTMLAudioElement) => el.playbackRate)
+    expect(audioRate).toBe(0.8)
+
+    // Quiz incomplete -> wrong retry -> save retry failure -> PostgreSQL persistence
+    await page.getByRole('button', { name: 'Nộp bài' }).click()
+    await expect(page.getByText(/Vui lòng chọn đáp án cho tất cả câu hỏi/)).toBeVisible()
+
+    await selectQuizOption(page, 'Câu 1', 'ㅓ')
+    await selectQuizOption(page, 'Câu 2', 'ㅗ')
+    await selectQuizOption(page, 'Câu 3', 'ㅓ')
+    await page.getByRole('button', { name: 'Nộp bài' }).click()
+    await expect(page.getByText(/Bạn trả lời đúng 0\/3 câu/)).toBeVisible()
+    await page.getByRole('button', { name: 'Làm lại quiz' }).click()
+
+    // Intercept completion POST once to test explicit DB failure + retry save UI
+    let failCompletionOnce = true
+    await page.route('**/progress/lessons/*/complete', async (route) => {
+      if (failCompletionOnce) {
+        failCompletionOnce = false
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'DATABASE_UNAVAILABLE', message: 'PostgreSQL tạm gián đoạn.' }),
+        })
+        return
+      }
+      await route.continue()
+    })
+
+    await selectQuizOption(page, 'Câu 1', 'ㅏ')
+    await selectQuizOption(page, 'Câu 2', 'ㅜ')
+    await selectQuizOption(page, 'Câu 3', 'ㅏ')
+    await page.getByRole('button', { name: 'Nộp bài' }).click()
+
+    await expect(page.getByText(/chưa lưu được tiến độ/i)).toBeVisible()
+    await page.getByRole('button', { name: 'Thử lưu lại' }).click()
+    await expect(page.getByText(/Tiến độ đã được lưu\./)).toBeVisible()
+
+    await page.getByRole('link', { name: 'Sang bài tiếp theo' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Đọc 11 nguyên âm mở rộng' })).toBeVisible()
+    await page.getByRole('link', { name: 'Về lộ trình', exact: true }).first().click()
+    await expect(page.getByRole('region', { name: /Nhóm 7/ })).toBeVisible()
+    await page.getByRole('list', { name: 'Các chặng học' }).getByRole('link', { name: /^Nguyên âm cơ bản/ }).click()
+    await expect(page.getByText('✓ Đã hoàn thành bài học')).toBeVisible()
+
+    // Reload Home & Learn to prove progress is persisted in PostgreSQL
+    await page.goto('/')
+    await expect(page.getByText('1/7 bài (14%)')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Tiếp tục học', exact: true })).toHaveAttribute(
+      'href', '/learn/hangeul/nguyen-am-mo-rong',
+    )
+    await page.goto('/learn')
+    await expect(page.getByText('✓ Đã hoàn thành')).toBeVisible()
+
+    // Verify Account Upgrade preserves guest progress & supports Logout/Login
+    const email = `e2e-${Date.now()}-${testInfo.project.name}@haru.vn`
+    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Tài khoản' }).click()
+    await expect(page.getByText(/phiên khách trên máy chủ PostgreSQL/i)).toBeVisible()
+    await page.getByLabel('Email').fill(email)
+    await page.getByLabel(/Mật khẩu/).fill('haru-password-2026')
+    await page.getByRole('button', { name: 'Tạo tài khoản Haru' }).click()
+    await expect(page.getByRole('main').getByText(new RegExp(`Đang đăng nhập bằng\\s*${email}`))).toBeVisible()
+
+    // Progress remains 1/7 after upgrading guest -> registered account
+    await page.goto('/')
+    await expect(page.getByText('1/7 bài (14%)')).toBeVisible()
+
+    // Logout -> login restores exact 1/7 progress and custom romanization setting
+    await page.goto('/account')
+    await page.getByRole('button', { name: 'Đăng xuất' }).click()
+    await expect(page.getByText(/Bạn đang ở trạng thái đăng xuất/i)).toBeVisible()
+
+    await page.getByRole('button', { name: 'Đăng nhập tài khoản có sẵn' }).click()
+    await page.getByLabel('Email').fill(email)
+    await page.getByLabel(/Mật khẩu/).fill('haru-password-2026')
+    await page.locator('form.account-form').getByRole('button', { name: 'Đăng nhập' }).click()
+    await expect(page.getByRole('main').getByText(new RegExp(`Đang đăng nhập bằng\\s*${email}`))).toBeVisible()
+
     await page.goto('/learn/hangeul/nguyen-am-co-ban')
+    await expect(page.getByText('✓ Đã hoàn thành')).toBeVisible()
+    await expect(page.getByText('Phiên âm Latinh đang tắt trong Cài đặt học tập.')).toBeVisible()
 
-    // Operate character selector and radio quiz with keyboard
-    await page.getByRole('button', { name: 'ㅓ' }).focus()
-    await page.keyboard.press('Enter')
-    await expect(page.getByRole('heading', { level: 2, name: 'ㅓ' })).toBeVisible()
+    // Simulate API outage on progress fetch -> displays Retry -> recovers cleanly
+    let progressUnavailable = true
+    await page.route('**/progress', async (route) => {
+      if (route.request().method() === 'GET' && progressUnavailable) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'DATABASE_UNAVAILABLE', message: 'Mất kết nối PostgreSQL tạm thời.' }),
+        })
+        return
+      }
+      await route.continue()
+    })
 
-    const q1First = page.locator('fieldset.quiz-question').nth(0).locator('input[type="radio"]').first()
-    await q1First.focus()
-    await page.keyboard.press('Space')
-
-    const q2First = page.locator('fieldset.quiz-question').nth(1).locator('input[type="radio"]').first()
-    await q2First.focus()
-    await page.keyboard.press('ArrowRight')
-    await page.getByRole('button', { name: 'Nộp bài' }).focus()
-    await page.keyboard.press('Enter')
-
-    await expect(page.getByRole('status').filter({ hasText: 'Hoàn thành bài học (2/2 câu đúng)' })).toBeVisible()
+    await page.goto('/')
+    const summary = page.getByRole('region', { name: 'Hôm nay học gì?' })
+    await expect(summary.getByRole('alert')).toHaveText('Chưa tải được tiến độ.')
+    await expect(summary.getByRole('progressbar')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Hangeul cơ bản', level: 3 })).toBeVisible()
+    progressUnavailable = false
+    await summary.getByRole('button', { name: 'Thử lại' }).click()
+    await expect(page.getByText('1/7 bài (14%)')).toBeVisible()
   })
 
-  test('has no horizontal overflow across 360, 768, 1440px and passes axe WCAG 2.2 AA', async ({ page, browserName }) => {
-    const routes = ['/', '/learn', '/learn/hangeul/nguyen-am-co-ban']
+  test('applies shared pronunciation preferences and stops audio when selection changes', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/alphabet')
+    await expect(page.getByText(/Phiên âm:\s*a/)).toBeVisible()
+    await page.getByLabel('Thanh bên Haru').getByRole('button', { name: 'Cài đặt học tập' }).click()
+    const settings = page.locator('dialog.settings-dialog')
+    await settings.getByLabel('Hiển thị phiên âm Latinh').uncheck()
+    await settings.getByRole('radio', { name: /1.25x/ }).click()
+    await settings.getByRole('button', { name: 'Lưu cài đặt' }).click()
+    await expect(settings.getByText('Đã lưu cài đặt học tập vào PostgreSQL.')).toBeVisible()
+    await settings.getByRole('button', { name: 'Đóng' }).last().click()
+    await expect(page.getByText('Phiên âm Latinh đang tắt trong Cài đặt học tập.')).toBeVisible()
+    await expect.poll(() => page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.playbackRate)).toBe(1.25)
 
-    for (const viewport of VIEWPORTS) {
-      await page.setViewportSize({ width: viewport.width, height: viewport.height })
-      for (const route of routes) {
-        await page.goto(route)
-        await expect(page.locator('main h1')).toBeVisible()
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth > window.innerWidth,
-        )
-        expect(overflow, `Overflow at ${viewport.name} on ${route}`).toBe(false)
-
-        if (browserName === 'chromium' && viewport.width === 360) {
-          const audit = await new AxeBuilder({ page })
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-            .analyze()
-          expect(audit.violations, `Axe violations on ${route}`).toEqual([])
-        }
-      }
+    await page.getByRole('button', { name: 'Nghe phát âm cho ㅏ' }).click()
+    await expect(page.getByRole('button', { name: 'Dừng nghe cho ㅏ' })).toBeVisible()
+    const oldAudio = await page.locator('audio').elementHandle()
+    try {
+      await page.getByRole('button', { name: 'ㅡ', exact: true }).click()
+      expect(await oldAudio?.evaluate((audio: HTMLAudioElement) => audio.paused)).toBe(true)
+    } finally {
+      await oldAudio?.dispose()
     }
+    await page.reload()
+    await expect(page.getByText('Phiên âm Latinh đang tắt trong Cài đặt học tập.')).toBeVisible()
+    await expect.poll(() => page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.playbackRate)).toBe(1.25)
+  })
 
-    if (browserName === 'chromium') {
-      await page.setViewportSize({ width: 1440, height: 900 })
-      await page.goto('/learn/hangeul/nguyen-am-co-ban')
-      const groups = page.locator('fieldset.quiz-question')
-      await groups.nth(0).locator('input[value="option-a"]').check()
-      await groups.nth(1).locator('input[value="option-u"]').check()
-      await page.getByRole('button', { name: 'Nộp bài' }).click()
-      await expect(page.getByRole('status').filter({ hasText: 'Hoàn thành bài học' })).toBeVisible()
+  test('passes WCAG 2.2 AA and responsive drawer/layout checks across 360px, 768px, and 1440px', async ({ page }) => {
+    for (const vp of VIEWPORTS) {
+      await page.setViewportSize({ width: vp.width, height: vp.height })
 
-      const postQuizAudit = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze()
-      expect(postQuizAudit.violations).toEqual([])
+      await page.goto('/')
+      const summary = page.getByRole('region', { name: 'Hôm nay học gì?' })
+      await expect(summary.getByRole('link', { name: 'Bắt đầu học' })).toBeInViewport()
+      await expect(page.getByRole('heading', { name: 'Hangeul cơ bản', level: 3 })).toBeInViewport()
+      const textbooks = page.getByRole('list', { name: 'Sáu quyển Tiếng Hàn tổng hợp' })
+      await expect(textbooks.getByRole('listitem')).toHaveCount(6)
+      await checkAccessibilityAndLayout(page)
+      const pathTab = page.getByRole('tab', { name: 'Theo lộ trình' })
+      const topicTab = page.getByRole('tab', { name: 'Theo chủ đề' })
+      await pathTab.focus()
+      await page.keyboard.press('ArrowRight')
+      await expect(topicTab).toBeFocused()
+      await expect(topicTab).toHaveAttribute('aria-selected', 'true')
+      await page.keyboard.press('ArrowLeft')
+      await expect(pathTab).toBeFocused()
+      await expect(pathTab).toHaveAttribute('aria-selected', 'true')
+
+      if (vp.width < 1024) {
+        const menuBtn = page.getByRole('button', { name: 'Mở menu điều hướng' })
+        await expect(menuBtn).toBeVisible()
+        for (const control of [menuBtn, pathTab, topicTab, summary.getByRole('link', { name: 'Bắt đầu học' })]) {
+          const box = await control.boundingBox()
+          expect(box?.width).toBeGreaterThanOrEqual(44)
+          expect(box?.height).toBeGreaterThanOrEqual(44)
+        }
+        await menuBtn.click()
+        const drawer = page.locator('dialog.nav-drawer-dialog')
+        await expect(drawer).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(drawer).toBeHidden()
+        await expect(menuBtn).toBeFocused()
+      } else {
+        await expect(page.getByLabel('Thanh bên Haru')).toBeVisible()
+      }
+
+      await page.goto('/learn')
+      await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình Hangeul' })).toBeVisible()
+      const timeline = page.getByRole('list', { name: 'Các chặng học' })
+      await expect(timeline.getByRole('heading', { level: 2 })).toHaveCount(4)
+      await expect(timeline.getByText('Bài tiếp theo', { exact: true })).toBeVisible()
+      await checkAccessibilityAndLayout(page)
+
+      if (vp.width >= 1024) {
+        const sidebar = page.getByRole('complementary', { name: 'Điều hướng Haru' })
+        const initialTop = await sidebar.evaluate((element) => element.getBoundingClientRect().top)
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+        await expect.poll(() => sidebar.evaluate((element, top) => (
+          Math.abs(element.getBoundingClientRect().top - top)
+        ), initialTop)).toBeLessThanOrEqual(1)
+      }
+
+      const lessonRow = timeline.getByRole('link', { name: 'Nguyên âm cơ bản' })
+      await lessonRow.focus()
+      await page.keyboard.press('Enter')
+      await expect(page.getByRole('heading', { level: 1, name: 'Nguyên âm cơ bản' })).toBeVisible()
+      await checkAccessibilityAndLayout(page)
+
+      await page.goto('/alphabet')
+      await expect(page.getByRole('heading', { level: 1, name: 'Bảng chữ cái Hangeul' })).toBeVisible()
+      const extendedVowels = page.getByRole('button', { name: 'Nguyên âm mở rộng' })
+      await extendedVowels.focus()
+      await page.keyboard.press('Enter')
+      await expect(extendedVowels).toHaveAttribute('aria-pressed', 'true')
+      const ye = page.getByRole('button', { name: 'ㅖ', exact: true })
+      await ye.focus()
+      await page.keyboard.press('Space')
+      await expect(ye).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.getByRole('heading', { name: 'ㅖ', exact: true })).toBeVisible()
+      await checkAccessibilityAndLayout(page)
+      await page.goto('/learn/hangeul/patchim-va-am-tiet-cvc')
+      await page.getByRole('button', { name: '갇', exact: true }).click()
+      await expect(page.getByText('Chưa có bản ghi phát âm.')).toBeVisible()
+
+      await page.goto('/account')
+      await expect(page.getByRole('heading', { level: 1, name: 'Tài khoản Haru' })).toBeVisible()
+      await checkAccessibilityAndLayout(page)
+
+      if (vp.width >= 1024) {
+        await page.getByLabel('Thanh bên Haru').getByRole('button', { name: 'Cài đặt học tập' }).click()
+        await expect(page.locator('dialog.settings-dialog')).toBeVisible()
+        await checkAccessibilityAndLayout(page)
+        await page.keyboard.press('Escape')
+        await expect(page.locator('dialog.settings-dialog')).toBeHidden()
+      }
     }
   })
 })

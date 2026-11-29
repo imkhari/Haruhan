@@ -8,20 +8,21 @@ import type { LearningPathLesson } from '@haru/learning'
 export const colors = {
   background: '#F8F7F2',
   surface: '#FFFFFF',
-  brand: '#087553',
-  brandDark: '#07513C',
-  ink: '#172822',
-  muted: '#465B50',
-  soft: '#EAF1E5',
-  line: '#DCE4DA',
-  accent: '#E1EDB3',
+  brand: '#0E7490',
+  brandDark: '#155E75',
+  ink: '#172930',
+  muted: '#41565E',
+  soft: '#CFFAFE',
+  subtle: '#ECFEFF',
+  line: '#D6E2E3',
+  accent: '#A5F3FC',
   errorInk: '#991B1B',
   errorBorder: '#C83232',
   errorBg: '#FDF1F0',
-  nextBg: '#F2F7DC',
-  nextInk: '#204224',
-  nextBorder: '#A9C675',
-  todoBg: '#F3F4F0',
+  successInk: '#166534',
+  successBorder: '#4E8561',
+  successBg: '#F0FDF4',
+  todoBg: '#F1F5F6',
 } as const
 
 export function Screen({
@@ -161,9 +162,11 @@ function getStatusBadge(item: LearningPathLesson, completedCount: number) {
 export function LessonCard({
   item,
   completedCount,
+  showProgress = true,
 }: {
   item: LearningPathLesson
   completedCount: number
+  showProgress?: boolean
 }) {
   const { lesson } = item
   const badge = getStatusBadge(item, completedCount)
@@ -173,7 +176,7 @@ export function LessonCard({
     <Link href={href} asChild>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={`${lesson.titleVi}. ${lesson.objectiveVi}. ${badge.label}${lesson.status === 'draft' ? '. Bản xem trước.' : ''}`}
+        accessibilityLabel={`${lesson.titleVi}. ${lesson.objectiveVi}${showProgress ? `. ${badge.label}` : ''}${lesson.status === 'draft' ? '. Bản xem trước.' : ''}`}
         style={styles.lessonCard}
       >
         <View style={styles.lessonIcon} accessible={false}>
@@ -183,9 +186,11 @@ export function LessonCard({
           <Text style={styles.lessonTitle}>{lesson.titleVi}</Text>
           <Text style={styles.body}>{lesson.objectiveVi}</Text>
           <View style={styles.badgeRow}>
-            <View style={[styles.badge, badge.style]}>
-              <Text style={[styles.badgeText, badge.textStyle]}>{badge.label}</Text>
-            </View>
+            {showProgress && (
+              <View style={[styles.badge, badge.style]}>
+                <Text style={[styles.badgeText, badge.textStyle]}>{badge.label}</Text>
+              </View>
+            )}
             {lesson.status === 'draft' && <Text style={styles.sample}>Bản xem trước</Text>}
           </View>
         </View>
@@ -229,7 +234,7 @@ export const styles = StyleSheet.create({
   accentText: { color: colors.brandDark },
   secondaryButton: { backgroundColor: colors.surface, borderColor: colors.brand },
   secondaryText: { color: colors.brandDark },
-  darkOutlineButton: { backgroundColor: 'transparent', borderColor: '#E2F2E8' },
+  darkOutlineButton: { backgroundColor: 'transparent', borderColor: colors.soft },
   darkOutlineText: { color: colors.surface },
   disabledButton: { opacity: 0.65 },
   progressCard: {
@@ -252,7 +257,7 @@ export const styles = StyleSheet.create({
   progressTrack: {
     height: 10,
     borderRadius: 999,
-    backgroundColor: colors.soft,
+    backgroundColor: colors.subtle,
     overflow: 'hidden',
   },
   progressFill: {
@@ -291,10 +296,10 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   },
   badgeText: { fontSize: 13, fontWeight: '700' },
-  badgeDone: { backgroundColor: colors.soft, borderColor: colors.brand },
-  badgeDoneText: { color: colors.brandDark },
-  badgeNext: { backgroundColor: colors.nextBg, borderColor: colors.nextBorder },
-  badgeNextText: { color: colors.nextInk },
+  badgeDone: { backgroundColor: colors.successBg, borderColor: colors.successBorder },
+  badgeDoneText: { color: colors.successInk },
+  badgeNext: { backgroundColor: colors.soft, borderColor: colors.brand },
+  badgeNextText: { color: colors.brandDark },
   badgeTodo: { backgroundColor: colors.todoBg, borderColor: colors.line },
   badgeTodoText: { color: colors.muted },
   sample: { color: colors.brandDark, fontSize: 14, fontWeight: '600' },
@@ -305,8 +310,8 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusPanelError: { backgroundColor: colors.errorBg, borderColor: colors.errorBorder },
-  statusPanelSuccess: { backgroundColor: colors.soft, borderColor: colors.brand },
+  statusPanelSuccess: { backgroundColor: colors.successBg, borderColor: colors.successBorder },
   statusErrorText: { color: colors.errorInk, fontSize: 16, lineHeight: 24, fontWeight: '600' },
-  statusSuccessText: { color: colors.brandDark, fontSize: 16, lineHeight: 24, fontWeight: '600' },
+  statusSuccessText: { color: colors.successInk, fontSize: 16, lineHeight: 24, fontWeight: '600' },
   actionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 })

@@ -1,18 +1,27 @@
 import { Text, View } from 'react-native'
-import { lessonCatalog } from '../../src/catalog'
+import { groupHangeulItems } from '@haru/learning'
+import { lessonCatalog, lessonGroups } from '../../src/catalog'
 import { useLearning } from '../../src/learning-context'
+import { useSession } from '../../src/session-context'
 import {
   ActionButton,
   LessonCard,
   PrimaryLink,
   ProgressSummary,
   Screen,
+  colors,
   styles,
 } from '../../src/ui'
 
 export default function LearningPath() {
   const { state, refresh } = useLearning()
+  const { startGuestSession } = useSession()
   const fallbackLessons = lessonCatalog.list()
+
+  const items = state.status === 'ready'
+    ? state.path.items
+    : fallbackLessons.map((lesson) => ({ lesson, completed: false, isNext: false }))
+  const groupedLessons = groupHangeulItems(lessonGroups, items)
 
   return (
     <Screen>
@@ -32,6 +41,16 @@ export default function LearningPath() {
         </View>
       )}
 
+      {state.status === 'unauthenticated' && (
+        <View style={[styles.statusPanel, { borderColor: colors.line, backgroundColor: colors.surface }]}>
+          <Text style={styles.body}>Bạn đang đăng xuất. Bật phiên khách hoặc đăng nhập để lưu tiến độ.</Text>
+          <View style={styles.actionRow}>
+            <ActionButton label="Học thử ngay (Khách)" onPress={() => { void startGuestSession() }} />
+            <PrimaryLink href="/account" label="Đăng nhập" secondary />
+          </View>
+        </View>
+      )}
+
       {state.status === 'ready' && state.path.totalCount > 0 && (
         <>
           <ProgressSummary
@@ -47,29 +66,23 @@ export default function LearningPath() {
         </>
       )}
 
-      {state.status === 'ready' ? (
-        state.path.items.length > 0 ? (
-          state.path.items.map((item) => (
+      {groupedLessons.length > 0 ? groupedLessons.map((group) => (
+        <View key={group.id} style={{ gap: 8 }}>
+          <Text accessibilityRole="header" style={styles.subtitle}>Nhóm {group.order} · {group.titleVi}</Text>
+          {group.items.map((item) => (
             <LessonCard
               key={item.lesson.id}
               item={item}
-              completedCount={state.path.completedCount}
+              showProgress={state.status === 'ready'}
+              completedCount={state.status === 'ready' ? state.path.completedCount : 0}
             />
-          ))
-        ) : (
-          <Text style={styles.body}>Bài Hangeul đầu tiên đang được chuẩn bị.</Text>
-        )
-      ) : fallbackLessons.length > 0 ? (
-        fallbackLessons.map((lesson, index) => (
-          <LessonCard
-            key={lesson.id}
-            item={{ lesson, completed: false, isNext: index === 0 }}
-            completedCount={0}
-          />
-        ))
-      ) : (
+          ))}
+        </View>
+      )) : (
         <Text style={styles.body}>Bài Hangeul đầu tiên đang được chuẩn bị.</Text>
       )}
+
+      <PrimaryLink href="/alphabet" label="Mở bảng chữ cái" secondary />
     </Screen>
   )
 }

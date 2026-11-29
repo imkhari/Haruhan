@@ -4,31 +4,1052 @@
       "id": "hangeul-basic-vowels",
       "slug": "nguyen-am-co-ban",
       "schemaVersion": 1,
-      "contentVersion": 1,
+      "contentVersion": 3,
       "order": 1,
       "status": "draft",
       "titleVi": "Nguyên âm cơ bản",
-      "objectiveVi": "Nhận diện ㅏ, ㅓ, ㅗ và ㅜ dựa vào hướng của nét ngắn.",
+      "objectiveVi": "Đọc và phân biệt 10 nguyên âm mở đầu qua hướng nét, số nét ngắn và cách ghép với ㅇ.",
       "characters": [
-        { "id": "a", "glyph": "ㅏ", "kind": "vowel", "descriptionVi": "Nét dài đứng, nét ngắn hướng sang phải.", "romanization": "a", "example": "아", "audio": { "src": "ko-a.mp3", "creditId": "commons-ko-a" } },
-        { "id": "eo", "glyph": "ㅓ", "kind": "vowel", "descriptionVi": "Nét dài đứng, nét ngắn hướng sang trái.", "romanization": "eo", "example": "어" },
-        { "id": "o", "glyph": "ㅗ", "kind": "vowel", "descriptionVi": "Nét dài ngang, nét ngắn hướng lên trên.", "romanization": "o", "example": "오" },
-        { "id": "u", "glyph": "ㅜ", "kind": "vowel", "descriptionVi": "Nét dài ngang, nét ngắn hướng xuống dưới.", "romanization": "u", "example": "우" }
+        {
+          "id": "a",
+          "glyph": "ㅏ",
+          "kind": "vowel",
+          "descriptionVi": "Nét dài đứng, một nét ngắn hướng sang phải. Bản ghi đọc âm tiết 아, với ㅇ đầu giữ chỗ và không phát âm.",
+          "romanization": "a",
+          "example": "아",
+          "audio": {
+            "src": "ko-a.mp3",
+            "creditId": "commons-ko-a"
+          },
+          "nameKo": "아"
+        },
+        {
+          "id": "eo",
+          "glyph": "ㅓ",
+          "kind": "vowel",
+          "descriptionVi": "Nét dài đứng, nét ngắn hướng sang trái.",
+          "romanization": "eo",
+          "example": "어",
+          "nameKo": "어"
+        },
+        {
+          "id": "o",
+          "glyph": "ㅗ",
+          "kind": "vowel",
+          "descriptionVi": "Nét dài ngang, nét ngắn hướng lên trên.",
+          "romanization": "o",
+          "example": "오",
+          "nameKo": "오"
+        },
+        {
+          "id": "u",
+          "glyph": "ㅜ",
+          "kind": "vowel",
+          "descriptionVi": "Nét dài ngang, nét ngắn hướng xuống dưới.",
+          "romanization": "u",
+          "example": "우",
+          "nameKo": "우"
+        },
+        {
+          "id": "eu",
+          "glyph": "ㅡ",
+          "kind": "vowel",
+          "nameKo": "으",
+          "romanization": "eu",
+          "example": "으",
+          "descriptionVi": "Một nét ngang. Ghép ㅇ ở trên và ㅡ ở dưới thành 으."
+        },
+        {
+          "id": "i",
+          "glyph": "ㅣ",
+          "kind": "vowel",
+          "nameKo": "이",
+          "romanization": "i",
+          "example": "이",
+          "descriptionVi": "Một nét đứng. Ghép ㅇ bên trái và ㅣ bên phải thành 이. Bản ghi đọc âm tiết 이.",
+          "audio": {
+            "src": "ko-i.mp3",
+            "creditId": "commons-ko-i"
+          }
+        },
+        {
+          "id": "ya",
+          "glyph": "ㅑ",
+          "kind": "vowel",
+          "nameKo": "야",
+          "romanization": "ya",
+          "example": "야",
+          "descriptionVi": "Nét đứng có hai nét ngắn bên phải. Đọc với âm lướt đầu như trong 야."
+        },
+        {
+          "id": "yeo",
+          "glyph": "ㅕ",
+          "kind": "vowel",
+          "nameKo": "여",
+          "romanization": "yeo",
+          "example": "여",
+          "descriptionVi": "Nét đứng có hai nét ngắn bên trái. Đối chiếu 여 với 어."
+        },
+        {
+          "id": "yo",
+          "glyph": "ㅛ",
+          "kind": "vowel",
+          "nameKo": "요",
+          "romanization": "yo",
+          "example": "요",
+          "descriptionVi": "Nét ngang có hai nét ngắn hướng lên. Đối chiếu 요 với 오."
+        },
+        {
+          "id": "yu",
+          "glyph": "ㅠ",
+          "kind": "vowel",
+          "nameKo": "유",
+          "romanization": "yu",
+          "example": "유",
+          "descriptionVi": "Nét ngang có hai nét ngắn hướng xuống. Đối chiếu 유 với 우."
+        }
       ],
       "questions": [
         {
           "id": "short-stroke-right",
-          "promptVi": "Ký tự nào có nét ngắn hướng sang phải?",
-          "options": [{ "id": "option-a", "characterId": "a" }, { "id": "option-eo", "characterId": "eo" }],
+          "promptVi": "Trong hai lựa chọn, chữ nào có đúng một nét ngắn hướng sang phải?",
+          "options": [
+            {
+              "id": "option-a",
+              "characterId": "a"
+            },
+            {
+              "id": "option-eo",
+              "characterId": "eo"
+            }
+          ],
           "correctOptionId": "option-a",
           "explanationVi": "Nét ngắn của ㅏ hướng sang phải, còn của ㅓ hướng sang trái."
         },
         {
           "id": "short-stroke-down",
-          "promptVi": "Ký tự nào có nét ngắn hướng xuống dưới?",
-          "options": [{ "id": "option-o", "characterId": "o" }, { "id": "option-u", "characterId": "u" }],
+          "promptVi": "Trong hai lựa chọn, chữ nào có đúng một nét ngắn hướng xuống dưới?",
+          "options": [
+            {
+              "id": "option-o",
+              "characterId": "o"
+            },
+            {
+              "id": "option-u",
+              "characterId": "u"
+            }
+          ],
           "correctOptionId": "option-u",
           "explanationVi": "Nét ngắn của ㅜ hướng xuống dưới, còn của ㅗ hướng lên trên."
+        },
+        {
+          "id": "hear-a",
+          "kind": "listening",
+          "promptVi": "Nghe âm tiết rồi chọn nguyên âm bạn nghe được.",
+          "options": [
+            {
+              "id": "option-eo",
+              "characterId": "eo"
+            },
+            {
+              "id": "option-a",
+              "characterId": "a"
+            },
+            {
+              "id": "option-u",
+              "characterId": "u"
+            }
+          ],
+          "correctOptionId": "option-a",
+          "explanationVi": "Bản ghi phát âm 아. Chữ ㅇ ở đầu không phát âm, nên nguyên âm nghe được là ㅏ.",
+          "audioCharacterId": "a"
+        }
+      ],
+      "groupId": "basic-vowels"
+    },
+    {
+      "id": "hangeul-extended-vowels",
+      "slug": "nguyen-am-mo-rong",
+      "schemaVersion": 1,
+      "contentVersion": 2,
+      "order": 2,
+      "groupId": "extended-vowels",
+      "status": "draft",
+      "titleVi": "Đọc 11 nguyên âm mở rộng",
+      "objectiveVi": "Nhận diện 11 nguyên âm còn lại theo một nhóm học về tổ hợp nét. Nhóm này gồm cả chữ ghi nguyên âm đơn và chữ ghi nguyên âm đôi.",
+      "characters": [
+        {
+          "id": "ae",
+          "glyph": "ㅐ",
+          "kind": "vowel",
+          "nameKo": "애",
+          "romanization": "ae",
+          "example": "애",
+          "descriptionVi": "Viết ㅏ rồi thêm một nét đứng ở bên phải."
+        },
+        {
+          "id": "yae",
+          "glyph": "ㅒ",
+          "kind": "vowel",
+          "nameKo": "얘",
+          "romanization": "yae",
+          "example": "얘",
+          "descriptionVi": "Viết ㅑ rồi thêm một nét đứng bên phải, giữ hai nét ngắn của ㅑ."
+        },
+        {
+          "id": "e",
+          "glyph": "ㅔ",
+          "kind": "vowel",
+          "nameKo": "에",
+          "romanization": "e",
+          "example": "에",
+          "descriptionVi": "Viết ㅓ rồi thêm một nét đứng ở bên phải."
+        },
+        {
+          "id": "ye",
+          "glyph": "ㅖ",
+          "kind": "vowel",
+          "nameKo": "예",
+          "romanization": "ye",
+          "example": "예",
+          "descriptionVi": "Viết ㅕ rồi thêm một nét đứng bên phải, giữ hai nét ngắn của ㅕ."
+        },
+        {
+          "id": "wa",
+          "glyph": "ㅘ",
+          "kind": "vowel",
+          "nameKo": "와",
+          "romanization": "wa",
+          "example": "와",
+          "descriptionVi": "Đặt ㅗ ở dưới và ㅏ về bên phải. Trong 와, ㅇ đứng đầu khối."
+        },
+        {
+          "id": "wae",
+          "glyph": "ㅙ",
+          "kind": "vowel",
+          "nameKo": "왜",
+          "romanization": "wae",
+          "example": "왜",
+          "descriptionVi": "Ghép ㅗ với ㅐ. So với ㅘ, bên phải có thêm một nét đứng."
+        },
+        {
+          "id": "oe",
+          "glyph": "ㅚ",
+          "kind": "vowel",
+          "nameKo": "외",
+          "romanization": "oe",
+          "example": "외",
+          "descriptionVi": "Ghép ㅗ với ㅣ. Chuẩn phát âm cho phép đọc ㅚ như nguyên âm đơn hoặc nguyên âm đôi. Ví dụ, 외 có thể được đọc gần [웨]."
+        },
+        {
+          "id": "wo",
+          "glyph": "ㅝ",
+          "kind": "vowel",
+          "nameKo": "워",
+          "romanization": "wo",
+          "example": "워",
+          "descriptionVi": "Ghép ㅜ với ㅓ. Giữ nét ngắn đi xuống của ㅜ."
+        },
+        {
+          "id": "we",
+          "glyph": "ㅞ",
+          "kind": "vowel",
+          "nameKo": "웨",
+          "romanization": "we",
+          "example": "웨",
+          "descriptionVi": "Ghép ㅜ với ㅔ. So với ㅝ, bên phải có thêm một nét đứng."
+        },
+        {
+          "id": "wi",
+          "glyph": "ㅟ",
+          "kind": "vowel",
+          "nameKo": "위",
+          "romanization": "wi",
+          "example": "위",
+          "descriptionVi": "Ghép ㅜ với ㅣ. Chuẩn phát âm cho phép đọc ㅟ như nguyên âm đơn hoặc nguyên âm đôi. Đối chiếu mặt chữ ㅟ với ㅚ."
+        },
+        {
+          "id": "ui",
+          "glyph": "ㅢ",
+          "kind": "vowel",
+          "nameKo": "의",
+          "romanization": "ui",
+          "example": "의",
+          "descriptionVi": "Ghép ㅡ với ㅣ. Luyện 의 ở đầu từ trước. Ngoài âm tiết đầu, 의 có thể đọc [이]; trợ từ sở hữu 의 có thể đọc [에]. Sau một phụ âm đầu được phát âm, ㅢ đọc [ㅣ]."
+        }
+      ],
+      "questions": [
+        {
+          "id": "join-wa",
+          "kind": "recognition",
+          "promptVi": "Chữ nào ghép ㅗ với ㅏ?",
+          "options": [
+            {
+              "id": "option-wo",
+              "characterId": "wo"
+            },
+            {
+              "id": "option-wa",
+              "characterId": "wa"
+            },
+            {
+              "id": "option-wae",
+              "characterId": "wae"
+            }
+          ],
+          "correctOptionId": "option-wa",
+          "explanationVi": "ㅗ + ㅏ tạo thành ㅘ. ㅙ dùng ㅐ, còn ㅝ bắt đầu bằng ㅜ."
+        },
+        {
+          "id": "extra-stroke-ye",
+          "kind": "recognition",
+          "promptVi": "Khi viết ㅕ rồi thêm một nét đứng bên phải, ta được chữ nào?",
+          "options": [
+            {
+              "id": "option-e",
+              "characterId": "e"
+            },
+            {
+              "id": "option-yae",
+              "characterId": "yae"
+            },
+            {
+              "id": "option-ye",
+              "characterId": "ye"
+            }
+          ],
+          "correctOptionId": "option-ye",
+          "explanationVi": "ㅕ có hai nét ngắn bên trái. Thêm nét đứng tạo ㅖ. ㅒ giữ hai nét ngắn của ㅑ."
+        },
+        {
+          "id": "join-wi",
+          "kind": "recognition",
+          "promptVi": "Chữ nào ghép ㅜ với ㅣ?",
+          "options": [
+            {
+              "id": "option-oe",
+              "characterId": "oe"
+            },
+            {
+              "id": "option-wi",
+              "characterId": "wi"
+            },
+            {
+              "id": "option-ui",
+              "characterId": "ui"
+            }
+          ],
+          "correctOptionId": "option-wi",
+          "explanationVi": "ㅜ + ㅣ tạo ㅟ. ㅚ dùng ㅗ và ㅢ dùng ㅡ."
+        }
+      ]
+    },
+    {
+      "id": "hangeul-basic-consonants",
+      "slug": "phu-am-co-ban",
+      "schemaVersion": 1,
+      "contentVersion": 2,
+      "order": 3,
+      "groupId": "basic-consonants",
+      "status": "draft",
+      "titleVi": "Đọc tên và nhận diện phụ âm",
+      "objectiveVi": "Nhận diện 10 chữ qua hình dạng, tên chữ và âm tiết mẫu. Tên chữ dùng để gọi chữ; cách đọc phụ âm thay đổi theo vị trí trong âm tiết.",
+      "characters": [
+        {
+          "id": "giyeok",
+          "glyph": "ㄱ",
+          "kind": "consonant",
+          "nameKo": "기역",
+          "example": "가",
+          "descriptionVi": "Nét ngang rồi hạ xuống ở đầu bên phải. Trong 가, ㄱ đứng trước ㅏ."
+        },
+        {
+          "id": "nieun",
+          "glyph": "ㄴ",
+          "kind": "consonant",
+          "nameKo": "니은",
+          "example": "나",
+          "descriptionVi": "Nét đứng rồi kéo ngang sang phải ở đáy. So sánh góc của ㄴ với ㄱ."
+        },
+        {
+          "id": "digeut",
+          "glyph": "ㄷ",
+          "kind": "consonant",
+          "nameKo": "디귿",
+          "example": "다",
+          "descriptionVi": "Hai nét ngang nối ở bên trái, hở bên phải. Đọc trong khối 다."
+        },
+        {
+          "id": "rieul",
+          "glyph": "ㄹ",
+          "kind": "consonant",
+          "nameKo": "리을",
+          "example": "라",
+          "descriptionVi": "Các đoạn ngang và đứng nối thành nét gấp khúc. Trong 라, đầu lưỡi chạm nhanh khi phát âm đầu ㄹ. Trong 달, đầu lưỡi giữ tiếp xúc ở âm cuối."
+        },
+        {
+          "id": "mieum",
+          "glyph": "ㅁ",
+          "kind": "consonant",
+          "nameKo": "미음",
+          "example": "마",
+          "descriptionVi": "Bốn cạnh khép thành một ô. Ở âm đầu 마, luồng hơi đi qua mũi."
+        },
+        {
+          "id": "bieup",
+          "glyph": "ㅂ",
+          "kind": "consonant",
+          "nameKo": "비읍",
+          "example": "바",
+          "descriptionVi": "Hai nét đứng nối với hai nét ngang, phần trên nhô lên. Đối chiếu 바 và 마."
+        },
+        {
+          "id": "siot",
+          "glyph": "ㅅ",
+          "kind": "consonant",
+          "nameKo": "시옷",
+          "example": "사",
+          "descriptionVi": "Hai nét xiên gặp nhau ở phía trên. Luyện âm đầu trong 사."
+        },
+        {
+          "id": "ieung",
+          "glyph": "ㅇ",
+          "kind": "consonant",
+          "nameKo": "이응",
+          "example": "아",
+          "descriptionVi": "Một vòng tròn. Tên chữ là 이응. Trong 아, ㅇ đầu chỉ giữ chỗ; ở cuối 앙, ㅇ biểu thị âm mũi ng."
+        },
+        {
+          "id": "jieut",
+          "glyph": "ㅈ",
+          "kind": "consonant",
+          "nameKo": "지읒",
+          "example": "자",
+          "descriptionVi": "Dạng hai nét xiên với một nét ngang phía trên. Đối chiếu ㅈ với ㅅ."
+        },
+        {
+          "id": "hieut",
+          "glyph": "ㅎ",
+          "kind": "consonant",
+          "nameKo": "히읗",
+          "example": "하",
+          "descriptionVi": "Một vòng tròn ở dưới các nét phía trên. Luyện âm đầu trong 하."
+        }
+      ],
+      "questions": [
+        {
+          "id": "silent-initial",
+          "kind": "recognition",
+          "promptVi": "Phụ âm nào im lặng ở đầu 아?",
+          "options": [
+            {
+              "id": "option-mieum",
+              "characterId": "mieum"
+            },
+            {
+              "id": "option-ieung",
+              "characterId": "ieung"
+            },
+            {
+              "id": "option-hieut",
+              "characterId": "hieut"
+            }
+          ],
+          "correctOptionId": "option-ieung",
+          "explanationVi": "ㅇ giữ chỗ âm đầu trong 아. Khi ở cuối 앙, ㅇ biểu thị âm ng."
+        },
+        {
+          "id": "bottom-corner",
+          "kind": "recognition",
+          "promptVi": "Chữ nào có góc ở dưới bên trái, nét ngang kéo sang phải?",
+          "options": [
+            {
+              "id": "option-giyeok",
+              "characterId": "giyeok"
+            },
+            {
+              "id": "option-nieun",
+              "characterId": "nieun"
+            },
+            {
+              "id": "option-digeut",
+              "characterId": "digeut"
+            }
+          ],
+          "correctOptionId": "option-nieun",
+          "explanationVi": "Đó là ㄴ. Góc của ㄱ ở phía trên bên phải."
+        },
+        {
+          "id": "bar-over-slants",
+          "kind": "recognition",
+          "promptVi": "Chữ nào giống ㅅ nhưng có nét ngang phía trên?",
+          "options": [
+            {
+              "id": "option-siot",
+              "characterId": "siot"
+            },
+            {
+              "id": "option-jieut",
+              "characterId": "jieut"
+            },
+            {
+              "id": "option-hieut",
+              "characterId": "hieut"
+            }
+          ],
+          "correctOptionId": "option-jieut",
+          "explanationVi": "ㅈ có nét ngang phía trên phần hai nét xiên."
+        }
+      ]
+    },
+    {
+      "id": "hangeul-aspirated-tense",
+      "slug": "phu-am-bat-hoi-va-cang",
+      "schemaVersion": 1,
+      "contentVersion": 2,
+      "order": 4,
+      "groupId": "aspirated-tense",
+      "status": "draft",
+      "titleVi": "Phân biệt âm bật hơi và âm căng",
+      "objectiveVi": "Nhận diện bốn chữ bật hơi và năm chữ căng. Đối chiếu các bộ 가–카–까 và 다–타–따 để thấy chúng giữ cùng nguyên âm ㅏ và chỉ đổi phụ âm đầu.",
+      "characters": [
+        {
+          "id": "kieuk",
+          "glyph": "ㅋ",
+          "kind": "consonant",
+          "nameKo": "키읔",
+          "example": "카",
+          "descriptionVi": "Dạng ㄱ có thêm nét ngang. Trong bộ 가–카–까, 카 có phụ âm đầu bật hơi ㅋ."
+        },
+        {
+          "id": "tieut",
+          "glyph": "ㅌ",
+          "kind": "consonant",
+          "nameKo": "티읕",
+          "example": "타",
+          "descriptionVi": "Dạng ㄷ có thêm nét ngang bên trong. Trong bộ 다–타–따, 타 có phụ âm đầu bật hơi ㅌ."
+        },
+        {
+          "id": "pieup",
+          "glyph": "ㅍ",
+          "kind": "consonant",
+          "nameKo": "피읖",
+          "example": "파",
+          "descriptionVi": "Hai nét ngang vượt qua hai nét đứng. Đối chiếu 파 với 바."
+        },
+        {
+          "id": "chieut",
+          "glyph": "ㅊ",
+          "kind": "consonant",
+          "nameKo": "치읓",
+          "example": "차",
+          "descriptionVi": "Dạng ㅈ có thêm một nét ngắn phía trên. Đối chiếu 차 với 자."
+        },
+        {
+          "id": "ssang-giyeok",
+          "glyph": "ㄲ",
+          "kind": "consonant",
+          "nameKo": "쌍기역",
+          "example": "까",
+          "descriptionVi": "Hai ㄱ đặt cạnh nhau. Trong bộ 가–카–까, 까 có phụ âm đầu căng ㄲ."
+        },
+        {
+          "id": "ssang-digeut",
+          "glyph": "ㄸ",
+          "kind": "consonant",
+          "nameKo": "쌍디귿",
+          "example": "따",
+          "descriptionVi": "Hai ㄷ đặt cạnh nhau. Trong bộ 다–타–따, 따 có phụ âm đầu căng ㄸ."
+        },
+        {
+          "id": "ssang-bieup",
+          "glyph": "ㅃ",
+          "kind": "consonant",
+          "nameKo": "쌍비읍",
+          "example": "빠",
+          "descriptionVi": "Hai ㅂ đặt cạnh nhau. Đối chiếu 빠 với 바 và 파."
+        },
+        {
+          "id": "ssang-siot",
+          "glyph": "ㅆ",
+          "kind": "consonant",
+          "nameKo": "쌍시옷",
+          "example": "싸",
+          "descriptionVi": "Hai ㅅ đặt cạnh nhau. Đối chiếu 싸 với 사."
+        },
+        {
+          "id": "ssang-jieut",
+          "glyph": "ㅉ",
+          "kind": "consonant",
+          "nameKo": "쌍지읒",
+          "example": "짜",
+          "descriptionVi": "Hai ㅈ đặt cạnh nhau. Đối chiếu 짜 với 자 và 차."
+        }
+      ],
+      "questions": [
+        {
+          "id": "aspirated-g",
+          "kind": "recognition",
+          "promptVi": "Chữ nào là phụ âm bật hơi mở đầu 카?",
+          "options": [
+            {
+              "id": "option-ssang-giyeok",
+              "characterId": "ssang-giyeok"
+            },
+            {
+              "id": "option-kieuk",
+              "characterId": "kieuk"
+            },
+            {
+              "id": "option-tieut",
+              "characterId": "tieut"
+            }
+          ],
+          "correctOptionId": "option-kieuk",
+          "explanationVi": "카 bắt đầu bằng ㅋ. ㄲ là phụ âm căng trong 까."
+        },
+        {
+          "id": "tense-b",
+          "kind": "recognition",
+          "promptVi": "Chữ nào được viết bằng hai ㅂ đặt cạnh nhau?",
+          "options": [
+            {
+              "id": "option-pieup",
+              "characterId": "pieup"
+            },
+            {
+              "id": "option-ssang-bieup",
+              "characterId": "ssang-bieup"
+            },
+            {
+              "id": "option-ssang-digeut",
+              "characterId": "ssang-digeut"
+            }
+          ],
+          "correctOptionId": "option-ssang-bieup",
+          "explanationVi": "ㅃ là dạng căng của ㅂ. ㅍ là chữ bật hơi."
+        },
+        {
+          "id": "aspirated-j",
+          "kind": "recognition",
+          "promptVi": "Chữ nào mở đầu 차?",
+          "options": [
+            {
+              "id": "option-ssang-jieut",
+              "characterId": "ssang-jieut"
+            },
+            {
+              "id": "option-chieut",
+              "characterId": "chieut"
+            },
+            {
+              "id": "option-ssang-siot",
+              "characterId": "ssang-siot"
+            }
+          ],
+          "correctOptionId": "option-chieut",
+          "explanationVi": "차 mở đầu bằng ㅊ. 짜 mở đầu bằng ㅉ."
+        }
+      ]
+    },
+    {
+      "id": "hangeul-syllables-cv",
+      "slug": "ghep-am-tiet-cv",
+      "schemaVersion": 1,
+      "contentVersion": 2,
+      "order": 5,
+      "groupId": "syllables-cv",
+      "status": "draft",
+      "titleVi": "Đặt âm đầu và nguyên âm đúng vị trí",
+      "objectiveVi": "Ghép âm đầu với nguyên âm trong một khối. Trong 가, nguyên âm nằm bên phải; trong 고 và 구, nguyên âm nằm bên dưới; trong 과, nguyên âm chiếm cả hai vị trí.",
+      "characters": [
+        {
+          "id": "ga",
+          "glyph": "가",
+          "kind": "syllable",
+          "descriptionVi": "ㄱ đứng bên trái ㅏ vì ㅏ là nguyên âm có trục đứng. Bản ghi đọc cả âm tiết 가.",
+          "romanization": "ga",
+          "audio": {
+            "src": "ko-ga.mp3",
+            "creditId": "commons-ko-ga"
+          }
+        },
+        {
+          "id": "na",
+          "glyph": "나",
+          "kind": "syllable",
+          "descriptionVi": "ㄴ đứng bên trái ㅏ. Đổi âm đầu của 가 sang ㄴ sẽ được 나.",
+          "romanization": "na"
+        },
+        {
+          "id": "go",
+          "glyph": "고",
+          "kind": "syllable",
+          "descriptionVi": "ㄱ nằm trên ㅗ vì ㅗ có trục ngang.",
+          "romanization": "go"
+        },
+        {
+          "id": "gu",
+          "glyph": "구",
+          "kind": "syllable",
+          "descriptionVi": "ㄱ nằm trên ㅜ. Hướng nét ngắn phân biệt 구 với 고.",
+          "romanization": "gu"
+        },
+        {
+          "id": "gwa",
+          "glyph": "과",
+          "kind": "syllable",
+          "descriptionVi": "ㄱ đi cùng ㅘ. Phần ㅗ nằm dưới âm đầu và ㅏ nằm bên phải.",
+          "romanization": "gwa"
+        },
+        {
+          "id": "a-block",
+          "glyph": "아",
+          "kind": "syllable",
+          "descriptionVi": "ㅇ giữ chỗ âm đầu và không phát âm. ㅏ nằm bên phải. Bản ghi đọc cả âm tiết 아.",
+          "romanization": "a",
+          "audio": {
+            "src": "ko-a.mp3",
+            "creditId": "commons-ko-a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "build-go",
+          "kind": "syllable",
+          "promptVi": "Khối nào ghép ㄱ với ㅗ?",
+          "options": [
+            {
+              "id": "option-ga",
+              "characterId": "ga"
+            },
+            {
+              "id": "option-go",
+              "characterId": "go"
+            },
+            {
+              "id": "option-gu",
+              "characterId": "gu"
+            }
+          ],
+          "correctOptionId": "option-go",
+          "explanationVi": "ㄱ đặt trên ㅗ tạo 고. 구 dùng ㅜ và 가 dùng ㅏ."
+        },
+        {
+          "id": "build-gwa",
+          "kind": "syllable",
+          "promptVi": "Khối nào ghép ㄱ với ㅘ?",
+          "options": [
+            {
+              "id": "option-go",
+              "characterId": "go"
+            },
+            {
+              "id": "option-gwa",
+              "characterId": "gwa"
+            },
+            {
+              "id": "option-ga",
+              "characterId": "ga"
+            }
+          ],
+          "correctOptionId": "option-gwa",
+          "explanationVi": "과 chứa cả phần ㅗ và ㅏ của nguyên âm ㅘ."
+        },
+        {
+          "id": "build-a",
+          "kind": "syllable",
+          "promptVi": "Khối nào dùng ㅇ giữ chỗ âm đầu và nguyên âm ㅏ?",
+          "options": [
+            {
+              "id": "option-na",
+              "characterId": "na"
+            },
+            {
+              "id": "option-a-block",
+              "characterId": "a-block"
+            },
+            {
+              "id": "option-ga",
+              "characterId": "ga"
+            }
+          ],
+          "correctOptionId": "option-a-block",
+          "explanationVi": "ㅇ + ㅏ viết thành 아. Trong trường hợp này ㅇ không tạo âm đầu."
+        }
+      ]
+    },
+    {
+      "id": "hangeul-final-consonants",
+      "slug": "patchim-va-am-tiet-cvc",
+      "schemaVersion": 1,
+      "contentVersion": 2,
+      "order": 6,
+      "groupId": "final-consonants",
+      "status": "draft",
+      "titleVi": "Đọc bảy âm cuối cơ bản",
+      "objectiveVi": "Xác định vị trí patchim và bảy âm cuối cơ bản qua âm tiết mẫu.",
+      "characters": [
+        {
+          "id": "gak",
+          "glyph": "각",
+          "kind": "syllable",
+          "descriptionVi": "ㄱ cuối nằm dưới khối 가. Âm cuối thuộc nhóm [ㄱ], khép ở phía sau miệng.",
+          "romanization": "gak",
+          "audio": {
+            "src": "ko-gak.mp3",
+            "creditId": "commons-ko-gak"
+          }
+        },
+        {
+          "id": "gan",
+          "glyph": "간",
+          "kind": "syllable",
+          "descriptionVi": "ㄴ cuối nằm dưới khối 가. Âm cuối thuộc nhóm [ㄴ].",
+          "romanization": "gan",
+          "audio": {
+            "src": "ko-gan.mp3",
+            "creditId": "commons-ko-gan"
+          }
+        },
+        {
+          "id": "gat",
+          "glyph": "갇",
+          "kind": "syllable",
+          "descriptionVi": "갇 là âm tiết mẫu dùng để so sánh cách ghép. ㄷ cuối nằm dưới khối 가. Giữ đầu lưỡi ở vị trí khép, không bật thêm nguyên âm.",
+          "romanization": "gat"
+        },
+        {
+          "id": "gal",
+          "glyph": "갈",
+          "kind": "syllable",
+          "descriptionVi": "ㄹ cuối nằm dưới khối 가. Âm cuối thuộc nhóm [ㄹ].",
+          "romanization": "gal"
+        },
+        {
+          "id": "gam",
+          "glyph": "감",
+          "kind": "syllable",
+          "descriptionVi": "ㅁ cuối nằm dưới khối 가. Khép hai môi cho âm cuối [ㅁ].",
+          "romanization": "gam"
+        },
+        {
+          "id": "gap",
+          "glyph": "갑",
+          "kind": "syllable",
+          "descriptionVi": "ㅂ cuối nằm dưới khối 가. Khép hai môi cho âm cuối [ㅂ] và không bật thêm nguyên âm.",
+          "romanization": "gap"
+        },
+        {
+          "id": "gang",
+          "glyph": "강",
+          "kind": "syllable",
+          "descriptionVi": "ㅇ cuối nằm dưới khối 가. Ở vị trí cuối, ㅇ mang âm ng.",
+          "romanization": "gang"
+        },
+        {
+          "id": "ot",
+          "glyph": "옷",
+          "kind": "syllable",
+          "descriptionVi": "옷 viết với ㅅ ở cuối. Khi đọc đứng riêng, 옷 có âm cuối [ㄷ] và đọc [옫]. Khi ghép với tiểu từ 을, 옷을 đọc [오슬].",
+          "romanization": "ot"
+        },
+        {
+          "id": "dak",
+          "glyph": "닭",
+          "kind": "syllable",
+          "descriptionVi": "Patchim kép ㄺ nằm ở đáy khối 닭. Khi đọc đứng riêng, 닭 đọc [닥]. Cách đọc có thể đổi theo âm theo sau.",
+          "romanization": "dak"
+        }
+      ],
+      "questions": [
+        {
+          "id": "build-gang",
+          "kind": "syllable",
+          "promptVi": "Khối nào ghép ㄱ + ㅏ + ㅇ?",
+          "options": [
+            {
+              "id": "option-gam",
+              "characterId": "gam"
+            },
+            {
+              "id": "option-gang",
+              "characterId": "gang"
+            },
+            {
+              "id": "option-gan",
+              "characterId": "gan"
+            }
+          ],
+          "correctOptionId": "option-gang",
+          "explanationVi": "강 có patchim ㅇ. 감 kết thúc bằng ㅁ và 간 kết thúc bằng ㄴ."
+        },
+        {
+          "id": "written-final",
+          "kind": "syllable",
+          "promptVi": "Khối nào viết ㅅ ở cuối khi đọc đứng riêng với âm cuối [ㄷ]?",
+          "options": [
+            {
+              "id": "option-gat",
+              "characterId": "gat"
+            },
+            {
+              "id": "option-ot",
+              "characterId": "ot"
+            },
+            {
+              "id": "option-gap",
+              "characterId": "gap"
+            }
+          ],
+          "correctOptionId": "option-ot",
+          "explanationVi": "옷 viết ㅅ nhưng ở vị trí cuối khi đứng riêng được đọc [옫]."
+        },
+        {
+          "id": "double-final",
+          "kind": "syllable",
+          "promptVi": "Khối nào có hai chữ phụ âm trong patchim?",
+          "options": [
+            {
+              "id": "option-gak",
+              "characterId": "gak"
+            },
+            {
+              "id": "option-dak",
+              "characterId": "dak"
+            },
+            {
+              "id": "option-gang",
+              "characterId": "gang"
+            }
+          ],
+          "correctOptionId": "option-dak",
+          "explanationVi": "닭 có patchim kép ㄺ. Khi đứng riêng, đọc [닥]."
+        }
+      ]
+    },
+    {
+      "id": "hangeul-sound-rules",
+      "slug": "quy-tac-phat-am-co-ban",
+      "schemaVersion": 1,
+      "contentVersion": 2,
+      "order": 7,
+      "groupId": "sound-rules",
+      "status": "draft",
+      "titleVi": "Đọc từ khi các âm gặp nhau",
+      "objectiveVi": "Đọc sáu ví dụ có ngữ cảnh để nhận ra nối âm trước đuôi hoặc tiểu từ, bật hơi hóa với ㅎ, và mũi hóa trước ㄴ hoặc ㅁ.",
+      "characters": [
+        {
+          "id": "meogeoyo",
+          "glyph": "먹어요",
+          "kind": "word",
+          "descriptionVi": "먹- kết hợp với đuôi -어요. Đọc [머거요]: ㄱ cuối chuyển sang đầu âm tiết 어.",
+          "romanization": "meogeoyo"
+        },
+        {
+          "id": "oseul",
+          "glyph": "옷을",
+          "kind": "word",
+          "descriptionVi": "옷 kết hợp với tiểu từ 을. Đọc [오슬]: ㅅ cuối chuyển sang đầu âm tiết 으 của 을.",
+          "romanization": "oseul"
+        },
+        {
+          "id": "jota",
+          "glyph": "좋다",
+          "kind": "word",
+          "descriptionVi": "Đọc [조타]. ㅎ cuối của 좋- gặp ㄷ đầu của đuôi -다, tạo âm bật hơi ㅌ.",
+          "romanization": "jota",
+          "audio": {
+            "src": "ko-jota.mp3",
+            "creditId": "commons-ko-jota"
+          }
+        },
+        {
+          "id": "japyeo",
+          "glyph": "잡혀",
+          "kind": "word",
+          "descriptionVi": "Đọc [자펴]. Trong từ này, ㅂ cuối gặp ㅎ đầu của âm tiết sau, tạo âm bật hơi ㅍ.",
+          "romanization": "japyeo"
+        },
+        {
+          "id": "gungmul",
+          "glyph": "국물",
+          "kind": "word",
+          "descriptionVi": "Đọc [궁물]. Âm cuối [ㄱ] chuyển thành âm mũi [ㅇ] trước phụ âm đầu ㅁ.",
+          "romanization": "gungmul"
+        },
+        {
+          "id": "imneun",
+          "glyph": "입는",
+          "kind": "word",
+          "descriptionVi": "입- kết hợp với đuôi -는. Đọc [임는]: âm cuối [ㅂ] chuyển thành [ㅁ] trước phụ âm đầu ㄴ.",
+          "romanization": "imneun"
+        }
+      ],
+      "questions": [
+        {
+          "id": "liaison",
+          "kind": "recognition",
+          "promptVi": "Từ nào minh họa ㄱ ở cuối được nối sang âm tiết theo sau?",
+          "options": [
+            {
+              "id": "option-gungmul",
+              "characterId": "gungmul"
+            },
+            {
+              "id": "option-meogeoyo",
+              "characterId": "meogeoyo"
+            },
+            {
+              "id": "option-jota",
+              "characterId": "jota"
+            }
+          ],
+          "correctOptionId": "option-meogeoyo",
+          "explanationVi": "먹어요 đọc [머거요]. ㄱ được nối sang âm đầu của 어."
+        },
+        {
+          "id": "aspiration-rule",
+          "kind": "recognition",
+          "promptVi": "Từ nào có ㅎ cuối kết hợp với ㄷ đầu thành ㅌ?",
+          "options": [
+            {
+              "id": "option-imneun",
+              "characterId": "imneun"
+            },
+            {
+              "id": "option-jota",
+              "characterId": "jota"
+            },
+            {
+              "id": "option-japyeo",
+              "characterId": "japyeo"
+            }
+          ],
+          "correctOptionId": "option-jota",
+          "explanationVi": "좋다 đọc [조타]. Trong 잡혀, âm tạo thành là ㅍ."
+        },
+        {
+          "id": "nasal-rule",
+          "kind": "recognition",
+          "promptVi": "Từ nào có ㄱ cuối chuyển thành âm ng trước ㅁ?",
+          "options": [
+            {
+              "id": "option-oseul",
+              "characterId": "oseul"
+            },
+            {
+              "id": "option-gungmul",
+              "characterId": "gungmul"
+            },
+            {
+              "id": "option-jota",
+              "characterId": "jota"
+            }
+          ],
+          "correctOptionId": "option-gungmul",
+          "explanationVi": "국물 đọc [궁물]. Trước ㅁ, âm cuối [ㄱ] chuyển thành [ㅇ]."
         }
       ]
     }
@@ -41,6 +1062,90 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "changes": "Bản chuyển mã MP3 của Wikimedia Commons. Nội dung bản ghi giữ nguyên."
+    },
+    {
+      "id": "commons-ko-i",
+      "author": "HappyMidnight",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EC%9D%B4.ogg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+    },
+    {
+      "id": "commons-ko-ga",
+      "author": "HappyMidnight",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EA%B0%80.ogg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+    },
+    {
+      "id": "commons-ko-gak",
+      "author": "HappyMidnight",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EA%B0%81.ogg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+    },
+    {
+      "id": "commons-ko-gan",
+      "author": "HappyMidnight",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EA%B0%84.ogg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+    },
+    {
+      "id": "commons-ko-jota",
+      "author": "HappyMidnight",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko-%EC%A2%8B%EB%8B%A4.ogg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "Bản MP3 do Wikimedia Commons chuyển mã từ Ogg Vorbis. Haru giữ nguyên tệp MP3, không cắt hoặc chỉnh âm."
+    }
+  ],
+  "groups": [
+    {
+      "id": "basic-vowels",
+      "titleVi": "Nguyên âm cơ bản",
+      "order": 1,
+      "showInAlphabet": true
+    },
+    {
+      "id": "extended-vowels",
+      "titleVi": "Nguyên âm mở rộng",
+      "order": 2,
+      "showInAlphabet": true
+    },
+    {
+      "id": "basic-consonants",
+      "titleVi": "Phụ âm cơ bản",
+      "order": 3,
+      "showInAlphabet": true
+    },
+    {
+      "id": "aspirated-tense",
+      "titleVi": "Phụ âm bật hơi và căng",
+      "order": 4,
+      "showInAlphabet": true
+    },
+    {
+      "id": "syllables-cv",
+      "titleVi": "Ghép âm tiết",
+      "order": 5,
+      "showInAlphabet": true
+    },
+    {
+      "id": "final-consonants",
+      "titleVi": "Patchim và âm tiết CVC",
+      "order": 6,
+      "showInAlphabet": false
+    },
+    {
+      "id": "sound-rules",
+      "titleVi": "Quy tắc phát âm",
+      "order": 7,
+      "showInAlphabet": false
     }
   ]
 }

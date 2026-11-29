@@ -1,9 +1,11 @@
 import { useRef, useState } from 'react'
 import { useLocalSearchParams } from 'expo-router'
 import { Pressable, type ScrollViewInstance, StyleSheet, Text, View } from 'react-native'
-import type { HangeulLesson, SubmitQuizResult } from '@haru/learning'
+import { findFollowingLesson, type HangeulLesson, type SubmitQuizResult } from '@haru/learning'
+import { CharacterPicker } from '../../../src/character-picker'
 import { findAudio, lessonCatalog } from '../../../src/catalog'
 import { useLearning } from '../../../src/learning-context'
+import { usePreferences } from '../../../src/preferences-context'
 import { Pronunciation } from '../../../src/pronunciation'
 import {
   ActionButton,
@@ -22,9 +24,10 @@ export default function LessonRoute() {
 
 function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
   const { state, submitQuiz, retrySaveQuiz } = useLearning()
+  const { state: preferencesState } = usePreferences()
+  const isLargeText = preferencesState.preferences.textScale === 'large'
   const scrollRef = useRef<ScrollViewInstance | null>(null)
   const [quizY, setQuizY] = useState(0)
-  const [selectedId, setSelectedId] = useState(lesson.characters[0].id)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [missingIds, setMissingIds] = useState<readonly string[]>([])
   const [result, setResult] = useState<SubmitQuizResult | null>(null)
@@ -32,13 +35,11 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
   const [isRetryingSave, setIsRetryingSave] = useState(false)
   const pendingSave = useRef(false)
 
-  const selected = lesson.characters.find((character) => character.id === selectedId) ?? lesson.characters[0]
-  const audio = selected.audio && findAudio(selected.audio.src, selected.audio.creditId)
   const glyphByCharacterId = new Map(lesson.characters.map((character) => [character.id, character.glyph]))
   const isCompleted = state.status === 'ready' && state.path.items.some(
     (item) => item.lesson.id === lesson.id && item.completed,
   )
-  const nextLesson = state.status === 'ready' ? state.path.nextLesson : undefined
+  const nextLesson = findFollowingLesson(lessonCatalog.list(), lesson.id)
   const isLocked = isSubmitting || result?.status === 'graded'
   const feedbackByQuestionId = new Map(
     result?.status === 'graded'
@@ -124,44 +125,14 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
         onPress={() => { scrollRef.current?.scrollTo({ y: quizY, animated: true }) }}
       />
 
-      <Text accessibilityRole="header" style={styles.subtitle}>Chọn một ký tự</Text>
-      <View style={lessonStyle.grid}>
-        {lesson.characters.map((character) => (
-          <Pressable
-            key={character.id}
-            accessibilityRole="button"
-            accessibilityLabel={character.glyph}
-            accessibilityLanguage="ko-KR"
-            accessibilityState={{ selected: character.id === selected.id }}
-            onPress={() => setSelectedId(character.id)}
-            style={[lessonStyle.tile, character.id === selected.id && lessonStyle.selected]}
-          >
-            <Text style={lessonStyle.glyph}>{character.glyph}</Text>
-          </Pressable>
-        ))}
-      </View>
-
-      <View style={lessonStyle.detail}>
-        <Text accessibilityRole="header" accessibilityLanguage="ko-KR" style={lessonStyle.glyph}>{selected.glyph}</Text>
-        {selected.example && (
-          <Text style={styles.body}>
-            {selected.kind === 'vowel' ? 'Ví dụ ghép với ㅇ: ' : 'Ví dụ: '}
-            <Text accessibilityLanguage="ko-KR" style={styles.lessonTitle}>{selected.example}</Text>
-          </Text>
-        )}
-        {selected.romanization && <Text style={styles.body}>Phiên âm: <Text style={styles.lessonTitle}>{selected.romanization}</Text></Text>}
-        <Text accessibilityLiveRegion="polite" style={styles.body}>{selected.descriptionVi}</Text>
-        {audio ? <Pronunciation key={selected.id} {...audio} glyph={selected.glyph} /> : (
-          <Text style={styles.body}>Chưa có bản ghi phát âm cho ký tự này.</Text>
-        )}
-      </View>
+      <CharacterPicker characters={lesson.characters} />
 
       <View
         style={lessonStyle.quizSection}
         onLayout={(event) => { setQuizY(event.nativeEvent.layout.y) }}
       >
         <Text accessibilityRole="header" style={styles.subtitle}>Kiểm tra nhận diện</Text>
-        <Text style={styles.body}>Chọn một chữ Hàn cho mỗi câu hỏi rồi nhấn Nộp bài.</Text>
+        <Text style={styles.body}>Chọn một đáp án cho mỗi câu hỏi rồi nhấn Nộp bài.</Text>
 
         {missingIds.length > 0 && (
           <View style={[styles.statusPanel, styles.statusPanelError]}>
@@ -172,6 +143,8 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
         )}
 
         {lesson.questions.map((question, questionIndex) => {
+          const recording = lesson.characters.find(({ id }) => id === question.audioCharacterId)?.audio
+          const questionAudio = recording && findAudio(recording.src, recording.creditId)
           const isMissing = missingIds.includes(question.id)
           const feedback = feedbackByQuestionId.get(question.id)
 
@@ -184,6 +157,7 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
                 Câu {questionIndex + 1}: {question.promptVi}
               </Text>
 
+              {questionAudio && <Pronunciation {...questionAudio} glyph={`câu ${questionIndex + 1}`} />}
               <View
                 accessibilityRole="radiogroup"
                 accessibilityLabel={`Câu ${questionIndex + 1}: ${question.promptVi}`}
@@ -214,14 +188,14 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
                       <Text style={lessonStyle.radioMark} aria-hidden>
                         {isSelected ? '●' : '○'}
                       </Text>
-                      <Text style={lessonStyle.optionGlyph}>{glyph}</Text>
+                      <Text style={[lessonStyle.optionGlyph, isLargeText && lessonStyle.optionGlyphLarge]}>{glyph}</Text>
                     </Pressable>
                   )
                 })}
               </View>
 
               {isMissing && (
-                <Text style={styles.statusErrorText}>⚠ Vui lòng chọn một ký tự cho câu này.</Text>
+                <Text style={styles.statusErrorText}>⚠ Vui lòng chọn đáp án cho câu này.</Text>
               )}
 
               {feedback && (
@@ -307,11 +281,6 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
 }
 
 const lessonStyle = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  tile: { minWidth: 60, minHeight: 64, flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 7, backgroundColor: colors.surface, borderColor: colors.line, borderWidth: 2, borderRadius: 12 },
-  selected: { backgroundColor: colors.soft, borderColor: colors.brand },
-  glyph: { color: colors.brandDark, fontSize: 34 },
-  detail: { padding: 16, gap: 10, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   quizSection: { gap: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.line },
   questionCard: { padding: 16, gap: 12, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   questionInvalid: { borderColor: colors.errorBorder },
@@ -333,8 +302,9 @@ const lessonStyle = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   optionSelected: { backgroundColor: colors.soft, borderColor: colors.brand },
-  optionCorrect: { backgroundColor: colors.soft, borderColor: colors.brand },
+  optionCorrect: { backgroundColor: colors.successBg, borderColor: colors.successBorder },
   optionWrong: { backgroundColor: colors.errorBg, borderColor: colors.errorBorder },
   radioMark: { color: colors.brandDark, fontSize: 18, fontWeight: '700' },
   optionGlyph: { color: colors.brandDark, fontSize: 28 },
+  optionGlyphLarge: { fontSize: 36 },
 })

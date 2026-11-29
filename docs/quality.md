@@ -1,19 +1,10 @@
-# Kiểm thử và nghiệm thu
+# Ma trận kiểm thử và chất lượng Haru
 
-## Kiểm tra workspace và CI
-
-Các lệnh local nằm trong [README](../README.md#kiểm-tra-mã-nguồn). [GitHub Actions](../.github/workflows/ci.yml) cài frozen lockfile, chạy lint, typecheck toàn workspace, Vitest, build web, kiểm tra Expo SDK và xuất bundle iOS/Android. Ghi kết quả simulator/emulator riêng. Bổ sung Playwright từ P03 với browser dependencies và báo cáo khi lỗi.
-
-| Giai đoạn | Kiểm tra nghiệm thu |
-| --- | --- |
-| P01 | Cài từ checkout sạch, build web, khởi động Expo và định tuyến ba màn trên cả hai app. Kiểm tra import boundaries và Supabase local. Ghi rõ kết quả trên từng nền tảng. |
-| P02 | Schema từ chối ID/slug trùng, đáp án lỗi, credit vắng. Hai client chỉ đóng gói nội dung published. Kiểm tra mở bài, thiếu audio, lỗi phát, chuyển màn và tương tác truy cập. |
-| P03 | Unit cho quiz, catalog rỗng, bài đã gỡ và bài tiếp theo. Kiểm tra lưu lặp và lỗi lưu với hai adapter. Playwright kiểm tra học → quiz → hoàn thành → reload → tiếp tục. Chạy cùng kịch bản native trên iOS và Android, gồm đóng rồi mở lại. |
-| P04 nếu thực hiện | Chạy [test tích hợp Supabase local](account-sync.md#local-và-kiểm-tra) với khách và hai tài khoản. Kiểm tra OTP hoặc callback Google trên mỗi nền tảng, xác nhận nhập, retry import, đổi tài khoản, đăng xuất và đồng bộ giữa web/native. |
-| P05 | Kiểm tra web production/HTTPS và URL trực tiếp. Kiểm tra build native trên iPhone/Android thật. Nếu PWA được duyệt, kiểm tra manifest, cache public, fallback và cập nhật. |
-
-## Thiết bị và UI
-
-- Web kiểm tra Chromium và WebKit ở 360, 768 và 1440 CSS px. Chạy axe cho màn chính và kiểm tra thủ công focus, tên truy cập, tương phản và thao tác bàn phím theo mục tiêu WCAG 2.2 AA. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
-- Native kiểm tra trên iOS và Android, gồm VoiceOver/TalkBack, safe area, cỡ chữ hệ thống, quay lại, audio và persistence khi khởi động lại.
-- Trước phát hành, phân biệt rõ kết quả trên máy thật với giả lập. Che thông tin tài khoản và loại dữ liệu thử khỏi môi trường phát hành.
+| Lớp kiểm tra | Lệnh | Yêu cầu đạt |
+|---|---|---|
+| Lint & kiến trúc | `pnpm lint` | ESLint 0 lỗi, 0 cảnh báo; giữ nguyên ranh giới `@haru/learning` thuần |
+| Kiểu dữ liệu | `pnpm typecheck` | TypeScript strict pass toàn bộ `packages/*` và `apps/*` (`api`, `web`, `mobile`) |
+| Unit & Integration PostgreSQL | `pnpm test` | Domain quiz & preferences (`@haru/learning`), validation/auth API, Web/Mobile HTTP adapters và test tích hợp `apps/api` chạy trực tiếp với PostgreSQL thật (migration idempotent, `ON CONFLICT DO NOTHING`, cô lập User A/B, từ chối token sai) |
+| Đóng gói Web | `pnpm build` | `vite build` tạo asset production kèm static fallback routes |
+| E2E Web + Accessibility | `pnpm test:e2e` | Playwright trên **Chromium & WebKit** tại **360 / 768 / 1440 px**, nối backend API + PostgreSQL thật: phiên khách tự tạo, Study-first Dashboard + chuyển chế độ, sidebar desktop / drawer mobile, Cài đặt học tập lưu PostgreSQL qua reload, bảng chữ cái chọn bằng bàn phím, cài đặt phát âm và dừng audio khi đổi chữ, chuyển giữa các bài, học + quiz lưu PostgreSQL qua reload, nâng cấp/đăng nhập tài khoản, trang `Sắp ra mắt`, báo lỗi + Retry khi API gián đoạn, và `axe-core` WCAG 2.2 AA 0 vi phạm |
+| Kiểm tra Mobile Expo | `pnpm check:expo` và `EXPO_OFFLINE=1 pnpm build:mobile` | Xác nhận tương thích SDK 58 và xuất bundle Metro iOS/Android thành công |

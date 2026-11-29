@@ -1,110 +1,13 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
-import type { AudioCredit, HangeulCharacter, HangeulLesson, SubmitQuizResult } from '@haru/learning'
-import { findAudio } from './catalog'
+import { findFollowingLesson, type HangeulLesson, type SubmitQuizResult } from '@haru/learning'
+import { findAudio, lessonCatalog } from './catalog'
+import { CharacterPicker } from './character-picker'
+import { Pronunciation } from './pronunciation'
 import { useLearning } from './learning-context'
 
-type Playback = 'idle' | 'loading' | 'playing' | 'error'
-
-function Pronunciation({ uri, credit, glyph }: {
-  uri: string
-  credit: AudioCredit
-  glyph: string
-}) {
-  const ref = useRef<HTMLAudioElement>(null)
-  const attempt = useRef(0)
-  const [playback, setPlayback] = useState<Playback>('idle')
-  const active = playback === 'loading' || playback === 'playing'
-
-  useEffect(() => {
-    const player = ref.current
-    return () => {
-      attempt.current++
-      player?.pause()
-    }
-  }, [])
-
-  async function togglePlayback() {
-    const player = ref.current
-    if (!player) return
-    const request = ++attempt.current
-
-    if (active) {
-      player.pause()
-      setPlayback('idle')
-      return
-    }
-
-    if (playback === 'error') player.load()
-    if (player.currentTime > 0) player.currentTime = 0
-    setPlayback('loading')
-    try {
-      await player.play()
-      if (attempt.current === request) setPlayback('playing')
-    } catch {
-      if (attempt.current === request) setPlayback('error')
-    }
-  }
-
-  const label = active ? 'Dừng nghe' : credit.testOnly ? 'Nghe âm thử' : 'Nghe phát âm'
-
-  return (
-    <div className="pronunciation">
-      <audio
-        ref={ref}
-        src={uri}
-        preload="none"
-        onEnded={() => setPlayback('idle')}
-        onError={() => setPlayback('error')}
-      />
-      <button className="button" type="button" aria-label={`${label} cho ${glyph}`} onClick={() => { void togglePlayback() }}>
-        {label}
-      </button>
-      <p role="status">
-        {playback === 'error' && 'Không phát được audio. Bạn có thể thử lại.'}
-        {playback === 'loading' && 'Đang tải âm thanh…'}
-        {playback === 'playing' && 'Đang phát âm thanh.'}
-      </p>
-      {credit.testOnly ? (
-        <p className="lesson-note">Âm thử kỹ thuật. Dùng để kiểm tra nút nghe.</p>
-      ) : (
-        <p className="audio-credit">
-          Audio của <a href={credit.sourceUrl}>{credit.author}</a>
-          {' · '}{credit.licenseUrl ? <a href={credit.licenseUrl}>{credit.license}</a> : credit.license}
-          {credit.changes && ` · ${credit.changes}`}
-        </p>
-      )}
-    </div>
-  )
-}
-
-function CharacterDetail({ character }: { character: HangeulCharacter }) {
-  const source = character.audio && findAudio(character.audio.src, character.audio.creditId)
-
-  return (
-    <section className="character-detail" aria-labelledby="character-heading">
-      <div className="character-heading">
-        <h2 id="character-heading" lang="ko">{character.glyph}</h2>
-        <div>
-          {character.example && (
-            <p>
-              {character.kind === 'vowel' ? <>Ví dụ ghép với <span lang="ko">ㅇ</span></> : 'Ví dụ'}
-              {': '}<strong lang="ko">{character.example}</strong>
-            </p>
-          )}
-          {character.romanization && <p>Phiên âm: <strong>{character.romanization}</strong></p>}
-        </div>
-      </div>
-      <p className="character-description">{character.descriptionVi}</p>
-      {source ? <Pronunciation {...source} glyph={character.glyph} /> : (
-        <p className="lesson-note">Chưa có bản ghi phát âm cho ký tự này.</p>
-      )}
-    </section>
-  )
-}
-
 function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
-  const { state, submitQuiz, retrySaveQuiz } = useLearning()
+  const { submitQuiz, retrySaveQuiz } = useLearning()
   const quizIdPrefix = useId()
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [missingIds, setMissingIds] = useState<readonly string[]>([])
@@ -129,7 +32,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
       ? result.feedback.map((entry) => [entry.questionId, entry])
       : [],
   )
-  const nextLesson = state.status === 'ready' ? state.path.nextLesson : undefined
+  const nextLesson = findFollowingLesson(lessonCatalog.list(), lesson.id)
 
   function handleSelect(questionId: string, optionId: string) {
     if (pendingSave.current || isLocked) return
@@ -209,7 +112,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
     <section id="lesson-quiz" className="quiz-section" aria-labelledby="quiz-heading">
       <div className="quiz-header">
         <h2 id="quiz-heading">Kiểm tra nhận diện</h2>
-        <p className="lesson-note">Chọn một chữ Hàn cho mỗi câu hỏi rồi nhấn Nộp bài.</p>
+        <p className="lesson-note">Chọn một đáp án cho mỗi câu hỏi rồi nhấn Nộp bài.</p>
       </div>
 
       <form className="quiz-form" noValidate onSubmit={(event) => { void handleSubmit(event) }}>
@@ -221,6 +124,8 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
 
         {lesson.questions.map((question, questionIndex) => {
           const isMissing = missingIds.includes(question.id)
+          const recording = lesson.characters.find(({ id }) => id === question.audioCharacterId)?.audio
+          const questionAudio = recording && findAudio(recording.src, recording.creditId)
           const missingErrorId = `${quizIdPrefix}-${question.id}-error`
           const feedback = feedbackByQuestionId.get(question.id)
 
@@ -235,6 +140,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
                 Câu {questionIndex + 1}: {question.promptVi}
               </legend>
 
+              {questionAudio && <Pronunciation {...questionAudio} glyph={`câu ${questionIndex + 1}`} />}
               <div className="quiz-options">
                 {question.options.map((option, optionIndex) => {
                   const inputId = `${quizIdPrefix}-${question.id}-${option.id}`
@@ -274,7 +180,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
 
               {isMissing && (
                 <p id={missingErrorId} className="quiz-field-error">
-                  ⚠ Vui lòng chọn một ký tự cho câu này.
+                  ⚠ Vui lòng chọn đáp án cho câu này.
                 </p>
               )}
 
@@ -369,8 +275,6 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
 
 export function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
   const { state } = useLearning()
-  const [selectedId, setSelectedId] = useState(lesson.characters[0].id)
-  const selected = lesson.characters.find((character) => character.id === selectedId) ?? lesson.characters[0]
   const isCompleted = state.status === 'ready' && state.path.items.some(
     (item) => item.lesson.id === lesson.id && item.completed,
   )
@@ -385,21 +289,7 @@ export function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
         {isCompleted && <p className="status-badge status-done">✓ Đã hoàn thành bài học</p>}
         <a className="quiz-jump-link" href="#lesson-quiz">Đi tới quiz nhận diện</a>
       </div>
-      <div className="lesson-layout">
-        <div>
-          <h2 className="glyph-title">Chọn một ký tự</h2>
-          <ul className="glyph-grid">
-            {lesson.characters.map((character) => (
-              <li key={character.id}>
-                <button type="button" aria-pressed={character.id === selected.id} onClick={() => setSelectedId(character.id)}>
-                  <span lang="ko">{character.glyph}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <CharacterDetail key={selected.id} character={selected} />
-      </div>
+      <CharacterPicker characters={lesson.characters} />
       <LessonQuiz key={lesson.id} lesson={lesson} />
     </section>
   )

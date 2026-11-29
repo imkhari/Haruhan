@@ -1,0 +1,57 @@
+import { existsSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+
+export interface ApiConfig {
+  readonly databaseUrl: string
+  readonly port: number
+  readonly authSecret: string
+  readonly corsOrigins: readonly string[]
+}
+
+const DEFAULT_CORS_ORIGINS = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4173',
+  'http://127.0.0.1:4173',
+  'http://localhost:4174',
+  'http://127.0.0.1:4174',
+  'http://localhost:8081',
+  'http://127.0.0.1:8081',
+] as const
+
+const DEFAULT_ENV_PATH = fileURLToPath(new URL('../.env', import.meta.url))
+
+export function loadLocalEnvFile(envPath = DEFAULT_ENV_PATH): void {
+  if (existsSync(envPath) && typeof process.loadEnvFile === 'function') {
+    process.loadEnvFile(envPath)
+  }
+}
+
+export function loadApiConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
+  const databaseUrl = env.DATABASE_URL?.trim()
+  if (!databaseUrl) {
+    throw new Error('Missing required environment variable DATABASE_URL.')
+  }
+
+  const authSecret = env.AUTH_SECRET?.trim()
+  if (!authSecret || authSecret.length < 16) {
+    throw new Error('Missing or too-short AUTH_SECRET (must be at least 16 characters).')
+  }
+
+  const rawPort = env.PORT?.trim() || '3001'
+  const port = Number.parseInt(rawPort, 10)
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new Error(`Invalid PORT value: ${rawPort}`)
+  }
+
+  const corsOrigins = env.CORS_ORIGINS
+    ? env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)
+    : [...DEFAULT_CORS_ORIGINS]
+
+  return {
+    databaseUrl,
+    port,
+    authSecret,
+    corsOrigins,
+  }
+}

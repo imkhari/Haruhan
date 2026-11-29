@@ -12,8 +12,7 @@
         "microphonePermission": false,
         "recordAudioAndroid": false,
         "enableBackgroundPlayback": false
-      }],
-      "expo-web-browser"
+      }]
     ]
   }
 }

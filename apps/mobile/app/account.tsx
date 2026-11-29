@@ -1,73 +1,163 @@
+import { useState } from 'react'
 import { StyleSheet, Text, TextInput, View } from 'react-native'
-import Constants from 'expo-constants'
-import * as WebBrowser from 'expo-web-browser'
-import { useAccount, useAccountActions } from '@haru/account'
-import { googleCallback } from '../src/auth-client'
-import { useLearning } from '../src/learning-context'
+import { useSession } from '../src/session-context'
 import { ActionButton, PrimaryLink, Screen, colors, styles } from '../src/ui'
 
+type AuthMode = 'register' | 'login'
+
 export default function AccountScreen() {
-  const auth = useAccount()
-  const { importGuestProgress } = useLearning()
-  const googleEnabled = process.env.EXPO_PUBLIC_SUPABASE_GOOGLE_ENABLED === 'true'
-  const canUseGoogle = Constants.executionEnvironment !== 'storeClient'
-  const actions = useAccountActions(async () => {
-    const url = await auth.startGoogle(googleCallback)
-    const result = await WebBrowser.openAuthSessionAsync(url, googleCallback)
-    if (result.type !== 'success') return
-    const callback = new URL(result.url)
-    const code = callback.searchParams.get('code')
-    if (callback.protocol !== 'haru:' || callback.host !== 'auth' || callback.pathname !== '/callback' || !code) {
-      throw new Error('Không nhận được mã đăng nhập Google. Vui lòng thử lại.')
+  const {
+    state,
+    retryConnection,
+    startGuestSession,
+    registerAccount,
+    loginAccount,
+    logoutAccount,
+  } = useSession()
+
+  const [mode, setMode] = useState<AuthMode>('register')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [status, setStatus] = useState<{ error: boolean; text: string } | null>(null)
+
+  async function handleSubmit() {
+    if (busy) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      if (mode === 'register') {
+        await registerAccount(email, password)
+        setStatus({ error: false, text: 'Đã đăng ký và đồng bộ tài khoản với PostgreSQL.' })
+      } else {
+        await loginAccount(email, password)
+        setStatus({ error: false, text: 'Đăng nhập thành công.' })
+      }
+      setPassword('')
+    } catch (error) {
+      setStatus({
+        error: true,
+        text: error instanceof Error ? error.message : 'Không xử lý được yêu cầu tài khoản.',
+      })
+    } finally {
+      setBusy(false)
     }
-    await auth.finishGoogle(code, callback.searchParams.get('sb_flow_id') ?? undefined)
-  }, importGuestProgress)
+  }
+
+  async function handleLogout() {
+    if (busy) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      await logoutAccount()
+      setStatus({ error: false, text: 'Đã đăng xuất.' })
+    } catch (error) {
+      setStatus({
+        error: true,
+        text: error instanceof Error ? error.message : 'Chưa thể đăng xuất.',
+      })
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <Screen>
       <Text accessibilityRole="header" style={styles.title}>Tài khoản Haru</Text>
-      {!auth.client ? (
-        <Text style={styles.body}>Bạn có thể học với tư cách khách. Đăng nhập sẽ khả dụng khi cấu hình Supabase.</Text>
-      ) : auth.account ? (
-        <View style={accountStyle.panel}>
-          <Text style={styles.body}>Đã đăng nhập{auth.account.email ? ` bằng ${auth.account.email}` : ''}.</Text>
-          <Text style={styles.body}>Tiến độ mới được lưu vào tài khoản này.</Text>
-          {actions.confirmImport ? (
-            <>
-              <Text style={styles.body}>Chỉ nhập nếu tiến độ khách trên thiết bị này là của bạn. Bản lưu khách sẽ được giữ lại.</Text>
-              <ActionButton label="Xác nhận nhập" disabled={actions.busy} onPress={() => void actions.importProgress()} />
-              <ActionButton label="Hủy" secondary disabled={actions.busy} onPress={() => actions.setConfirmImport(false)} />
-            </>
-          ) : <ActionButton label="Nhập tiến độ khách" disabled={actions.busy} onPress={() => actions.setConfirmImport(true)} />}
-          <ActionButton label="Đăng xuất" secondary disabled={actions.busy} onPress={() => void actions.signOut()} />
-        </View>
-      ) : (
-        <View style={accountStyle.panel}>
-          <Text style={styles.body}>Đăng nhập để xem tiến độ trên các thiết bị của bạn.</Text>
-          {googleEnabled && (
-            canUseGoogle
-              ? <ActionButton label="Tiếp tục với Google" secondary disabled={actions.busy} onPress={() => void actions.startGoogle()} />
-              : <Text style={styles.body}>Đăng nhập Google dùng bản development build hoặc bản cài Haru.</Text>
-          )}
-          {actions.sentTo ? (
-            <>
-              <Text style={styles.body}>Mã xác minh gửi đến {actions.sentTo}.</Text>
-              <Text style={styles.body}>Mã xác minh</Text>
-              <TextInput accessibilityLabel="Mã xác minh" style={accountStyle.input} keyboardType="number-pad" autoComplete="one-time-code" maxLength={6} editable={!actions.busy} value={actions.code} onChangeText={actions.setCode} />
-              <ActionButton label="Đăng nhập" disabled={actions.busy} onPress={() => void actions.verifyCode()} />
-              <ActionButton label="Gửi lại mã" secondary disabled={actions.busy} onPress={() => void actions.sendCode()} />
-              <ActionButton label="Đổi email" secondary disabled={actions.busy} onPress={actions.editEmail} />
-            </>
-          ) : (
-            <>
-              <Text style={styles.body}>Email</Text>
-              <TextInput accessibilityLabel="Email" style={accountStyle.input} autoCapitalize="none" autoCorrect={false} spellCheck={false} autoComplete="email" keyboardType="email-address" editable={!actions.busy} value={actions.email} onChangeText={actions.setEmail} />
-              <ActionButton label="Gửi mã đăng nhập" disabled={actions.busy} onPress={() => void actions.sendCode()} />
-            </>
-          )}
+
+      {state.status === 'loading' && (
+        <Text accessibilityLiveRegion="polite" style={styles.body}>Đang kiểm tra phiên với máy chủ…</Text>
+      )}
+
+      {state.status === 'error' && (
+        <View style={[styles.statusPanel, styles.statusPanelError]}>
+          <Text accessibilityLiveRegion="polite" style={styles.statusErrorText}>⚠ {state.errorMessage}</Text>
+          <ActionButton label="Thử lại" onPress={() => { void retryConnection() }} />
         </View>
       )}
-      {actions.status && <Text accessibilityRole={actions.status.error ? 'alert' : undefined} accessibilityLiveRegion="polite" style={styles.body}>{actions.status.text}</Text>}
+
+      {state.status === 'ready' && !state.user.isGuest && (
+        <View style={accountStyle.panel}>
+          <Text style={styles.body}>✓ Đang đăng nhập bằng {state.user.email}.</Text>
+          <Text style={styles.body}>Tiến độ và cài đặt học tập được lưu trực tiếp trong PostgreSQL.</Text>
+          <ActionButton label={busy ? 'Đang đăng xuất…' : 'Đăng xuất'} secondary disabled={busy} onPress={() => { void handleLogout() }} />
+        </View>
+      )}
+
+      {(state.status === 'signed_out' || (state.status === 'ready' && state.user.isGuest)) && (
+        <View style={accountStyle.panel}>
+          {state.status === 'ready' && state.user.isGuest ? (
+            <Text style={styles.body}>
+              Bạn đang dùng phiên khách trên máy chủ PostgreSQL. Tạo tài khoản để lưu tiến độ lâu dài trên nhiều thiết bị.
+            </Text>
+          ) : (
+            <>
+              <Text style={styles.body}>Bạn đang ở trạng thái đăng xuất.</Text>
+              <ActionButton label="Tiếp tục học thử (Khách)" secondary disabled={busy} onPress={() => { void startGuestSession() }} />
+            </>
+          )}
+
+          <View style={styles.actionRow}>
+            <ActionButton
+              label="Đăng ký"
+              secondary={mode !== 'register'}
+              onPress={() => {
+                setMode('register')
+                setStatus(null)
+              }}
+            />
+            <ActionButton
+              label="Đăng nhập"
+              secondary={mode !== 'login'}
+              onPress={() => {
+                setMode('login')
+                setStatus(null)
+              }}
+            />
+          </View>
+
+          <Text style={styles.lessonTitle}>Email</Text>
+          <TextInput
+            accessibilityLabel="Email"
+            style={accountStyle.input}
+            autoCapitalize="none"
+            autoCorrect={false}
+            spellCheck={false}
+            autoComplete="email"
+            keyboardType="email-address"
+            editable={!busy}
+            value={email}
+            onChangeText={setEmail}
+            placeholder="ban@example.com"
+          />
+
+          <Text style={styles.lessonTitle}>Mật khẩu (tối thiểu 8 ký tự)</Text>
+          <TextInput
+            accessibilityLabel="Mật khẩu"
+            style={accountStyle.input}
+            secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            editable={!busy}
+            value={password}
+            onChangeText={setPassword}
+            placeholder="••••••••"
+          />
+
+          <ActionButton
+            label={busy ? 'Đang xử lý…' : mode === 'register' ? 'Tạo tài khoản Haru' : 'Đăng nhập'}
+            disabled={busy}
+            onPress={() => { void handleSubmit() }}
+          />
+        </View>
+      )}
+
+      {status && (
+        <Text accessibilityRole={status.error ? 'alert' : undefined} accessibilityLiveRegion="polite" style={status.error ? styles.statusErrorText : styles.statusSuccessText}>
+          {status.text}
+        </Text>
+      )}
+
       <PrimaryLink href="/learn" label="Về lộ trình" secondary />
     </Screen>
   )

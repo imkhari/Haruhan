@@ -3,6 +3,9 @@ import {
   createGetLearningPath,
   createLessonCatalog,
   createSubmitLessonQuiz,
+  findFollowingLesson,
+  groupHangeulItems,
+  withPlayableQuiz,
   type HangeulLesson,
   type LessonCompletion,
   type ProgressRepository,
@@ -175,6 +178,42 @@ describe('Quiz submission and learning path progress', () => {
       ok: true,
       completion: { lessonId: sampleLesson.id, completedAt: '2026-11-29T00:00:10.000Z' },
     })
+  })
+
+  it('groups legacy and new lessons and distinguishes positional next from unfinished next', async () => {
+    const second = { ...secondLesson, groupId: 'extended-vowels' }
+    const catalog = createLessonCatalog([second, sampleLesson])
+    const repository = createMemoryRepository([{ lessonId: second.id, completedAt: '2026-11-29T00:00:00.000Z' }])
+    const path = await createGetLearningPath(catalog, repository).execute()
+    const grouped = groupHangeulItems([
+      { id: 'extended-vowels', titleVi: 'Mở rộng', order: 2 },
+      { id: 'basic-vowels', titleVi: 'Cơ bản', order: 1 },
+    ], path.items)
+    expect(grouped.map((group) => group.items[0].lesson.id)).toEqual([sampleLesson.id, second.id])
+    expect(path.nextLesson?.id).toBe(sampleLesson.id)
+    expect(findFollowingLesson(catalog.list(), sampleLesson.id)?.id).toBe(second.id)
+    expect(findFollowingLesson(catalog.list(), second.id)).toBeUndefined()
+    expect(findFollowingLesson(catalog.list(), 'unknown')).toBeUndefined()
+  })
+
+  it('grades the same available questions that the learner sees', async () => {
+    const [first] = sampleLesson.questions
+    const listening: HangeulLesson['questions'][number] = {
+      ...first, id: 'hear-a', kind: 'listening', audioCharacterId: 'a',
+    }
+    const lesson = {
+      ...sampleLesson,
+      questions: [...sampleLesson.questions, listening],
+      characters: sampleLesson.characters.map((character) => character.id === 'a'
+        ? { ...character, audio: { src: 'sound.mp3', creditId: 'recording' } }
+        : character),
+    }
+    const submit = createSubmitLessonQuiz(createMemoryRepository())
+    const answers = { q1: 'opt-a', q2: 'opt-u' }
+    expect(await submit.execute(withPlayableQuiz(lesson, () => false), answers))
+      .toMatchObject({ passed: true, totalCount: 2 })
+    expect(await submit.execute(withPlayableQuiz(lesson, () => true), answers))
+      .toEqual({ status: 'incomplete', missingQuestionIds: ['hear-a'] })
   })
 
   it('handles empty catalogs, removed lessons, and next-lesson ordering accurately', async () => {

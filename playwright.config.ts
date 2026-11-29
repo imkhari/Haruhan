@@ -1,15 +1,16 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: './e2e',
-  fullyParallel: true,
+  fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 1 : 0,
-  reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
+  retries: process.env.CI ? 2 : 0,
+  workers: 1,
+  reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:4173',
-    trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
+    trace: 'on-first-retry',
   },
   projects: [
     {
@@ -23,17 +24,25 @@ export default defineConfig({
   ],
   webServer: [
     {
+      command: `${process.platform === 'win32' ? '' : 'exec '}node --import tsx tests/e2e-server.ts`,
+      cwd: fileURLToPath(new URL('./apps/api/', import.meta.url)),
+      url: 'http://127.0.0.1:3101/health',
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      gracefulShutdown: { signal: 'SIGTERM', timeout: 10_000 },
+    },
+    {
       command:
-        'node --disable-warning=ExperimentalWarning --experimental-strip-types packages/content/scripts/generate.mjs && pnpm --filter @haru/web exec vite --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
+        'pnpm --filter @haru/content generate && HARU_API_URL=http://127.0.0.1:3101 pnpm --filter @haru/web exec vite --port 4173 --strictPort --host 127.0.0.1 --bypass-lock',
       url: 'http://127.0.0.1:4173',
-      reuseExistingServer: false,
+      reuseExistingServer: !process.env.CI,
       timeout: 60_000,
     },
     {
       command:
-        'node --disable-warning=ExperimentalWarning --experimental-strip-types packages/content/scripts/generate.mjs --e2e-published && pnpm --filter @haru/web exec vite build --mode e2e-published && pnpm --filter @haru/web exec vite preview --mode e2e-published --host 127.0.0.1 --port 4174 --strictPort',
+        'pnpm --filter @haru/content generate --e2e-published && pnpm --filter @haru/web exec vite build --mode e2e-published && HARU_API_URL=http://127.0.0.1:3101 pnpm --filter @haru/web exec vite preview --mode e2e-published --port 4174 --strictPort --host 127.0.0.1',
       url: 'http://127.0.0.1:4174',
-      reuseExistingServer: false,
+      reuseExistingServer: !process.env.CI,
       timeout: 60_000,
     },
   ],

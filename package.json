@@ -7,6 +7,7 @@
     "node": ">=22.22.0 <23"
   },
   "scripts": {
+    "dev:api": "pnpm --filter @haru/api dev",
     "dev:web": "pnpm --filter @haru/web dev",
     "dev:mobile": "pnpm --filter @haru/mobile start",
     "ios": "pnpm --filter @haru/mobile ios",
@@ -18,8 +19,7 @@
     "build": "pnpm --filter @haru/web build",
     "check:expo": "pnpm --filter @haru/mobile exec expo install --check",
     "build:mobile": "pnpm content:build && pnpm --filter @haru/mobile exec expo export --platform ios --platform android",
-    "db:start": "supabase start",
-    "db:stop": "supabase stop",
+    "db:migrate": "pnpm --filter @haru/api db:migrate",
     "content:build": "pnpm --filter @haru/content generate"
   },
   "devDependencies": {
@@ -27,7 +27,6 @@
     "@eslint/js": "10.0.1",
     "@playwright/test": "^1.65.1",
     "eslint": "10.16.0",
-    "supabase": "3.4.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vitest": "5.1.2"
