@@ -23,6 +23,17 @@ const vocabPath = new URL('../data/vocab.json', import.meta.url)
 const textbookPath = new URL('../data/textbook.json', import.meta.url)
 const audioDir = fileURLToPath(new URL('../audio/', import.meta.url))
 
+const missingOnly = process.argv.includes('--missing-only')
+
+async function hasValidAudio(fileName) {
+  try {
+    const info = await stat(join(audioDir, fileName))
+    return info.isFile() && info.size >= 1500
+  } catch {
+    return false
+  }
+}
+
 async function synthesizeYunaM4a(text, outputFileName) {
   const outputPath = join(audioDir, outputFileName)
   const tempAiff = join(tmpdir(), `haru-yuna-${process.pid}-${Date.now()}.aiff`)
@@ -58,8 +69,10 @@ for (const { lesson, character } of alphabet) {
   let audioRef = syllableRecordings.get(syllable)
   if (!audioRef) {
     const fileName = `ko-yuna-${syllable.codePointAt(0).toString(16)}.m4a`
-    await synthesizeYunaM4a(syllable, fileName)
-    generatedHangeul++
+    if (!missingOnly || !(await hasValidAudio(fileName))) {
+      await synthesizeYunaM4a(syllable, fileName)
+      generatedHangeul++
+    }
     audioRef = { src: fileName, creditId: YUNA_CREDIT_ID }
     syllableRecordings.set(syllable, audioRef)
   }
@@ -88,9 +101,11 @@ let generatedVocab = 0
 for (const item of vocab.items) {
   if (item.audio && item.audio.creditId !== YUNA_CREDIT_ID) continue
   const fileName = `ko-yuna-vocab-${item.id}.m4a`
-  await synthesizeYunaM4a(item.korean, fileName)
+  if (!missingOnly || !(await hasValidAudio(fileName))) {
+    await synthesizeYunaM4a(item.korean, fileName)
+    generatedVocab++
+  }
   item.audio = { src: fileName, creditId: YUNA_CREDIT_ID }
-  generatedVocab++
 }
 
 let generatedTextbook = 0
@@ -98,9 +113,11 @@ for (const unit of textbook.units) {
   for (const word of unit.vocab) {
     if (word.audio && word.audio.creditId !== YUNA_CREDIT_ID) continue
     const fileName = `ko-yuna-tb-${word.id}.m4a`
-    await synthesizeYunaM4a(word.korean, fileName)
+    if (!missingOnly || !(await hasValidAudio(fileName))) {
+      await synthesizeYunaM4a(word.korean, fileName)
+      generatedTextbook++
+    }
     word.audio = { src: fileName, creditId: YUNA_CREDIT_ID }
-    generatedTextbook++
   }
 }
 
