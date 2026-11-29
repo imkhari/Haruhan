@@ -6,7 +6,7 @@
 | P01 | pnpm workspace, khung React web và Expo iOS/Android, Supabase local, CI nền | Đã triển khai, còn kiểm tra iOS Simulator và Docker | [P01 Nền tảng](../.github/prompts/haru-01-foundation.prompt.md) |
 | P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Đã triển khai, bài đầu chờ duyệt | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
 | P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Đã triển khai với bản xem trước; còn kiểm tra iOS Simulator, VoiceOver/TalkBack và thiết bị thật | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
-| P04 | Supabase Auth và đồng bộ tiến độ giữa web/mobile | Theo nhu cầu sau MVP | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
+| P04 | Supabase Auth và đồng bộ tiến độ giữa web/mobile | Đã triển khai local; còn nghiệm thu Google và iOS | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
 | P05 | Preview web, build thử nghiệm iOS/Android và kiểm tra thiết bị thật | Chưa triển khai | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
 
 ## Kết quả P00
@@ -40,13 +40,20 @@
 - **Còn kiểm tra:** bài đầu tiên (`nguyen-am-co-ban`) vẫn ở trạng thái `draft` chờ duyệt nội dung và audio ([D01, D02](#quyết-định-cần-xác-nhận-theo-thời-điểm)); iOS Simulator (máy chỉ có Xcode Command Line Tools, chưa có `simctl`), VoiceOver/TalkBack thực tế và kiểm tra trên thiết bị thật.
 - **Bàn giao:** MVP-01–05 đạt trên web và Android emulator với bản xem trước. Nếu ưu tiên tài khoản và đồng bộ giữa các thiết bị, tiếp tục [P04](../.github/prompts/haru-04-sync.prompt.md); nếu hoãn P04, chốt duyệt nội dung bài đầu (D01, D02) rồi chuyển sang [P05](../.github/prompts/haru-05-release.prompt.md).
 
+## Kết quả P04
+
+- Đã thêm màn tài khoản web/Expo, email OTP, Google OAuth dùng PKCE, migration RLS và RPC nhập tiến độ khách. Tài khoản và khách dùng các kho dữ liệu riêng. Khi đổi phiên, app tạo lại trạng thái lộ trình và quiz theo tài khoản mới.
+- Đã kiểm tra OTP trên web với hai tài khoản, xác nhận hoặc hủy nhập, tải lại và đăng xuất. Android emulator đăng nhập cùng tài khoản, hiển thị tiến độ đã nhập từ web và khôi phục phiên sau khi mở lại app. Test Supabase local xác minh từ chối khách, cô lập tài khoản, nhập lại, giữ thời điểm sớm nhất và rollback payload lỗi.
+- Lint, typecheck, 19 unit test, 12 Playwright, build web, kiểm tra dependency Expo và bundle iOS/Android đều đạt. Google đã kiểm tra tạo URL PKCE S256 và hai đường dẫn callback. Luồng Google đầy đủ cần staging có Google provider được cấu hình. Chưa chạy iOS Simulator hoặc migration cloud.
+- [Cấu hình local/staging, migration và cách khôi phục](account-sync.md). Tiếp tục [P05](../.github/prompts/haru-05-release.prompt.md) cho nghiệm thu và phát hành.
+
 ## Quyết định cần xác nhận theo thời điểm
 
 | Mã | Cần chốt | Tạm dùng | Hỏi người dùng khi |
 | --- | --- | --- | --- |
 | D01 | Lộ trình chi tiết và người duyệt chuyên môn tiếng Hàn | Người Việt mới học, lesson fixture nhận diện ㅏ, ㅓ, ㅗ, ㅜ | Khi duyệt và phát hành bài đầu |
 | D02 | Nguồn audio và quyền phân phối trên cả web/native | Chỉ phát bản ghi đã duyệt, hiển thị trạng thái thiếu audio | Trước khi thêm audio vào bản phát hành |
-| D04 | Thời điểm bật tài khoản, phương thức đăng nhập và việc nhập tiến độ khách | Học ngay, lưu tại thiết bị; nhập tiến độ khi người dùng chọn | Trước P04 |
+| D04 | Phương thức đăng nhập và việc nhập tiến độ khách | Google và email OTP. Chỉ nhập sau xác nhận, giữ bản khách. | Đã xác nhận ngày 29/11/2026 |
 | D05 | Hosting, ngân sách, tên miền, tài khoản cửa hàng và phạm vi offline | Preview web và build native nội bộ; đánh giá PWA riêng | Trước P05 |
 
 Ghi lựa chọn và ngày xác nhận vào bảng hoặc ADR liên quan. Khi bàn giao, bổ sung file hoặc link PR, lệnh đã chạy, thiết bị đã kiểm tra, việc còn lại và giai đoạn tiếp theo.

@@ -15,7 +15,8 @@
     "@haru/learning": "workspace:*",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "react-router": "8.5.3"
+    "react-router": "8.5.3",
+    "@haru/account": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",

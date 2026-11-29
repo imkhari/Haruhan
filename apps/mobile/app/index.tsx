@@ -112,6 +112,7 @@ export default function Home() {
       </View>
       <Text accessibilityRole="header" style={styles.subtitle}>{sectionTitle}</Text>
       {renderContent()}
+      <PrimaryLink href="/account" label="Tài khoản" secondary />
     </Screen>
   )
 }

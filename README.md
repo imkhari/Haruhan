@@ -4,7 +4,7 @@
 
 Haru là ứng dụng học tiếng Hàn trên web, iOS và Android hướng tới người Việt. Mục tiêu bản đầu là giúp người mới học một bài Hangeul ngắn, nghe chữ, tự kiểm tra và quay lại đúng bài đang học.
 
-P03 bổ sung quiz nhận diện, giải thích tiếng Việt và lưu tiến độ khách trên web (IndexedDB) và mobile (Expo SQLite). Bài đầu hiện có trong bản xem trước để duyệt nội dung. Trạng thái kiểm thử và việc còn lại nằm trong [lộ trình](docs/roadmap.md).
+Haru có quiz nhận diện, tiến độ khách trên web và mobile, cùng đăng nhập email/Google và đồng bộ tài khoản khi cấu hình Supabase. Bài đầu hiện có trong bản xem trước để duyệt nội dung. Trạng thái kiểm thử và việc còn lại nằm trong [lộ trình](docs/roadmap.md).
 
 ## Bắt đầu
 
@@ -55,7 +55,7 @@ pnpm exec supabase status
 pnpm db:stop
 ```
 
-API local dùng cổng `54321`, PostgreSQL dùng `54322` và Studio dùng `54323`. File mẫu ở [web](apps/web/.env.example) và [mobile](apps/mobile/.env.example) dành cho giai đoạn tích hợp. Trên Android emulator, dùng `10.0.2.2` để tới máy phát triển. Ứng dụng client dùng publishable key. Khóa đặc quyền để ở backend. [Phát triển Supabase local](https://supabase.com/docs/guides/local-development)
+API local dùng cổng `54321`, PostgreSQL dùng `54322` và Studio dùng `54323`. Sao chép file mẫu ở [web](apps/web/.env.example) và [mobile](apps/mobile/.env.example) thành `.env.local` trong app tương ứng để bật tài khoản. [Cấu hình email OTP, Google và đồng bộ](docs/account-sync.md). Trên Android emulator, dùng `10.0.2.2` để tới máy phát triển. Ứng dụng client dùng publishable key. Khóa đặc quyền để ở backend. [Phát triển Supabase local](https://supabase.com/docs/guides/local-development)
 
 Khi có thay đổi schema, tạo migration bằng `pnpm exec supabase migration new <tên>` rồi lưu SQL trong `supabase/migrations/`. Kiểm tra migration trong database local bằng `pnpm exec supabase migration up --local`.
 

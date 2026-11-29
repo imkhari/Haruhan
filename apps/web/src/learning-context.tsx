@@ -1,11 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createAccountProgressRepository, useAccount } from '@haru/account'
+import { createGetLearningPath, createSubmitLessonQuiz } from '@haru/learning'
 import type {
   HangeulLesson,
   LearningPath,
   SaveCompletionResult,
   SubmitQuizResult,
 } from '@haru/learning'
-import { getLearningPath, submitLessonQuiz } from './catalog'
+import { lessonCatalog, progressRepository as guestProgress } from './catalog'
 
 export type LearningPathState =
   | { readonly status: 'loading' }
@@ -15,6 +17,7 @@ export type LearningPathState =
 type LearningContextValue = {
   state: LearningPathState
   refresh: () => Promise<void>
+  importGuestProgress: () => Promise<number>
   submitQuiz: (
     lesson: HangeulLesson,
     answers: Readonly<Record<string, string | undefined>>,
@@ -25,46 +28,60 @@ type LearningContextValue = {
 const LearningContext = createContext<LearningContextValue | null>(null)
 
 export function LearningProvider({ children }: { children: ReactNode }) {
+  const { account, client } = useAccount()
+  const userId = account?.id
+  const accountProgress = useMemo(
+    () => client && userId ? createAccountProgressRepository(client, userId) : null,
+    [client, userId],
+  )
+  const useCases = useMemo(() => {
+    const storage = accountProgress ?? guestProgress
+    return {
+      getPath: createGetLearningPath(lessonCatalog, storage),
+      submit: createSubmitLessonQuiz(storage),
+    }
+  }, [accountProgress])
   const [state, setState] = useState<LearningPathState>({ status: 'loading' })
+  const loadSequence = useRef(0)
 
   const loadPath = useCallback(async (showLoading: boolean) => {
-    if (showLoading) {
-      setState({ status: 'loading' })
-    }
+    const load = ++loadSequence.current
+    if (showLoading) setState({ status: 'loading' })
     try {
-      const path = await getLearningPath.execute()
-      setState({ status: 'ready', path })
+      const path = await useCases.getPath.execute()
+      if (load === loadSequence.current) setState({ status: 'ready', path })
     } catch (error) {
-      setState({
-        status: 'error',
-        errorMessage: error instanceof Error && error.message
-          ? error.message
-          : 'Không tải được tiến độ đã lưu.',
-      })
+      if (load === loadSequence.current) {
+        setState({
+          status: 'error',
+          errorMessage: error instanceof Error ? error.message : 'Không tải được tiến độ đã lưu.',
+        })
+      }
     }
-  }, [])
+  }, [useCases])
 
   useEffect(() => {
-    let active = true
-    ;(async () => {
-      try {
-        const path = await getLearningPath.execute()
-        if (active) setState({ status: 'ready', path })
-      } catch (error) {
-        if (active) {
-          setState({
-            status: 'error',
-            errorMessage: error instanceof Error && error.message
-              ? error.message
-              : 'Không tải được tiến độ đã lưu.',
-          })
-        }
-      }
-    })()
-    return () => {
-      active = false
+    void loadPath(false)
+    return () => { loadSequence.current++ }
+  }, [loadPath])
+
+  const importGuestProgress = useCallback(async () => {
+    if (!accountProgress) throw new Error('Đăng nhập để nhập tiến độ khách.')
+    const completions = await guestProgress.listCompleted()
+    await accountProgress.merge(completions)
+    await loadPath(false)
+    return completions.length
+  }, [accountProgress, loadPath])
+
+
+  useEffect(() => {
+    if (!accountProgress) return
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void loadPath(false)
     }
-  }, [])
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [accountProgress, loadPath])
 
   const refresh = useCallback(() => loadPath(true), [loadPath])
 
@@ -72,23 +89,23 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     lesson: HangeulLesson,
     answers: Readonly<Record<string, string | undefined>>,
   ): Promise<SubmitQuizResult> => {
-    const result = await submitLessonQuiz.execute(lesson, answers)
+    const result = await useCases.submit.execute(lesson, answers)
     if (result.status === 'graded' && result.passed && result.saveStatus === 'saved') {
       await loadPath(false)
     }
     return result
-  }, [loadPath])
+  }, [loadPath, useCases])
 
   const retrySaveQuiz = useCallback(async (lessonId: string): Promise<SaveCompletionResult> => {
-    const result = await submitLessonQuiz.retrySave(lessonId)
+    const result = await useCases.submit.retrySave(lessonId)
     if (result.ok) {
       await loadPath(false)
     }
     return result
-  }, [loadPath])
+  }, [loadPath, useCases])
 
   return (
-    <LearningContext.Provider value={{ state, refresh, submitQuiz, retrySaveQuiz }}>
+    <LearningContext.Provider value={{ state, refresh, importGuestProgress, submitQuiz, retrySaveQuiz }}>
       {children}
     </LearningContext.Provider>
   )

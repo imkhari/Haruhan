@@ -24,7 +24,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        'node --disable-warning=ExperimentalWarning --experimental-strip-types packages/content/scripts/generate.mjs && ./node_modules/.bin/vite apps/web --host 127.0.0.1 --port 4173 --strictPort',
+        'node --disable-warning=ExperimentalWarning --experimental-strip-types packages/content/scripts/generate.mjs && ./node_modules/.bin/vite apps/web --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
       url: 'http://127.0.0.1:4173',
       reuseExistingServer: false,
       timeout: 60_000,

@@ -36,6 +36,8 @@ Xác minh import boundaries bằng ESLint ở P01. Domain và application độc
 
 P01 thêm cấu hình Supabase local, tài liệu biến môi trường mẫu và quy trình migration. Tại P04, hai client dùng Supabase Auth và Data API với publishable key và JWT của người dùng. PostgreSQL dùng khóa `(user_id, lesson_id)` và RLS theo `auth.uid()` trên bảng được công khai qua API. Bảo vệ quyền đọc/ghi bằng grants và policy. Khóa đặc quyền chỉ có ở backend.
 
-Import tiến độ khách sau khi người dùng chọn đồng bộ. Lấy hợp các bài đã hoàn thành, giữ thời điểm hợp lệ sớm nhất và đảm bảo retry idempotent bằng một giao dịch PostgreSQL. RPC dùng quyền caller và định danh từ JWT. Giữ dữ liệu khi import lỗi, báo có thể thử lại, và tách cache tài khoản khi đăng xuất hoặc đổi tài khoản. Xác nhận luồng thiết bị dùng chung và phương thức đăng nhập trước P04.
+Web và native chọn adapter tại `LearningProvider`: IndexedDB hoặc SQLite cho khách và Supabase theo tài khoản đã đăng nhập. Thay đổi tài khoản tạo lại phần giao diện có tiến độ và quiz. Bộ nhớ của tài khoản A không được đưa sang tài khoản B hoặc chế độ khách. RLS và tham số đối chiếu `auth.uid()` trong RPC bảo vệ các yêu cầu đến muộn khi đổi phiên.
+
+Import tiến độ khách sau khi người dùng xác nhận. Lấy hợp các bài đã hoàn thành, giữ thời điểm hợp lệ sớm nhất và đảm bảo retry idempotent bằng một giao dịch PostgreSQL. RPC dùng quyền caller và định danh từ JWT. Giữ dữ liệu khi import lỗi, báo có thể thử lại, và tách cache tài khoản khi đăng xuất hoặc đổi tài khoản. Luồng đã xác nhận ở P04 dùng Google OAuth hoặc email OTP và giữ bản khách khi nhập.
 
 P05 kiểm tra phát hành web và build native. PWA web và cache offline chủ động là lựa chọn riêng. [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)

@@ -9,8 +9,12 @@
   "db": {
     "port": 54322,
     "major_version": 17,
-    "migrations": { "enabled": true },
-    "seed": { "enabled": false }
+    "migrations": {
+      "enabled": true
+    },
+    "seed": {
+      "enabled": false
+    }
   },
   "studio": {
     "enabled": true,
@@ -18,6 +22,24 @@
   },
   "auth": {
     "enabled": true,
-    "site_url": "http://localhost:5173"
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": [
+      "http://localhost:5173/account",
+      "http://127.0.0.1:5173/account",
+      "haru://auth/callback"
+    ],
+    "email": {
+      "enable_confirmations": true,
+      "template": {
+        "confirmation": {
+          "subject": "M\u00e3 \u0111\u0103ng nh\u1eadp Haru",
+          "content_path": "./supabase/templates/email-otp.html"
+        },
+        "magic_link": {
+          "subject": "M\u00e3 \u0111\u0103ng nh\u1eadp Haru",
+          "content_path": "./supabase/templates/email-otp.html"
+        }
+      }
+    }
   }
 }

@@ -9,7 +9,7 @@ Các lệnh local nằm trong [README](../README.md#kiểm-tra-mã-nguồn). [Gi
 | P01 | Cài từ checkout sạch, build web, khởi động Expo và định tuyến ba màn trên cả hai app. Kiểm tra import boundaries và Supabase local. Ghi rõ kết quả trên từng nền tảng. |
 | P02 | Schema từ chối ID/slug trùng, đáp án lỗi, credit vắng. Hai client chỉ đóng gói nội dung published. Kiểm tra mở bài, thiếu audio, lỗi phát, chuyển màn và tương tác truy cập. |
 | P03 | Unit cho quiz, catalog rỗng, bài đã gỡ và bài tiếp theo. Kiểm tra lưu lặp và lỗi lưu với hai adapter. Playwright kiểm tra học → quiz → hoàn thành → reload → tiếp tục. Chạy cùng kịch bản native trên iOS và Android, gồm đóng rồi mở lại. |
-| P04 nếu thực hiện | Kiểm thử RLS với khách và hai tài khoản. Kiểm tra luồng đăng nhập từng nền tảng, retry import, đổi tài khoản, đăng xuất và đồng bộ giữa web/native. |
+| P04 nếu thực hiện | Chạy [test tích hợp Supabase local](account-sync.md#local-và-kiểm-tra) với khách và hai tài khoản. Kiểm tra OTP hoặc callback Google trên mỗi nền tảng, xác nhận nhập, retry import, đổi tài khoản, đăng xuất và đồng bộ giữa web/native. |
 | P05 | Kiểm tra web production/HTTPS và URL trực tiếp. Kiểm tra build native trên iPhone/Android thật. Nếu PWA được duyệt, kiểm tra manifest, cache public, fallback và cập nhật. |
 
 ## Thiết bị và UI

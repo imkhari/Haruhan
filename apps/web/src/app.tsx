@@ -1,3 +1,6 @@
+import { AccountProvider, useAccount } from '@haru/account'
+import { authClient } from './auth-client'
+import { AccountScreen } from './account'
 import { useEffect, useId, useRef } from 'react'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router'
 import type { LearningPathLesson } from '@haru/learning'
@@ -237,6 +240,15 @@ function NotFound() {
 }
 
 export function App() {
+  return (
+    <AccountProvider client={authClient} fallback={<main className="site-width main-content" role="status">Đang khôi phục phiên đăng nhập…</main>}>
+      <AppContent />
+    </AccountProvider>
+  )
+}
+
+function AppContent() {
+  const { account } = useAccount()
   const { pathname } = useLocation()
   const main = useRef<HTMLElement>(null)
   const lastPath = useRef(pathname)
@@ -250,7 +262,7 @@ export function App() {
   }, [pathname])
 
   return (
-    <LearningProvider>
+    <LearningProvider key={account?.id ?? 'guest'}>
       <a className="skip-link" href="#main">Chuyển đến nội dung</a>
       <header className="site-header">
         <div className="site-width header-inner">
@@ -258,6 +270,7 @@ export function App() {
           <nav aria-label="Điều hướng chính" className="flex items-center gap-1 sm:gap-3">
             <NavLink end to="/">Trang chủ</NavLink>
             <NavLink to="/learn">Lộ trình</NavLink>
+            <NavLink to="/account">Tài khoản</NavLink>
           </nav>
         </div>
       </header>
@@ -265,6 +278,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/learn" element={<LearningPathScreen />} />
+          <Route path="/account" element={<AccountScreen />} />
           <Route path="/learn/hangeul/:slug" element={<Lesson />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
