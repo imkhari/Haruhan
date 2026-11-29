@@ -12,6 +12,8 @@
 - **Mobile Web (`< 1024 px`):** Header sticky gọn (56 px) có nút mở Drawer trượt trái, logo `Haru` và nút `Cài đặt`. Drawer dùng thẻ `<dialog>` mở bằng `showModal()` nên tự động cô lập nền (`inert`), quản lý focus và đóng bằng phím `Esc` hoặc click nền.
 - **Mobile Expo (iOS/Android):** Dùng Expo Router `Stack` tôn trọng safe-area và nút Back hệ thống Android; nút menu trên header mở điều hướng cuộn được, có nhóm con Từ vựng và Ngữ pháp. Trang chủ có bộ chuyển `Theo lộ trình` / `Theo chủ đề`, thẻ tiến độ và đường dẫn nhanh.
 
+- Khối giấy kẻ ô trên Web cao tối thiểu gần bằng viewport khi nội dung ngắn; chân trang nằm phía dưới và xuất hiện khi cuộn. Khi nội dung dài, khối tự mở rộng theo nội dung.
+
 ## Ngữ pháp theo giáo trình
 
 Web và Expo dùng cùng catalog để tìm cấu trúc tiếng Hàn, giải thích và ví dụ tiếng Việt; người học chọn giáo trình → bài → mẫu ngữ pháp. Những quyển chưa có dữ liệu ghi `Sắp ra mắt`. Chi tiết mẫu hiển thị cấu trúc, cách dùng và ví dụ hiện có; không suy diễn tiến độ ngữ pháp từ tiến độ từ vựng. Bài tập và sổ tay ngữ pháp chưa được triển khai.

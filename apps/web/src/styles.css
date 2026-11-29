@@ -89,7 +89,9 @@ body {
 }
 
 .content-block {
+  flex: 0 0 auto;
   min-width: 0;
+  min-height: calc(100dvh - 4.25rem);
   margin: .75rem .75rem 0;
   border: 1px solid var(--control-line);
   border-radius: 1.25rem;
@@ -1437,7 +1439,7 @@ dialog::backdrop {
     overscroll-behavior: contain;
   }
 
-  .content-block { margin: 1rem 1rem 0; border-radius: 1.5rem; }
+  .content-block { min-height: calc(100dvh - 2rem); margin: 1rem 1rem 0; border-radius: 1.5rem; }
   .site-footer { margin: 1rem; border-radius: 1.5rem; }
 
   .desktop-sidebar {
