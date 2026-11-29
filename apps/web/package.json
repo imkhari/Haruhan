@@ -11,6 +11,7 @@
   "dependencies": {
     "@fontsource-variable/noto-sans": "5.3.0",
     "@fontsource-variable/noto-sans-kr": "5.3.1",
+    "@haru/api-client": "workspace:*",
     "@haru/content": "workspace:*",
     "@haru/learning": "workspace:*",
     "react": "19.3.0",

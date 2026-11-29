@@ -4,6 +4,18 @@ export { createGetLearningPreferences, createUpdateLearningPreferences } from '.
 export type { PreferencesRepository } from './application/preferences'
 export { createGetLearningPath, createSubmitLessonQuiz } from './application/progress'
 export type { ProgressRepository, SaveCompletionResult, SubmitQuizResult } from './application/progress'
+export { createGetReviewQueue, createSubmitReviewAnswer } from './application/review'
+export type { ReviewRepository } from './application/review'
+export {
+  createCompleteTextbookUnit,
+  createGetTextbookOverview,
+  createGetTextbookUnitDetail,
+  createQueueUnitForReview,
+  createSaveUnitVocabState,
+} from './application/textbook'
+export type { TextbookRepository, TextbookUnitDetailResult } from './application/textbook'
+export { createGetVocabProgress, createMarkVocabLearned } from './application/vocab'
+export type { VocabRepository } from './application/vocab'
 export { computeLearningPath, evaluateLessonQuiz } from './domain/practice'
 export type {
   LearningPath,
@@ -26,7 +38,54 @@ export type {
   LearningPreferencesInput,
   TextScale,
 } from './domain/preferences'
-export { findFollowingLesson, getAlphabetGroups, groupHangeulItems, withPlayableQuiz } from './domain/hangeul'
+export { buildReviewQueue, computeNextReviewSchedule, isReviewDue } from './domain/review'
+export type {
+  ReviewItemType,
+  ReviewQuestion,
+  ReviewQuestionOption,
+  ReviewQueue,
+  ReviewRecord,
+} from './domain/review'
+export {
+  buildUnitFlashcardDeck,
+  buildUnitListeningQuiz,
+  buildUnitVocabQuiz,
+  computeTextbookVolumeSummary,
+  evaluateTypedKoreanAnswer,
+  normalizeKoreanAnswer,
+} from './domain/textbook'
+export type {
+  FlashcardDirection,
+  TextbookGrammarExample,
+  TextbookGrammarPoint,
+  TextbookLevelLabel,
+  TextbookUnit,
+  TextbookUnitQuestion,
+  TextbookUnitSummary,
+  TextbookVocabEntry,
+  TextbookVocabStateEntry,
+  TextbookVocabStatus,
+  TextbookVolume,
+  TextbookVolumeSummary,
+  UnitProgressEntry,
+} from './domain/textbook'
+export { computeVocabProgress } from './domain/vocab'
+export type {
+  VocabItem,
+  VocabItemWithProgress,
+  VocabPartOfSpeech,
+  VocabProgressEntry,
+  VocabProgressSummary,
+  VocabTopic,
+  VocabTopicProgress,
+} from './domain/vocab'
+export {
+  LEGACY_HANGEUL_GROUP,
+  findFollowingLesson,
+  getAlphabetGroups,
+  groupHangeulItems,
+  withPlayableQuiz,
+} from './domain/hangeul'
 export type {
   AudioCredit,
   HangeulCharacter,

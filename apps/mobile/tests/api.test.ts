@@ -3,6 +3,8 @@ import {
   ApiRequestError,
   createHttpPreferencesRepository,
   createHttpProgressRepository,
+  createHttpReviewRepository,
+  createHttpVocabRepository,
   createMobileApiClient,
   resolveMobileApiBaseUrl,
 } from '../src/api'
@@ -14,18 +16,30 @@ describe('Mobile HTTP adapter for PostgreSQL backend', () => {
     expect(resolveMobileApiBaseUrl('android', 'http://192.168.1.50:3001/')).toBe('http://192.168.1.50:3001')
   })
 
-  it('persists lesson completion and reads preferences via HTTP API with bearer auth', async () => {
+  it('persists lesson, vocab, review, and preference requests via HTTP API with bearer auth', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const headers = new Headers(init?.headers)
       expect(headers.get('Authorization')).toBe('Bearer mob_tok')
 
-      if (String(input).includes('/complete')) {
+      const url = String(input)
+      if (url.includes('/complete')) {
         return new Response(
           JSON.stringify({
             completion: { lessonId: 'hangeul-basic-vowels', completedAt: '2026-11-29T02:00:00.000Z' },
           }),
           { status: 200 },
         )
+      }
+      if (url.includes('/vocab/') && url.endsWith('/learn')) {
+        return new Response(
+          JSON.stringify({
+            item: { vocabId: 'annyeonghaseyo', topicId: 'greetings', learnedAt: '2026-11-29T02:00:00.000Z' },
+          }),
+          { status: 200 },
+        )
+      }
+      if (url.endsWith('/review/records')) {
+        return new Response(JSON.stringify({ records: [] }), { status: 200 })
       }
       return new Response(
         JSON.stringify({
@@ -43,11 +57,19 @@ describe('Mobile HTTP adapter for PostgreSQL backend', () => {
 
     const progressRepo = createHttpProgressRepository(client)
     const prefsRepo = createHttpPreferencesRepository(client)
+    const vocabRepo = createHttpVocabRepository(client)
+    const reviewRepo = createHttpReviewRepository(client)
 
     expect(await progressRepo.markCompleted('hangeul-basic-vowels')).toEqual({
       lessonId: 'hangeul-basic-vowels',
       completedAt: '2026-11-29T02:00:00.000Z',
     })
+    expect(await vocabRepo.markLearned('annyeonghaseyo')).toEqual({
+      vocabId: 'annyeonghaseyo',
+      topicId: 'greetings',
+      learnedAt: '2026-11-29T02:00:00.000Z',
+    })
+    expect(await reviewRepo.listRecords()).toEqual([])
     expect(await prefsRepo.getPreferences()).toEqual({
       showRomanization: true,
       audioSpeed: 0.8,

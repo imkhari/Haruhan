@@ -34,7 +34,7 @@ export function StudySummary({ page }: { page: 'home' | 'path' }) {
 
         {state.status === 'error' && (
           <div className="study-summary-message">
-            <p className="study-summary-error" role="alert">Chưa tải được tiến độ.</p>
+            <p className="study-summary-error" role="alert">⚠ {state.errorMessage}</p>
             <button type="button" className="button button-secondary button-compact" onClick={() => { void refresh() }}>
               Thử lại
             </button>

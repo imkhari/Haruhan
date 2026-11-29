@@ -40,9 +40,9 @@ describe('Learning preferences domain and use cases', () => {
     const getPreferences = createGetLearningPreferences(repo)
     const updatePreferences = createUpdateLearningPreferences(repo)
 
-    expect(await getPreferences()).toEqual(DEFAULT_LEARNING_PREFERENCES)
+    expect(await getPreferences.execute()).toEqual(DEFAULT_LEARNING_PREFERENCES)
 
-    const updated = await updatePreferences({
+    const updated = await updatePreferences.execute({
       showRomanization: false,
       audioSpeed: 0.8,
       textScale: 'large',

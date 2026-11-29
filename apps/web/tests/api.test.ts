@@ -3,12 +3,14 @@ import {
   ApiRequestError,
   createHttpPreferencesRepository,
   createHttpProgressRepository,
+  createHttpReviewRepository,
+  createHttpVocabRepository,
   createWebApiClient,
   resolveWebApiBaseUrl,
 } from '../src/api'
 
 describe('Web HTTP adapter for PostgreSQL backend', () => {
-  it('resolves base URL cleanly and attaches bearer tokens to progress and preference calls', async () => {
+  it('resolves base URL cleanly and attaches bearer tokens to progress, prefs, vocab, and review calls', async () => {
     expect(resolveWebApiBaseUrl(undefined)).toBe('/api')
     expect(resolveWebApiBaseUrl('http://127.0.0.1:3001/')).toBe('http://127.0.0.1:3001')
 
@@ -21,20 +23,43 @@ describe('Web HTTP adapter for PostgreSQL backend', () => {
         method: init?.method ?? 'GET',
       })
 
-      if (String(input).endsWith('/progress')) {
+      const pathname = new URL(String(input)).pathname
+      if (pathname === '/progress') {
         return new Response(
           JSON.stringify({
             completions: [{ lessonId: 'hangeul-basic-vowels', completedAt: '2026-11-29T01:00:00.000Z' }],
           }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } },
+          { status: 200 },
         )
       }
-      if (String(input).endsWith('/preferences')) {
+      if (pathname === '/preferences') {
         return new Response(
           JSON.stringify({
             preferences: { showRomanization: false, audioSpeed: 1.25, textScale: 'large' },
           }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } },
+          { status: 200 },
+        )
+      }
+      if (pathname === '/vocab/progress') {
+        return new Response(
+          JSON.stringify({
+            learned: [{ vocabId: 'annyeonghaseyo', topicId: 'greetings', learnedAt: '2026-11-29T01:00:00.000Z' }],
+          }),
+          { status: 200 },
+        )
+      }
+      if (pathname === '/review/submit') {
+        return new Response(
+          JSON.stringify({
+            record: {
+              itemType: 'vocab',
+              itemId: 'annyeonghaseyo',
+              correctStreak: 1,
+              lastReviewedAt: '2026-11-29T02:00:00.000Z',
+              nextReviewAt: '2026-11-30T02:00:00.000Z',
+            },
+          }),
+          { status: 200 },
         )
       }
       return new Response(JSON.stringify({ error: 'NOT_FOUND' }), { status: 404 })
@@ -48,22 +73,35 @@ describe('Web HTTP adapter for PostgreSQL backend', () => {
 
     const progressRepo = createHttpProgressRepository(client)
     const prefsRepo = createHttpPreferencesRepository(client)
+    const vocabRepo = createHttpVocabRepository(client)
+    const reviewRepo = createHttpReviewRepository(client)
 
-    const completions = await progressRepo.listCompleted()
-    expect(completions).toEqual([
+    expect(await progressRepo.listCompleted()).toEqual([
       { lessonId: 'hangeul-basic-vowels', completedAt: '2026-11-29T01:00:00.000Z' },
     ])
-
-    const prefs = await prefsRepo.savePreferences({
-      showRomanization: false,
-      audioSpeed: 1.25,
-      textScale: 'large',
-    })
-    expect(prefs).toEqual({ showRomanization: false, audioSpeed: 1.25, textScale: 'large' })
+    expect(
+      await prefsRepo.savePreferences({
+        showRomanization: false,
+        audioSpeed: 1.25,
+        textScale: 'large',
+      }),
+    ).toEqual({ showRomanization: false, audioSpeed: 1.25, textScale: 'large' })
+    expect(await vocabRepo.listLearned()).toEqual([
+      { vocabId: 'annyeonghaseyo', topicId: 'greetings', learnedAt: '2026-11-29T01:00:00.000Z' },
+    ])
+    expect(
+      await reviewRepo.submitReview({
+        itemType: 'vocab',
+        itemId: 'annyeonghaseyo',
+        isCorrect: true,
+      }),
+    ).toMatchObject({ itemId: 'annyeonghaseyo', correctStreak: 1 })
 
     expect(calls).toEqual([
       { url: 'http://127.0.0.1:3001/progress', authorization: 'Bearer tok_web_123', method: 'GET' },
       { url: 'http://127.0.0.1:3001/preferences', authorization: 'Bearer tok_web_123', method: 'PUT' },
+      { url: 'http://127.0.0.1:3001/vocab/progress', authorization: 'Bearer tok_web_123', method: 'GET' },
+      { url: 'http://127.0.0.1:3001/review/submit', authorization: 'Bearer tok_web_123', method: 'POST' },
     ])
   })
 

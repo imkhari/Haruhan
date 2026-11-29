@@ -52,7 +52,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
 
     setState((prev) => ({ status: 'loading', preferences: prev.preferences }))
     try {
-      const loaded = await getPreferencesUseCase()
+      const loaded = await getPreferencesUseCase.execute()
       setState({ status: 'ready', preferences: loaded })
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) {
@@ -86,7 +86,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       setSaveStatus('saving')
       setSaveError(null)
       try {
-        const updated = await updatePreferencesUseCase(input)
+        const updated = await updatePreferencesUseCase.execute(input)
         setState({ status: 'ready', preferences: updated })
         setSaveStatus('saved')
         return true

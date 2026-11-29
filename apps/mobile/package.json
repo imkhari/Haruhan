@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@expo/ui": "~58.0.30",
+    "@haru/api-client": "workspace:*",
     "@haru/content": "workspace:*",
     "@haru/learning": "workspace:*",
     "expo": "~58.1.0",

@@ -113,8 +113,8 @@ export function LearningProvider({ children }: { children: ReactNode }) {
   const retrySaveQuiz = useCallback(
     async (lessonId: string): Promise<SaveCompletionResult> => {
       const requestUserId = activeUserRef.current
-      try {
-        const completion = await repository.markCompleted(lessonId)
+      const outcome = await submitLessonQuiz.retrySave(lessonId)
+      if (outcome.ok) {
         try {
           const path = await getLearningPath.execute()
           if (activeUserRef.current === requestUserId) {
@@ -123,21 +123,10 @@ export function LearningProvider({ children }: { children: ReactNode }) {
         } catch {
           // Non-fatal
         }
-        return { ok: true, completion }
-      } catch (error) {
-        if (error instanceof ApiRequestError && error.status === 401) {
-          handleUnauthorized()
-        }
-        return {
-          ok: false,
-          errorMessage:
-            error instanceof Error
-              ? error.message
-              : 'Chưa lưu được tiến độ vào PostgreSQL. Bạn có thể thử lại.',
-        }
       }
+      return outcome
     },
-    [repository, getLearningPath, handleUnauthorized],
+    [submitLessonQuiz, getLearningPath],
   )
 
   const value = useMemo<LearningContextValue>(
