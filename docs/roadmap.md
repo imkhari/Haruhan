@@ -16,6 +16,8 @@ Từ ngày 2026-11-29, Haru dừng hoàn toàn chuỗi P04/P05 cũ (Supabase, In
 
 **Quyển 1:** 15 bài có nội dung theo thứ tự và chủ đề giáo trình người dùng cung cấp. Các trang từ vựng, ngữ pháp cơ bản đã được đối chiếu để mở rộng catalog; ví dụ được biên soạn cho Haru. Các phần nghe, nói, đọc, viết và văn hóa của sách chưa được số hóa đầy đủ. Theo quyết định của người dùng, dùng Yuna và không thêm bước duyệt nội dung riêng; quyền phân phối audio vẫn cần được xác minh trước phát hành công khai.
 
+**Quyển 2:** Đã đối chiếu đầy đủ 15 bài trong sách (`기본 어휘`, `새 단어` cuối bài và `기본 문법`): 756 mục từ có ví dụ ngữ cảnh + audio Yuna và 47 mẫu ngữ pháp kèm giải thích chi tiết và nhiều ví dụ theo sách. Các phần nghe, nói, đọc, viết, phát âm và văn hóa của sách chưa được số hóa đầy đủ.
+
 **Điều hướng và Ngữ pháp:** Web có sidebar cuộn độc lập; Web và Expo có menu nhóm, tìm kiếm và luồng chọn giáo trình → bài → mẫu ngữ pháp từ catalog. Các mục chưa có chức năng được đánh dấu `Sắp ra mắt`; chưa có sổ tay, tiến độ hoặc bài tập riêng cho mẫu ngữ pháp.
 
 ## Bảng quyết định mở và giả định
