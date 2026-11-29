@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @haru/content generate && vite",
-    "build": "pnpm --filter @haru/content generate && tsc --noEmit && vite build",
+    "build": "pnpm --filter @haru/content generate && tsc --noEmit && vite build && node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/prepare-static-routes.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

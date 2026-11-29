@@ -7,7 +7,7 @@
 | P02 | Catalog dùng chung, màn học Hangeul và phát âm trên hai app | Đã triển khai, bài đầu chờ duyệt | [P02 Hangeul](../.github/prompts/haru-02-hangeul.prompt.md) |
 | P03 | Quiz, lưu tiến độ khách và nghiệm thu MVP trên web/iOS/Android | Đã triển khai với bản xem trước; còn kiểm tra iOS Simulator, VoiceOver/TalkBack và thiết bị thật | [P03 Luyện tập](../.github/prompts/haru-03-practice.prompt.md) |
 | P04 | Supabase Auth và đồng bộ tiến độ giữa web/mobile | Đã triển khai local; còn nghiệm thu Google và iOS | [P04 Đồng bộ](../.github/prompts/haru-04-sync.prompt.md) |
-| P05 | Preview web, build thử nghiệm iOS/Android và kiểm tra thiết bị thật | Chưa triển khai | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
+| P05 | Preview web, build thử nghiệm iOS/Android và kiểm tra thiết bị thật | Preview riêng tư và cấu hình build đã có. Chờ staging, ký iOS và kiểm thử máy thật. | [P05 Phát hành](../.github/prompts/haru-05-release.prompt.md) |
 
 ## Kết quả P00
 
@@ -46,6 +46,12 @@
 - Đã kiểm tra OTP trên web với hai tài khoản, xác nhận hoặc hủy nhập, tải lại và đăng xuất. Android emulator đăng nhập cùng tài khoản, hiển thị tiến độ đã nhập từ web và khôi phục phiên sau khi mở lại app. Test Supabase local xác minh từ chối khách, cô lập tài khoản, nhập lại, giữ thời điểm sớm nhất và rollback payload lỗi.
 - Lint, typecheck, 19 unit test, 12 Playwright, build web, kiểm tra dependency Expo và bundle iOS/Android đều đạt. Google đã kiểm tra tạo URL PKCE S256 và hai đường dẫn callback. Luồng Google đầy đủ cần staging có Google provider được cấu hình. Chưa chạy iOS Simulator hoặc migration cloud.
 - [Cấu hình local/staging, migration và cách khôi phục](account-sync.md). Tiếp tục [P05](../.github/prompts/haru-05-release.prompt.md) cho nghiệm thu và phát hành.
+
+## Kết quả P05
+
+- **Web:** [preview HTTPS riêng tư](https://haruhan-p05-preview.caringoffer4096.chatgpt.site) đã triển khai trên Sites. Cổng đăng nhập đã xác minh. Kiểm tra nội dung sau đăng nhập còn chờ quyền truy cập. Chromium và WebKit đã mở, tải lại route trực tiếp và thử trang lỗi trên artifact phục vụ tĩnh ở local. Catalog hiện chưa có bài published.
+- **Kiểm tra tự động:** lint, typecheck, 19 unit test, 12 Playwright, Expo dependency check, build web và bundle iOS/Android đều đạt.
+- **Phát hành:** [quy trình P05](release.md) có cấu hình build nội bộ, điều kiện staging, cách nghiệm thu và rollback. Các việc cần điều kiện bên ngoài và thứ tự thực hiện nằm trong [bảng ưu tiên](next-priorities.md).
 
 ## Quyết định cần xác nhận theo thời điểm
 

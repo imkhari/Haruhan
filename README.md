@@ -72,3 +72,7 @@ pnpm build:mobile
 ```
 
 `pnpm build:mobile` kiểm tra Metro có thể xuất bundle cho iOS và Android. Mở app trên simulator hoặc thiết bị để nghiệm thu hành vi native.
+
+## Phát hành
+
+Xem [quy trình P05](docs/release.md) để dựng preview web, tạo build nội bộ và khôi phục khi có lỗi. [Bảng việc tiếp theo theo mức ưu tiên](docs/next-priorities.md) ghi các điều kiện còn thiếu.

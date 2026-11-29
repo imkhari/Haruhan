@@ -7,7 +7,8 @@
     "start": "pnpm --filter @haru/content generate && expo start",
     "ios": "pnpm --filter @haru/content generate && expo start --ios",
     "android": "pnpm --filter @haru/content generate && expo start --android",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eas-build-post-install": "pnpm --filter @haru/content generate"
   },
   "dependencies": {
     "@expo/ui": "~58.0.30",
