@@ -278,7 +278,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         onClose={() => {
           setDrawerOpen(false)
           if (!settingsOpen) {
-            window.requestAnimationFrame(() => menuButtonRef.current?.focus())
+            window.requestAnimationFrame(() => {
+              const active = document.activeElement
+              if (active === document.body || active === menuButtonRef.current || drawerRef.current?.contains(active)) {
+                menuButtonRef.current?.focus()
+              }
+            })
           }
         }}
         onClick={(event) => {
