@@ -205,8 +205,8 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await expect.poll(() => page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.playbackRate)).toBe(1.25)
   })
 
-  test('passes WCAG 2.2 AA and responsive drawer/layout checks across 360px, 768px, and 1440px', async ({ page }) => {
-    for (const vp of VIEWPORTS) {
+  for (const vp of VIEWPORTS) {
+    test(`passes WCAG 2.2 AA and responsive drawer/layout checks at ${vp.name}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height })
 
       await page.goto('/')
@@ -297,6 +297,6 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
         await page.keyboard.press('Escape')
         await expect(page.locator('dialog.settings-dialog')).toBeHidden()
       }
-    }
-  })
+    })
+  }
 })

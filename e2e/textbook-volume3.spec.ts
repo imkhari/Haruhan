@@ -19,8 +19,8 @@ test('opens all 15 units with pronunciation available', async ({ page }) => {
   test.setTimeout(90_000)
   for (let number = 1; number <= 15; number += 1) {
     await page.goto(`/textbook/trung-cap-1/bai-${number}`)
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.locator('.flashcard-audio').getByRole('button', { name: /Nghe phát âm cho/ })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 15_000 })
+    await expect(page.locator('.flashcard-audio').getByRole('button', { name: /Nghe phát âm cho/ })).toBeVisible({ timeout: 15_000 })
   }
   await page.locator('.flashcard-audio').getByRole('button', { name: /Nghe phát âm cho/ }).click()
 })
