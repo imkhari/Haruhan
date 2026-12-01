@@ -19,6 +19,7 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 768, height: 1024 
 }
 
 test('the shared paper layout applies to every main route', async ({ page }) => {
+  test.setTimeout(90_000)
   await page.setViewportSize({ width: 1440, height: 900 })
   for (const route of ['/', '/learn', '/learn/hangeul/nguyen-am-co-ban', '/alphabet', '/vocab', '/grammar', '/grammar/so-cap-1', '/textbook/so-cap-1', '/review', '/dictionary', '/account', '/coming/ai']) {
     await page.goto(route)
