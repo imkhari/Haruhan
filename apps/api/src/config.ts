@@ -39,14 +39,33 @@ export function loadApiConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
   }
 
   const rawPort = env.PORT?.trim() || '3001'
-  const port = Number.parseInt(rawPort, 10)
-  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+  const port = Number(rawPort)
+  if (!/^\d+$/.test(rawPort) || !Number.isInteger(port) || port < 0 || port > 65535) {
     throw new Error(`Invalid PORT value: ${rawPort}`)
   }
 
   const corsOrigins = env.CORS_ORIGINS
     ? env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)
     : [...DEFAULT_CORS_ORIGINS]
+
+  if (env.NODE_ENV === 'production') {
+    if (authSecret.length < 32 || authSecret.startsWith('replace-with-')) {
+      throw new Error('Production AUTH_SECRET must be a random secret of at least 32 characters.')
+    }
+    if (!env.CORS_ORIGINS?.trim() || corsOrigins.length === 0) {
+      throw new Error('Production requires explicit CORS_ORIGINS.')
+    }
+  }
+  for (const origin of corsOrigins) {
+    let parsed: URL
+    try { parsed = new URL(origin) } catch { throw new Error('Invalid CORS_ORIGINS: expected origins such as https://app.example.com.') }
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.origin !== origin) {
+      throw new Error('Invalid CORS_ORIGINS: use origins without paths or credentials.')
+    }
+    if (env.NODE_ENV === 'production' && parsed.protocol !== 'https:') {
+      throw new Error('Production CORS_ORIGINS must use HTTPS.')
+    }
+  }
 
   return {
     databaseUrl,

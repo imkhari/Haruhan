@@ -361,6 +361,8 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     return rawToken
   }
 
+  app.get('/live', async () => ({ status: 'ok' }))
+
   app.get('/health', async (_request, reply) => {
     try {
       await pool.query('SELECT 1')

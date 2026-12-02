@@ -37,3 +37,7 @@ Từ ngày 2026-11-29, Haru dừng hoàn toàn chuỗi P04/P05 cũ (Supabase, In
 | Domain, port/adapter, ranh giới Clean Architecture | `.github/skills/haru-clean-feature/SKILL.md` |
 | Nội dung Hangeul, fixture preview/published và audio | `.github/skills/haru-hangeul-content/SKILL.md` |
 | Web responsive, Playwright và WCAG 2.2 AA | `.github/skills/haru-responsive-qa/SKILL.md` |
+
+## Chuẩn bị staging 0 đồng (2026-12-02)
+
+Người dùng yêu cầu không phát sinh chi phí, đã có Cloudflare Free; email hỗ trợ là `letuankhai.hk@gmail.com`. Đang chuẩn bị cấu hình Web static tại Cloudflare; API Fastify/PostgreSQL giữ kiến trúc hiện tại. Người dùng đã chọn Render Free + Neon Free (2026-12-03); đã tạo branch Neon staging riêng và áp dụng schema 001–003, đang triển khai API/Web. Chưa xác minh staging online. Production kiểm tra origin HTTPS, secret và port; `/live` kiểm tra tiến trình, `/health` kiểm tra PostgreSQL. Theo dõi phần còn lại tại [staging](staging.md). Quên mật khẩu, xóa tài khoản, kiểm thử phát hành và vận hành vẫn chưa hoàn thành.

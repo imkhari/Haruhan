@@ -106,3 +106,7 @@ Vitest và Playwright dùng PostgreSQL cho các kịch bản tích hợp. Bộ t
 - [Hướng dẫn làm việc với Haru](AGENTS.md) trình bày các quy ước trong repo.
 - [Đặc tả sản phẩm](docs/product.md) và [UI/UX](docs/ux.md) mô tả luồng học và tiêu chí giao diện.
 - [Hợp đồng nội dung](docs/content.md) ghi cách biên soạn, kiểm tra schema, ghi công audio và duyệt bài.
+
+## Chuẩn bị staging
+
+Hướng dẫn và trạng thái triển khai với ngân sách 0 đồng: [docs/staging.md](docs/staging.md). Cấu hình này đang được chuẩn bị; chưa có bản staging công khai hoàn chỉnh.

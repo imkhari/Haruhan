@@ -1,0 +1,23 @@
+# Review in the dashboard before applying: Free only, no payment method.
+services:
+  - type: web
+    name: haru-staging-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: dev
+    autoDeployTrigger: 'off'
+    buildCommand: corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm --filter @haru/api build
+    startCommand: corepack pnpm --filter @haru/api start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.23.3
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://haru-staging-web.letuankhai-hk.workers.dev

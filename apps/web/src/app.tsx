@@ -15,6 +15,7 @@ import { SessionProvider, useSession } from './session-context'
 import { TextbookUnitPage } from './textbook-unit'
 import { TextbookVolumePage } from './textbook-volume'
 import { VocabPage } from './vocab'
+import { SupportPage } from './support'
 
 function LessonRoute() {
   const { slug } = useParams()
@@ -85,6 +86,7 @@ function ScopedLearningApp() {
               )}
             />
             <Route path="/account" element={<AccountScreen />} />
+            <Route path="/support" element={<SupportPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AppShell>
