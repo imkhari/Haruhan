@@ -109,4 +109,4 @@ Vitest và Playwright dùng PostgreSQL cho các kịch bản tích hợp. Bộ t
 
 ## Chuẩn bị staging
 
-Hướng dẫn và trạng thái triển khai với ngân sách 0 đồng: [docs/staging.md](docs/staging.md). Cấu hình này đang được chuẩn bị; chưa có bản staging công khai hoàn chỉnh.
+Hướng dẫn và trạng thái triển khai với ngân sách 0 đồng: [docs/staging.md](docs/staging.md). Đã có [Web staging](https://haru-staging-web.letuankhai-hk.workers.dev) nối API Render và PostgreSQL Neon Free. Render có cold start; các gate release còn lại được ghi trong tài liệu staging.

@@ -1,18 +1,26 @@
 # Staging với ngân sách 0 đồng
 
-Trạng thái: người dùng đã cho phép triển khai Cloudflare Free + Render Free + Neon Free; đã đăng nhập Render/Neon và tạo branch Neon `haru-staging` (schema-only, Free). Đã áp dụng schema tương đương migration 001–003 trong một transaction qua SQL Editor của branch staging và ghi nhận vào schema_migrations. API chưa deploy; cấu hình Render Free đã chuẩn bị. Không thêm thẻ thanh toán, nâng cấp gói hoặc bật tự động tính phí. Nếu dịch vụ yêu cầu trả phí hoặc không xác minh được cơ chế ngăn phí, dừng tại bước đó.
+Trạng thái đã xác minh ngày 2026-12-03: Web Cloudflare Free, API Render Free và PostgreSQL Neon Free đã chạy online. Không thêm thẻ, nâng cấp gói hoặc bật tính phí vượt hạn mức.
+
+- Web: https://haru-staging-web.letuankhai-hk.workers.dev
+- API: https://haru-staging-api.onrender.com (`/health`, `/live`)
+- Mã triển khai: `e846d06` trên nhánh `dev`; Cloudflare version `15ae48af-d277-4ddd-a10e-2013d8ee58cf`.
+- Database: project Haru, branch `haru-staging` riêng (schema-only lúc tạo), PostgreSQL 18, database `neondb`. Đã áp dụng schema tương đương migration 001–003 trong một transaction qua SQL Editor và ghi nhận vào `schema_migrations`; không nhập dữ liệu local.
+- Render: service `haru-staging-api`, Node 22.23.3, Free, không có thẻ; auto-deploy Off. DATABASE_URL và AUTH_SECRET chỉ đặt trong environment server.
+
+Nếu dịch vụ yêu cầu trả phí, dừng tại bước đó. Khi hết quota, chấp nhận tạm ngừng dịch vụ; không tự nâng cấp.
 
 ## Web Cloudflare Free
 
-Build từ thư mục gốc với `VITE_API_URL=https://<api-staging>` rồi `pnpm build`. Giá trị này công khai và chỉ chứa URL API, không chứa khóa. Static hosting không có Vite proxy `/api`; phải chỉ định URL API hoạt động thật. Cấu hình Worker chỉ phục vụ tài nguyên tĩnh ở `deploy/wrangler.web.jsonc`, hỗ trợ deep link. Chưa thêm lệnh tự động deploy hoặc dependency Wrangler trước khi chốt môi trường Cloudflare. Dùng subdomain miễn phí workers.dev; không mua domain.
+Build từ thư mục gốc với `VITE_API_URL=https://haru-staging-api.onrender.com pnpm build`. Giá trị này công khai và chỉ chứa URL API, không chứa khóa. Static hosting không có Vite proxy `/api`; phải chỉ định URL API hoạt động thật. Cấu hình Worker chỉ phục vụ tài nguyên tĩnh ở `deploy/wrangler.web.jsonc`, hỗ trợ deep link. Deploy thủ công bằng `pnpm dlx wrangler@4.170.0 deploy --config deploy/wrangler.web.jsonc`; không tự deploy khi push. Wrangler đăng nhập OAuth với phạm vi account:read, user:read, workers_scripts:write và offline_access đã được người dùng xác nhận, không có billing:write. Dashboard upload chỉ nhận 1.000 file nên phải dùng CLI cho 2.336 asset (22,8 MiB). Dùng subdomain miễn phí workers.dev; không mua domain.
 
 Sau build chạy `node scripts/check-cloudflare-web.mjs` để kiểm tra giới hạn 20.000 file và 25 MiB mỗi file của Cloudflare Free. Lệnh này chỉ kiểm tra, không deploy. Không bật Workers Paid, R2, dịch vụ có thanh toán theo mức dùng hoặc overage. Khi đạt giới hạn, chấp nhận dịch vụ ngừng phục vụ thay vì tự nâng cấp.
 
 ## API và PostgreSQL
 
-Giữ Fastify + PostgreSQL theo ADR 0002. API chưa chuyển sang Workers. Backend có thể chạy local trong khi chuẩn bị; local không phải staging online. Chỉ chọn backend/database Free sau khi xác minh tài khoản không thể phát sinh phí vượt hạn mức. Render Free có cold start, giới hạn giờ và điều kiện băng thông; database Render Free hết hạn nên không dùng làm kho dữ liệu lâu dài. Neon project Haru đang Free; branch staging riêng `haru-staging` đã tạo. Xem ADR 0003.
+Giữ Fastify + PostgreSQL theo ADR 0002. API vẫn chạy Fastify trên Render, kết nối Neon bằng TLS. Hai dịch vụ đã được xác minh gói Free trước khi tạo tài nguyên. Render Free có cold start, giới hạn giờ và điều kiện băng thông; database Render Free hết hạn nên không dùng làm kho dữ liệu lâu dài. Neon project Haru đang Free; branch staging riêng `haru-staging` đã tạo. Xem ADR 0003.
 
-Biến API: `NODE_ENV=production`, `DATABASE_URL`, `AUTH_SECRET` ngẫu nhiên tối thiểu 32 ký tự, `CORS_ORIGINS=https://<web-staging>`, `PORT` do host cung cấp. Không commit giá trị thật. Production từ chối origin HTTP, wildcard, đường dẫn và secret mẫu.
+Biến API: `NODE_ENV=production`, `DATABASE_URL`, `AUTH_SECRET` ngẫu nhiên tối thiểu 32 ký tự, `CORS_ORIGINS=https://haru-staging-web.letuankhai-hk.workers.dev`, `PORT` do host cung cấp. Không commit giá trị thật. Production từ chối origin HTTP, wildcard, đường dẫn và secret mẫu.
 
 Chạy `pnpm db:migrate` một lần ở bước release trước khi khởi động instance; migration có advisory lock và transaction từng file. API không tự migration khi khởi động. Lệnh chạy hiện tại: `pnpm --filter @haru/api start` (tsx và các workspace packages phải hiện diện trong image/runtime). Không dùng riêng thư mục `dist` như artifact chạy độc lập khi chưa đóng gói các import và tài nguyên catalog.
 
@@ -29,3 +37,12 @@ Cấu hình API tại `deploy/render.staging.yaml`. Trong dashboard nhập đún
 Neon project `Haru` dùng Free, PostgreSQL 18, branch riêng `haru-staging`, database `neondb`; không nhập dữ liệu người dùng local. Chỉ sử dụng connection string có TLS, đặt bằng secret phía server; không commit.
 
 Rollback API chọn deployment trước trong Render; rollback Web chọn version trước trong Cloudflare. Không tự rollback schema phá hủy dữ liệu; sao lưu trước migration và khôi phục vào database khác để xác minh trước khi đổi kết nối.
+
+## Bằng chứng kiểm tra
+
+- Local: lint, typecheck, 58/58 Vitest (có PostgreSQL), build API và build Web đạt. Máy local Node 24.22.3 có cảnh báo engine; Render dùng Node 22.23.3 theo repo. Test support Playwright đạt trên Chromium và WebKit. Chưa chạy lại toàn bộ E2E/Expo trong lượt deploy này.
+- API online: health/live, origin CORS, tạo hai phiên khách thử nghiệm, lưu/đọc lại tiến độ và cài đặt, cô lập dữ liệu giữa các phiên, đăng xuất đạt. Token thử nghiệm không ghi vào repo/log.
+- Web online: tạo guest, mở bài Nguyên âm cơ bản, thử nút audio, quiz sai → retry → 3/3 → lưu hoàn thành; reload deep link vẫn nhận hoàn thành. Lộ trình hiển thị 1/7 (14%) và bài kế tiếp. Ẩn phiên âm + tốc độ 0.8x được giữ qua reload. Có dữ liệu khách thử nghiệm trên staging.
+- Audio đã đóng gói và nút phát hoạt động không hiện lỗi trong lượt thử; chưa thay thế kiểm tra nghe trên từng thiết bị hoặc toàn bộ catalog.
+
+Bước tiếp theo: hoàn thiện các gate release trong phần Email và release, kiểm tra đầy đủ theo `docs/quality.md`, rồi mới đánh giá phát hành chính thức. Staging này độc lập với API/database local và có cold start Render khoảng 50 giây hoặc hơn sau thời gian không dùng.

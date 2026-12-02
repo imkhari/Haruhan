@@ -1,6 +1,6 @@
 # ADR 0003: Staging không phát sinh chi phí
 
-- Trạng thái: Chấp thuận hướng triển khai bởi người dùng, 2026-12-03; chưa có bằng chứng deployment thành công.
+- Trạng thái: Chấp thuận hướng triển khai bởi người dùng, 2026-12-03; đã triển khai và kiểm tra Web/API/database online ngày 2026-12-03; xem docs/staging.md.
 
 ## Quyết định
 
