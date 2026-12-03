@@ -1,4 +1,7 @@
-import { useRef, useState } from 'react'
+import { useStudyTracking } from '../../../src/use-study-tracking'
+import { CheckpointNotice } from '../../../src/checkpoint-notice'
+import { restoreStudyPosition, type StudyDraft } from '@haru/learning'
+import { useEffect, useRef, useState } from 'react'
 import { useLocalSearchParams } from 'expo-router'
 import { Pressable, type ScrollViewInstance, StyleSheet, Text, View } from 'react-native'
 import { findFollowingLesson, type HangeulLesson, type SubmitQuizResult } from '@haru/learning'
@@ -7,14 +10,7 @@ import { findAudio, lessonCatalog } from '../../../src/catalog'
 import { useLearning } from '../../../src/learning-context'
 import { usePreferences } from '../../../src/preferences-context'
 import { Pronunciation } from '../../../src/pronunciation'
-import {
-  ActionButton,
-  colors,
-  MissingLesson,
-  PrimaryLink,
-  Screen,
-  styles,
-} from '../../../src/ui'
+import { ActionButton, MissingLesson, PrimaryLink, Screen, useUi, withInterfaceFont } from '../../../src/ui'
 
 export default function LessonRoute() {
   const { slug } = useLocalSearchParams<{ slug: string }>()
@@ -23,6 +19,21 @@ export default function LessonRoute() {
 }
 
 function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
+  const { colors, styles } = useUi()
+  const lessonStyle = makelessonStyle(colors)
+
+  const [selectedCharacter,setSelectedCharacter]=useState(lesson.characters[0]?.id)
+  const [studySection,setStudySection]=useState<'characters'|'hangeulQuiz'>('characters')
+  const [studyIntent,setStudyIntent]=useState<'studying'|'completed'>('studying')
+  const [restoredQuiz,setRestoredQuiz]=useState(false)
+  const studyDraft:StudyDraft={schemaVersion:1,module:'hangeul',lessonId:lesson.id,mode:studySection,intent:studyIntent,positions:{characters:{itemId:selectedCharacter??lesson.characters[0].id,ordinal:Math.max(0,lesson.characters.findIndex((c)=>c.id===selectedCharacter))},hangeulQuiz:{itemId:lesson.id,ordinal:0}}}
+  const tracking=useStudyTracking('hangeul',lesson.id,studyDraft,(checkpoint)=>{
+    setSelectedCharacter(lesson.characters[restoreStudyPosition(lesson.characters.map((c)=>c.id),checkpoint?.positions.characters).index]?.id)
+    setStudySection(checkpoint?.mode==='hangeulQuiz'?'hangeulQuiz':'characters');setStudyIntent(checkpoint?.intent??'studying');setRestoredQuiz(checkpoint?.mode==='hangeulQuiz')
+  })
+  function recordCharacter(id:string){tracking.touch();setStudyIntent('studying');setStudySection('characters');setSelectedCharacter(id)}
+  function recordQuiz(){tracking.touch();setStudyIntent('studying');setStudySection('hangeulQuiz')}
+  function recordCompleted(){tracking.touch();setStudyIntent('completed')}
   const { state, submitQuiz, retrySaveQuiz } = useLearning()
   const { state: preferencesState } = usePreferences()
   const isLargeText = preferencesState.preferences.textScale === 'large'
@@ -49,6 +60,7 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
 
   function handleSelectOption(questionId: string, optionId: string) {
     if (pendingSave.current || isLocked) return
+    recordQuiz()
     setAnswers((prev) => ({ ...prev, [questionId]: optionId }))
     setMissingIds((prev) => prev.filter((id) => id !== questionId))
   }
@@ -66,6 +78,7 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
       }
       setMissingIds([])
       setResult(outcome)
+      if(outcome.status==='graded'&&outcome.passed&&outcome.saveStatus==='saved')recordCompleted()
     } finally {
       pendingSave.current = false
       setIsSubmitting(false)
@@ -81,6 +94,7 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
     try {
       const retry = await retrySaveQuiz(lesson.id)
       if (retry.ok) {
+        recordCompleted()
         setResult({
           status: 'graded',
           passed: true,
@@ -109,6 +123,7 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
     setResult(null)
   }
 
+  useEffect(()=>{if(restoredQuiz&&quizY>0){scrollRef.current?.scrollTo({y:quizY,animated:false});setRestoredQuiz(false)}},[restoredQuiz,quizY])
   return (
     <Screen scrollRef={scrollRef}>
       <Text accessibilityRole="header" style={styles.title}>{lesson.titleVi}</Text>
@@ -122,10 +137,11 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
       <ActionButton
         label="Làm quiz nhận diện"
         secondary
-        onPress={() => { scrollRef.current?.scrollTo({ y: quizY, animated: true }) }}
+        onPress={() => { recordQuiz(); scrollRef.current?.scrollTo({ y: quizY, animated: true }) }}
       />
 
-      <CharacterPicker characters={lesson.characters} />
+      <CheckpointNotice tracking={tracking}/><Text style={styles.body}>Lưu vị trí học; đáp án quiz chưa nộp không được khôi phục sau khi đóng app.</Text>
+      <CharacterPicker characters={lesson.characters} selectedId={selectedCharacter} onSelect={recordCharacter} />
 
       <View
         style={lessonStyle.quizSection}
@@ -280,7 +296,7 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
   )
 }
 
-const lessonStyle = StyleSheet.create({
+const makelessonStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   quizSection: { gap: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.line },
   questionCard: { padding: 16, gap: 12, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   questionInvalid: { borderColor: colors.errorBorder },
@@ -307,4 +323,4 @@ const lessonStyle = StyleSheet.create({
   radioMark: { color: colors.brandDark, fontSize: 18, fontWeight: '700' },
   optionGlyph: { color: colors.brandDark, fontSize: 28 },
   optionGlyphLarge: { fontSize: 36 },
-})
+}), colors.fontFamily)

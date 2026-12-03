@@ -18,6 +18,30 @@ import {
 } from '../src/validation'
 
 describe('Backend API unit tests (auth, validation, rate limit, boundary guards)', () => {
+  it('keeps liveness available while database readiness fails', async () => {
+    let queries = 0
+    const pool = { async query() { queries += 1; throw new Error('database unavailable') } } as unknown as Pool
+    const app = createApiServer({ pool, authSecret: 'unit-test-secret-0123456789abcdef' })
+    try {
+      expect((await app.inject({ method: 'GET', url: '/live' })).statusCode).toBe(200)
+      expect(queries).toBe(0)
+      expect((await app.inject({ method: 'GET', url: '/health' })).statusCode).toBe(503)
+      expect(queries).toBe(1)
+    } finally {
+      await app.close()
+    }
+  })
+
+  it('rate limits account-management endpoints and requires a session', async () => {
+    const app = createApiServer({ pool: {} as Pool, authSecret: 'unit-secret-0123456789abcdef', rateLimit: { maxRequests: 1, windowMs: 60_000 } })
+    try {
+      for (const url of ['/auth/change-password', '/auth/logout-others', '/auth/delete-account']) {
+        expect((await app.inject({ method: 'POST', url, payload: {} })).statusCode).toBe(401)
+        expect((await app.inject({ method: 'POST', url, payload: {} })).statusCode).toBe(429)
+      }
+    } finally { await app.close() }
+  })
+
   it('hashes passwords with per-user scrypt salts and verifies in constant time', async () => {
     const hashA = await hashPassword('HaruKorean2026!')
     const hashB = await hashPassword('HaruKorean2026!')

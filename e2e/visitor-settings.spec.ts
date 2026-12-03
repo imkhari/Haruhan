@@ -1,0 +1,42 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+test('public home has no sign-in banner; theme previews and persists without a session', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('haru.sessionToken', 'signed_out'))
+  let guestRequests = 0
+  await page.route('**/api/auth/guest', route => { guestRequests++; return route.continue() })
+  await page.goto('/')
+  await expect(page.locator('.session-pill').first()).toHaveText('Phiên khách')
+  await expect(page.locator('.connection-notice,.progress-signin')).toHaveCount(0)
+  await expect(page.getByRole('list', { name: 'Sáu quyển Tiếng Hàn tổng hợp' }).getByRole('listitem')).toHaveCount(6)
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
+  await expect(page.locator('.book-cover-label,.home-shortcuts,.motion-toggle')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Cài đặt học tập', exact: true }).filter({ visible: true }).first().click()
+  const dialog=page.getByRole('dialog',{name:'Cài đặt học tập'})
+  await dialog.getByRole('button',{name:'Tím',exact:true}).click()
+  await expect(page.locator('html')).toHaveAttribute('data-accent','purple')
+  await dialog.getByRole('button',{name:'Tối',exact:true}).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  await dialog.getByRole('button',{name:'Lưu cài đặt'}).click()
+  await expect(dialog.getByRole('status')).toContainText('Đã lưu')
+  await page.keyboard.press('Escape')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-accent','purple')
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+  expect(guestRequests).toBe(0)
+  for (const width of [360,768,1440]) {
+    await page.setViewportSize({width,height:900})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([])
+  }
+  await page.goto('/learn')
+  const milestoneColors = await page.locator('.timeline-mark').evaluateAll(nodes => nodes.map(el => getComputedStyle(el).backgroundColor))
+  expect(new Set(milestoneColors).size).toBe(7)
+  await expect(page.locator('.progress-signin')).toHaveCount(0)
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Cài đặt học tập', exact: true }).filter({ visible: true }).first().click()
+  await dialog.getByRole('button',{name:'Sáng',exact:true}).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+})

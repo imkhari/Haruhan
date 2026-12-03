@@ -8,3 +8,8 @@ coverage/
 packages/content/generated/
 playwright-report/
 test-results/
+
+# Database dumps contain credentials, sessions and personal data.
+.local-backups/
+*.dump
+*.dump.json

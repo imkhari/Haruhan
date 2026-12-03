@@ -32,11 +32,13 @@ export function createWebApiClient(options?: {
   baseUrl?: string
   getToken?: () => string | null
   fetchImpl?: typeof fetch
+  onSlowRequestChange?: (delta: number) => void
 }): HaruApiClient {
   return createHaruApiClient({
     baseUrl: options?.baseUrl ?? resolveWebApiBaseUrl(),
     getToken: options?.getToken,
     fetchImpl: options?.fetchImpl,
+    onSlowRequestChange: options?.onSlowRequestChange,
   })
 }
 
@@ -46,7 +48,8 @@ const SESSION_STORAGE_KEY = 'haru.sessionToken'
 
 export function readStoredSessionToken(): string | null {
   try {
-    return window.localStorage.getItem(SESSION_STORAGE_KEY)
+    const stored = window.localStorage.getItem(SESSION_STORAGE_KEY)
+    return stored === 'signed_out' ? null : stored
   } catch {
     return null
   }
@@ -57,9 +60,13 @@ export function writeStoredSessionToken(token: string | null): void {
     if (token) {
       window.localStorage.setItem(SESSION_STORAGE_KEY, token)
     } else {
-      window.localStorage.removeItem(SESSION_STORAGE_KEY)
+      window.localStorage.setItem(SESSION_STORAGE_KEY, 'signed_out')
     }
   } catch {
     // Ignore storage restriction errors
   }
+}
+
+export function isStoredSignedOut(): boolean {
+  try { return window.localStorage.getItem(SESSION_STORAGE_KEY) === 'signed_out' } catch { return false }
 }

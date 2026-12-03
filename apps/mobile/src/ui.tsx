@@ -1,3 +1,8 @@
+import { useSession } from './session-context'
+import { ConnectionStatus } from './connection-status'
+import { usePreferences } from './preferences-context'
+import { appearanceTokens } from '@haru/learning'
+import { useColorScheme } from 'react-native'
 import type { PropsWithChildren, RefObject } from 'react'
 import { Link } from 'expo-router'
 import type { Href } from 'expo-router'
@@ -28,7 +33,10 @@ export const colors = {
 export function Screen({
   children,
   scrollRef,
-}: PropsWithChildren<{ scrollRef?: RefObject<ScrollViewInstance | null> }>) {
+  compact = false,
+}: PropsWithChildren<{ scrollRef?: RefObject<ScrollViewInstance | null>; compact?: boolean }>) {
+  const { styles } = useUi()
+
   const insets = useSafeAreaInsets()
   return (
     <ScrollView
@@ -36,9 +44,11 @@ export function Screen({
       style={styles.screen}
       contentContainerStyle={[
         styles.screenContent,
+        compact && { gap: 10 },
         { paddingBottom: Math.max(24, insets.bottom + 16) },
       ]}
     >
+      <ConnectionStatus />
       {children}
     </ScrollView>
   )
@@ -55,6 +65,8 @@ export function PrimaryLink({
   accent?: boolean
   secondary?: boolean
 }) {
+  const { styles } = useUi()
+
   return (
     <Link href={href} asChild>
       <Pressable
@@ -92,6 +104,8 @@ export function ActionButton({
   secondary?: boolean
   outlineOnDark?: boolean
 }) {
+  const { styles } = useUi()
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -121,22 +135,30 @@ export function ActionButton({
 export function ProgressSummary({
   completedCount,
   totalCount,
+  label = 'Tiến độ lộ trình',
+  noun = 'bài đã hoàn thành',
 }: {
   completedCount: number
   totalCount: number
+  label?: string
+  noun?: string
 }) {
+  const { styles } = useUi()
+  const { state: sessionState } = useSession()
+  if (sessionState.status !== 'ready' || sessionState.user.isGuest) return null
+
   const ratio = totalCount > 0 ? Math.min(1, Math.max(0, completedCount / totalCount)) : 0
   return (
     <View
       style={styles.progressCard}
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel="Tiến độ lộ trình"
+      accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: totalCount, now: completedCount }}
     >
       <View style={styles.progressHeader}>
-        <Text style={styles.progressTitle}>Tiến độ lộ trình</Text>
-        <Text style={styles.progressCount}>{completedCount}/{totalCount} bài đã hoàn thành</Text>
+        <Text style={styles.progressTitle}>{label}</Text>
+        <Text style={styles.progressCount}>{completedCount}/{totalCount} {noun}</Text>
       </View>
       <View style={styles.progressTrack}>
         <View style={[styles.progressFill, { width: `${ratio * 100}%` }]} />
@@ -145,7 +167,7 @@ export function ProgressSummary({
   )
 }
 
-function getStatusBadge(item: LearningPathLesson, completedCount: number) {
+function getStatusBadge(item: LearningPathLesson, completedCount: number, styles: ReturnType<typeof useUi>['styles']) {
   if (item.completed) {
     return { label: '✓ Đã hoàn thành', style: styles.badgeDone, textStyle: styles.badgeDoneText }
   }
@@ -168,8 +190,10 @@ export function LessonCard({
   completedCount: number
   showProgress?: boolean
 }) {
+  const { styles } = useUi()
+
   const { lesson } = item
-  const badge = getStatusBadge(item, completedCount)
+  const badge = getStatusBadge(item, completedCount, styles)
   const href = { pathname: '/learn/hangeul/[slug]', params: { slug: lesson.slug } } as const
 
   return (
@@ -200,6 +224,8 @@ export function LessonCard({
 }
 
 export function MissingLesson() {
+  const { styles } = useUi()
+
   return (
     <Screen>
       <Text accessibilityRole="header" style={styles.title}>Không tìm thấy trang</Text>
@@ -209,8 +235,8 @@ export function MissingLesson() {
   )
 }
 
-export const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
+export const makestyles = (colors: ReturnType<typeof appearanceTokens>) => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.paper },
   screenContent: { padding: 20, gap: 16, maxWidth: 680, width: '100%', alignSelf: 'center' },
   title: { color: colors.ink, fontSize: 32, fontWeight: '800', letterSpacing: -0.9 },
   subtitle: { color: colors.ink, fontSize: 21, fontWeight: '700' },
@@ -229,13 +255,13 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'transparent',
   },
-  buttonText: { color: colors.surface, fontSize: 16, fontWeight: '700' },
+  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   accentButton: { backgroundColor: colors.accent },
-  accentText: { color: colors.brandDark },
+  accentText: { color: '#172930' },
   secondaryButton: { backgroundColor: colors.surface, borderColor: colors.brand },
   secondaryText: { color: colors.brandDark },
   darkOutlineButton: { backgroundColor: 'transparent', borderColor: colors.soft },
-  darkOutlineText: { color: colors.surface },
+  darkOutlineText: { color: '#FFFFFF' },
   disabledButton: { opacity: 0.65 },
   progressCard: {
     padding: 16,
@@ -315,3 +341,18 @@ export const styles = StyleSheet.create({
   statusSuccessText: { color: colors.successInk, fontSize: 16, lineHeight: 24, fontWeight: '600' },
   actionRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 })
+
+export function useUi() {
+  const { appearance } = usePreferences()
+  const tokens = appearanceTokens(appearance, useColorScheme() === 'dark')
+  const family = appearance.interfaceFont === 'itim' ? 'Itim' : appearance.interfaceFont === 'baloo' ? 'Baloo2' : 'NotoSans'
+  const base = makestyles(tokens)
+  const themed = Object.fromEntries(Object.entries(base).map(([key, value]) => [key, { ...value, ...(family && ('fontSize' in value || 'fontWeight' in value || 'color' in value) ? { fontFamily: family } : {}) }])) as typeof base
+  return { colors: { ...tokens, fontFamily: family }, styles: themed }
+}
+
+export const styles = makestyles(appearanceTokens({ showRomanization: true, audioSpeed: 1, textScale: 'default' }, false))
+
+export function withInterfaceFont<T extends Record<string, object>>(sheet: T, family?: string): T {
+  return Object.fromEntries(Object.entries(sheet).map(([key, value]) => [key, { ...value, ...(family && ('fontSize' in value || 'fontWeight' in value || 'color' in value) ? { fontFamily: family } : {}) }])) as T
+}

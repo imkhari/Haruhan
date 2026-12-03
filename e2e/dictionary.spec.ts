@@ -1,0 +1,50 @@
+import AxeBuilder from '@axe-core/playwright'
+import {expect,test} from '@playwright/test'
+const result={query:'테스트',page:1,total:1,entries:[{id:'123',word:'테스트',pronunciation:'테스트',origin:'',partOfSpeech:'명사',level:'초급',sourceUrl:'https://krdict.korean.go.kr/vie/dicSearch/SearchView?ParaWordNo=123',senses:[{order:1,definitionKo:'확인하기 위한 것.',meaningVi:'kiểm tra',definitionVi:'Thực hiện để kiểm tra kết quả.'}]}]}
+test('dictionary search, recent searches, errors and responsive theme',async({page})=>{
+ await page.route('**/api/dictionary?*',route=>route.fulfill({json:result}))
+ await page.goto('/dictionary')
+ await expect(page.getByRole('heading',{name:'Tra từ điển',exact:true})).toBeVisible()
+ await expect(page.getByRole('button',{name:'Tra từ',exact:true})).toBeDisabled()
+ await page.getByRole('textbox',{name:'Từ tiếng Hàn'}).fill('테스트')
+ await page.getByRole('textbox',{name:'Từ tiếng Hàn'}).press('Enter')
+ await expect(page.getByRole('article')).toHaveCount(1)
+ await expect(page.getByRole('heading',{name:'kiểm tra',exact:true})).toBeVisible()
+ await expect(page.getByRole('link',{name:'Xem từ điển gốc ↗'})).toHaveAttribute('href',result.entries[0].sourceUrl)
+ for(const width of [360,768,1440]){
+  await page.setViewportSize({width,height:900})
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([])
+ }
+ await page.getByRole('button',{name:'Cài đặt học tập',exact:true}).filter({visible:true}).first().click()
+ const dialog=page.getByRole('dialog',{name:'Cài đặt học tập'})
+ await dialog.getByRole('button',{name:'Cam',exact:true}).click()
+ await dialog.getByRole('button',{name:'Tối',exact:true}).click()
+ await dialog.getByRole('button',{name:'Lưu cài đặt'}).click()
+ await expect(dialog.getByRole('status')).toContainText('Đã lưu')
+ await page.keyboard.press('Escape')
+ await expect(page.locator('html')).toHaveAttribute('data-theme','dark')
+ await expect(page.locator('html')).toHaveAttribute('data-accent','orange')
+ expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([])
+ await page.getByRole('button',{name:'Xóa từ tìm kiếm'}).click()
+ await expect(page.getByRole('textbox',{name:'Từ tiếng Hàn'})).toBeFocused()
+ await page.route('**/api/dictionary?*',route=>route.fulfill({status:503,json:{error:'DICTIONARY_NOT_CONFIGURED',message:'Từ điển đang được chuẩn bị.'}}))
+ await page.getByRole('button',{name:'테스트',exact:true}).click()
+ await expect(page.getByRole('alert')).toContainText('Từ điển đang được chuẩn bị.')
+ await expect(page.getByRole('article')).toHaveCount(0)
+})
+
+test('lookup survives delayed guest-session bootstrap',async({page})=>{
+ let release:()=>void=()=>{}
+ const gate=new Promise<void>(resolve=>{release=resolve})
+ await page.route('**/api/auth/guest',async route=>{const response=await route.fetch();await gate;await route.fulfill({response})})
+ await page.route('**/api/dictionary?*',route=>route.fulfill({json:result}))
+ await page.goto('/dictionary')
+ await page.getByRole('textbox',{name:'Từ tiếng Hàn'}).fill('테스트')
+ await page.getByRole('textbox',{name:'Từ tiếng Hàn'}).press('Enter')
+ await expect(page.getByRole('article')).toHaveCount(1)
+ release()
+ await expect(page.locator('.session-pill').first()).toHaveText('Phiên khách')
+ await expect(page.getByRole('article')).toHaveCount(1)
+ await expect(page.getByRole('textbox',{name:'Từ tiếng Hàn'})).toHaveValue('테스트')
+})

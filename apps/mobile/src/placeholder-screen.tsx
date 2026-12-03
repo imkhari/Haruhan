@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native'
-import { PrimaryLink, Screen, colors, styles } from './ui'
+import { PrimaryLink, Screen, useUi, withInterfaceFont } from './ui'
 
 export function ModulePlaceholderScreen({
   title,
@@ -10,6 +10,9 @@ export function ModulePlaceholderScreen({
   subtitle: string
   plannedFocus: string
 }) {
+  const { colors, styles } = useUi()
+  const localStyles = makelocalStyles(colors)
+
   return (
     <Screen>
       <View style={[styles.badge, styles.badgeTodo]}>
@@ -28,9 +31,9 @@ export function ModulePlaceholderScreen({
   )
 }
 
-const localStyles = StyleSheet.create({
+const makelocalStyles = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   card: {
     borderColor: colors.line,
     backgroundColor: colors.surface,
   },
-})
+}), colors.fontFamily)

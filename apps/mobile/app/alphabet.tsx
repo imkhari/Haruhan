@@ -3,9 +3,11 @@ import { Pressable, Text, View } from 'react-native'
 import { alphabetGroups } from '../src/catalog'
 import { CharacterPicker } from '../src/character-picker'
 import { stopPronunciation } from '../src/pronunciation'
-import { colors, Screen, styles } from '../src/ui'
+import { Screen, useUi } from '../src/ui'
 
 export default function AlphabetScreen() {
+  const { colors, styles } = useUi()
+
   const [groupId, setGroupId] = useState(alphabetGroups[0]?.id)
   const selected = alphabetGroups.find(({ id }) => id === groupId)
 

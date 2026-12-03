@@ -71,6 +71,7 @@ describe('Mobile HTTP adapter for PostgreSQL backend', () => {
     })
     expect(await reviewRepo.listRecords()).toEqual([])
     expect(await prefsRepo.getPreferences()).toEqual({
+      theme: 'light', accentColor: 'cyan', interfaceFont: 'noto',
       showRomanization: true,
       audioSpeed: 0.8,
       textScale: 'large',

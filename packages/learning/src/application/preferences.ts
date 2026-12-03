@@ -30,6 +30,9 @@ export function createUpdateLearningPreferences(repository: PreferencesRepositor
         showRomanization: normalized.showRomanization,
         audioSpeed: normalized.audioSpeed,
         textScale: normalized.textScale,
+        theme: normalized.theme,
+        accentColor: normalized.accentColor,
+        interfaceFont: normalized.interfaceFont,
       })
       return normalizeLearningPreferences(saved)
     },

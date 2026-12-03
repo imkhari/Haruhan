@@ -64,7 +64,7 @@ function SidebarNavContent({
       : sessionState.status === 'error'
         ? 'Mất kết nối'
         : sessionState.status === 'signed_out'
-          ? 'Chưa đăng nhập'
+          ? 'Phiên khách'
           : 'Đang kết nối…'
 
   return (
@@ -153,6 +153,8 @@ function SidebarNavContent({
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
+  const { state: visitorState } = useSession()
+  const isMember = visitorState.status === 'ready' && !visitorState.user.isGuest
   const { state: preferencesState } = usePreferences()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -217,7 +219,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       : 'app-shell'
 
   return (
-    <div className={shellClass}>
+    <div className={shellClass} data-learner={isMember ? 'member' : 'guest'}>
       <a className="skip-link" href="#main-content">
         Bỏ qua tới nội dung chính
       </a>
@@ -265,7 +267,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="site-footer-about"><Link className="site-footer-lockup" to="/"><BrandMark /><span><strong className="site-footer-brand">Haru <span lang="ko">하루</span></strong><small>LEARN KOREAN. EVERY DAY.</small></span></Link><p>Học tiếng Hàn mỗi ngày với những bài học nhỏ, rõ ràng và dễ theo dõi.</p></div>
             <nav aria-label="Khám phá"><strong>Khám phá</strong><Link to="/">Trang chủ</Link><Link to="/learn">Lộ trình học</Link><Link to="/alphabet">Bảng chữ cái</Link><Link to="/textbook/so-cap-1">Giáo trình Sơ cấp 1</Link></nav>
             <nav aria-label="Kỹ năng học tập"><strong>Kỹ năng học tập</strong><Link to="/vocab">Từ vựng</Link><Link to="/grammar">Ngữ pháp</Link><Link to="/review">Ôn tập</Link><Link to="/dictionary">Tra từ điển</Link></nav>
-            <nav aria-label="Tài khoản"><strong>Haru của bạn</strong><Link to="/account">Tài khoản</Link><button type="button" className="footer-settings" onClick={handleOpenSettings}>Cài đặt học tập</button><Link to="/coming/community">Cộng đồng <small>· Sắp ra mắt</small></Link></nav>
+            <nav aria-label="Tài khoản"><strong>Haru của bạn</strong><Link to="/account">Tài khoản</Link><Link to="/support">Hỗ trợ</Link><button type="button" className="footer-settings" onClick={handleOpenSettings}>Cài đặt học tập</button><Link to="/coming/community">Cộng đồng <small>· Sắp ra mắt</small></Link></nav>
           </div>
           <div className="site-footer-bottom">© {new Date().getFullYear()} Haru · Học tiếng Hàn mỗi ngày</div>
         </footer>

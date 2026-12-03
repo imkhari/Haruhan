@@ -6,6 +6,7 @@ const entry = new URL('index.html', dist)
 const routes = [
   'learn',
   'account',
+  'support',
   'alphabet',
   'vocab',
   'grammar',

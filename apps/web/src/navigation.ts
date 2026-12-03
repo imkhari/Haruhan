@@ -131,6 +131,6 @@ export const STUDY_TOPICS: readonly StudyTopicItem[] = [
     title: 'Tra từ điển Hàn – Việt',
     description: 'Tra cứu nhanh nghĩa tiếng Việt, từ loại và cách phát âm chuẩn.',
     to: '/dictionary',
-    status: 'upcoming',
+    status: 'active',
   },
 ]

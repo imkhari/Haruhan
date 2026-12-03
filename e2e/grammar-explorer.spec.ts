@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 test('grammar navigation, search, and independently scrollable sidebar', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/grammar')
+  await expect(page.getByText('Phiên khách', { exact: true }).first()).toBeVisible()
   const nav = page.getByRole('navigation', { name: 'Thanh bên Haru' })
   const sidebar = page.getByRole('complementary', { name: 'Điều hướng Haru' })
   const brand = sidebar.locator('.sidebar-brand')

@@ -95,3 +95,10 @@ export type {
   HangeulQuestionOption,
 } from './domain/hangeul'
 export { normalizeGrammarSearch, searchGrammar } from './domain/grammar-search'
+export * from './domain/study'
+export * from './application/study'
+
+export { THEME_OPTIONS, ACCENT_OPTIONS, FONT_OPTIONS, ACCENT_LABELS, FONT_LABELS, THEME_LABELS } from './domain/preferences'
+export type { ThemeMode, AccentColor, InterfaceFont } from './domain/preferences'
+export { appearanceTokens } from './domain/appearance'
+export { normalizeDictionaryQuery, type DictionaryEntry, type DictionarySense, type DictionaryResults } from './domain/dictionary'

@@ -1,21 +1,39 @@
+import { DictionaryProvider } from '../src/use-dictionary'
+import { useFonts } from 'expo-font'
+import noto from '../assets/fonts/NotoSans.ttf'
+import itim from '../assets/fonts/Itim-Regular.ttf'
+import baloo from '../assets/fonts/Baloo2.ttf'
+import { Text, View } from 'react-native'
+import { StudyProvider } from '../src/study-context'
 import { Stack } from 'expo-router'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { NavigationMenu } from '../src/navigation-menu'
 import { LearningProvider } from '../src/learning-context'
 import { PreferencesProvider } from '../src/preferences-context'
-import { SessionProvider } from '../src/session-context'
-import { colors } from '../src/ui'
+import { SessionProvider, useSession } from '../src/session-context'
+import { useUi } from '../src/ui'
 
-export default function RootLayout() {
+function ScopedApp() {
+  const { state } = useSession()
+  const sessionKey = state.status === 'ready' ? state.user.id : state.status
   return (
-    <SafeAreaProvider>
-      <SessionProvider>
-        <PreferencesProvider>
-          <LearningProvider>
+        <PreferencesProvider key={sessionKey}>
+          <StudyProvider key={state.status === 'ready' ? state.token : state.status}><LearningProvider>
+            <AppStack />
+          </LearningProvider></StudyProvider>
+        </PreferencesProvider>
+  )
+}
+
+function AppStack() {
+  const { colors } = useUi()
+
+  return (
             <Stack
               screenOptions={{
                 headerStyle: { backgroundColor: colors.background },
                 headerTintColor: colors.ink,
+                headerTitleStyle: { fontFamily: colors.fontFamily },
                 headerShadowVisible: false,
                 headerRight: () => <NavigationMenu />,
                 contentStyle: { backgroundColor: colors.background },
@@ -34,9 +52,11 @@ export default function RootLayout() {
               <Stack.Screen name="settings" options={{ title: 'Cài đặt học tập', presentation: 'modal' }} />
               <Stack.Screen name="account" options={{ title: 'Tài khoản' }} />
             </Stack>
-          </LearningProvider>
-        </PreferencesProvider>
-      </SessionProvider>
-    </SafeAreaProvider>
   )
+}
+
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({ NotoSans: noto, Itim: itim, Baloo2: baloo })
+  if (!fontsLoaded && !fontError) return <View><Text>Đang tải phông chữ…</Text></View>
+  return <SafeAreaProvider><SessionProvider><DictionaryProvider><ScopedApp /></DictionaryProvider></SessionProvider></SafeAreaProvider>
 }

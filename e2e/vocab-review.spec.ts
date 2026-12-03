@@ -1,5 +1,8 @@
+import { registerProgressMember } from './progress-member'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => { await page.goto('/account'); await registerProgressMember(page) })
 
 const VIEWPORTS = [
   { name: 'mobile-360', width: 360, height: 800 },
@@ -54,7 +57,7 @@ test.describe('Step 3 Vocab & Review PostgreSQL flow', () => {
     await expect(settingsDialog).toBeVisible()
     await settingsDialog.getByLabel('Hiển thị phiên âm Latinh').uncheck()
     await settingsDialog.getByRole('button', { name: 'Lưu cài đặt' }).click()
-    await expect(settingsDialog.getByText('Đã lưu cài đặt học tập vào PostgreSQL.')).toBeVisible()
+    await expect(settingsDialog.getByText('Đã lưu cài đặt học tập.')).toBeVisible()
     await settingsDialog.getByRole('button', { name: 'Đóng' }).last().click()
     await expect(
       page.locator('.vocab-card').filter({ hasText: '안녕하세요' }).getByText('Phiên âm Latinh đang tắt trong Cài đặt học tập.'),

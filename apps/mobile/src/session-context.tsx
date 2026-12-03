@@ -21,12 +21,12 @@ async function readSessionToken(): Promise<string | null> {
 }
 
 async function writeSessionToken(token: string | null): Promise<void> {
-  memoryFallbackToken = token
+  memoryFallbackToken = token ?? 'signed_out'
   try {
     if (token) {
       await SecureStore.setItemAsync(SESSION_KEY, token)
     } else {
-      await SecureStore.deleteItemAsync(SESSION_KEY)
+      await SecureStore.setItemAsync(SESSION_KEY, 'signed_out')
     }
   } catch {
     // Keep memory fallback when SecureStore is unavailable
@@ -41,13 +41,17 @@ export type SessionState =
 
 interface SessionContextValue {
   readonly state: SessionState
+  readonly connectionSlow: boolean
+  reportSlowRequest(delta:number): void
   readonly apiClient: MobileApiClient
   retryConnection(): Promise<void>
   startGuestSession(): Promise<void>
   registerAccount(email: string, password: string): Promise<void>
   loginAccount(email: string, password: string): Promise<void>
   logoutAccount(): Promise<void>
-  handleUnauthorized(): void
+  deleteAccount(password: string, confirmation: string): Promise<void>
+  checkSession(): Promise<void>
+  handleUnauthorized(expectedToken?:string): void
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null)
@@ -55,6 +59,8 @@ const SessionContext = createContext<SessionContextValue | null>(null)
 export function SessionProvider({ children }: { children: ReactNode }) {
   const tokenRef = useRef<string | null>(null)
   const [state, setState] = useState<SessionState>({ status: 'loading' })
+  const [slowRequests, setSlowRequests] = useState(0)
+  const reportSlowRequest=useCallback((delta:number)=>setSlowRequests((count)=>Math.max(0,count+delta)),[])
 
   const baseUrl = useMemo(() => resolveMobileApiBaseUrl(Platform.OS), [])
   const apiClient = useMemo(
@@ -62,8 +68,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       createMobileApiClient({
         baseUrl,
         getToken: () => tokenRef.current,
+        onSlowRequestChange: reportSlowRequest,
       }),
-    [baseUrl],
+    [baseUrl,reportSlowRequest],
   )
 
   const commitSession = useCallback(async (token: string, user: ApiUser) => {
@@ -72,9 +79,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setState({ status: 'ready', token, user })
   }, [])
 
-  const bootstrapSession = useCallback(async () => {
+  const bootstrapTask = useRef<Promise<void> | null>(null)
+  const loadSession = useCallback(async () => {
     setState({ status: 'loading' })
     const existingToken = tokenRef.current ?? (await readSessionToken())
+    if (existingToken === 'signed_out') { setState({ status: 'signed_out' }); return }
     tokenRef.current = existingToken
 
     try {
@@ -89,6 +98,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           }
           tokenRef.current = null
           await writeSessionToken(null)
+          setState({ status: 'signed_out' })
+          return
         }
       }
 
@@ -104,6 +115,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       })
     }
   }, [apiClient, commitSession])
+
+  const bootstrapSession = useCallback(() => {
+    if (bootstrapTask.current) return bootstrapTask.current
+    const task = loadSession().finally(() => { bootstrapTask.current = null })
+    bootstrapTask.current = task
+    return task
+  }, [loadSession])
 
   useEffect(() => {
     void bootstrapSession()
@@ -156,31 +174,63 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setState({ status: 'signed_out' })
   }, [apiClient])
 
-  const handleUnauthorized = useCallback(() => {
+  const handleUnauthorized = useCallback((expectedToken?:string) => {
+    if(expectedToken && tokenRef.current!==expectedToken)return
     tokenRef.current = null
     void writeSessionToken(null)
     setState({ status: 'signed_out' })
   }, [])
 
+  const checkSession = useCallback(async () => {
+    try { await apiClient.getMe() } catch (error) {
+      if (error instanceof ApiRequestError && error.status === 401) { handleUnauthorized(); return }
+      throw error
+    }
+  }, [apiClient, handleUnauthorized])
+
+  const deleteAccount = useCallback(async (password: string, confirmation: string) => {
+    try {
+      await apiClient.deleteAccount(password, confirmation)
+    } catch (error) {
+      if (error instanceof ApiRequestError && error.status === 401) { handleUnauthorized(); return }
+      if (error instanceof ApiRequestError && (error.status === 0 || error.status >= 500)) {
+        // Hide potentially deleted account data, retain token only for reconciliation.
+        setState({ status: 'error', errorMessage: 'Chưa xác minh được kết quả xóa tài khoản. Nhấn Thử lại để kiểm tra phiên trước khi thực hiện tiếp.' })
+      }
+      throw error
+    }
+    tokenRef.current = null
+    await writeSessionToken(null)
+    setState({ status: 'signed_out' })
+  }, [apiClient, handleUnauthorized])
+
   const value = useMemo<SessionContextValue>(
     () => ({
       state,
       apiClient,
+      connectionSlow: slowRequests > 0,
+      reportSlowRequest,
       retryConnection: bootstrapSession,
       startGuestSession,
       registerAccount,
       loginAccount,
       logoutAccount,
+      deleteAccount,
+      checkSession,
       handleUnauthorized,
     }),
     [
       state,
       apiClient,
+      slowRequests,
+      reportSlowRequest,
       bootstrapSession,
       startGuestSession,
       registerAccount,
       loginAccount,
       logoutAccount,
+      deleteAccount,
+      checkSession,
       handleUnauthorized,
     ],
   )

@@ -1,3 +1,5 @@
+import { useStudy } from './study-context'
+import { STUDY_MODE_LABELS } from '@haru/learning'
 import {
   createGetTextbookOverview,
   type TextbookVolumeSummary,
@@ -15,6 +17,8 @@ type LoadState =
   | { readonly status: 'ready'; readonly summary: TextbookVolumeSummary }
 
 export function TextbookVolumePage() {
+  const {entries,entriesStatus,refreshEntries}=useStudy()
+  useEffect(()=>{void refreshEntries().catch(()=>{})},[refreshEntries])
   const { volume: volumeSlug } = useParams()
   const volume = useMemo(
     () => textbookVolumes.find((entry) => entry.slug === volumeSlug),
@@ -104,7 +108,7 @@ export function TextbookVolumePage() {
       </header>
 
       {loadState.status === 'loading' && (
-        <p className="status-inline" role="status">Đang tải tiến độ giáo trình từ PostgreSQL…</p>
+        <p className="status-inline" role="status">Đang tải tiến độ giáo trình…</p>
       )}
 
       {loadState.status === 'error' && (
@@ -118,7 +122,7 @@ export function TextbookVolumePage() {
 
       {loadState.status === 'unauthenticated' && (
         <div className="status-panel">
-          <p>Hãy bật phiên khách hoặc đăng nhập để lưu tiến độ bài học trong giáo trình lên PostgreSQL.</p>
+          <p>Hãy bật phiên khách hoặc đăng nhập để lưu tiến độ bài học trong giáo trình theo tài khoản.</p>
           <div className="status-actions">
             <button type="button" className="button button-compact" onClick={() => { void startGuestSession() }}>
               Học thử ngay (Khách)
@@ -128,6 +132,7 @@ export function TextbookVolumePage() {
         </div>
       )}
 
+      {entriesStatus==='error'&&<div className="status-panel" role="status"><p>Chưa tải được vị trí đang học của các bài.</p><button className="button button-secondary" onClick={()=>{void refreshEntries().catch(()=>{})}}>Tải lại vị trí bài học</button></div>}
       {summary && (
         <>
           <div className="study-summary-progress">
@@ -155,7 +160,7 @@ export function TextbookVolumePage() {
             </div>
           ) : (
             <ol className="textbook-units-grid">
-              {summary.units.map(({ unit, vocabCount, knownVocabCount, completed }) => (
+              {summary.units.map(({ unit, vocabCount, knownVocabCount, completed, hasVocabActivity }) => (
                 <li key={unit.id}>
                   <Link
                     to={`/textbook/${volume.slug}/${unit.slug}`}
@@ -166,10 +171,10 @@ export function TextbookVolumePage() {
                       <div className="stage-card-top">
                         <span className="textbook-unit-ko" lang="ko">{unit.titleKo}</span>
                         <span className={completed ? 'badge badge-done' : 'sample-label'}>
-                          {completed ? '✓ Hoàn thành' : `Bài ${unit.order}`}
+                          {completed?'✓ Hoàn thành':(hasVocabActivity||entries.some((c)=>c.module==='textbook'&&c.lessonId===unit.id))?'Đang học':entriesStatus==='ready'?'Chưa học':entriesStatus==='error'?'Chưa tải vị trí':'Đang tải vị trí…'}
                         </span>
                       </div>
-                      <h2 className="textbook-unit-vi">{unit.titleVi}</h2>
+                      <h2 className="textbook-unit-vi">{unit.titleVi}</h2>{(()=>{const cp=entries.find((c)=>c.module==='textbook'&&c.lessonId===unit.id);return cp?<p className="lesson-note">{STUDY_MODE_LABELS[cp.mode]}</p>:null})()}
                       {unit.status === 'draft' && <p className="lesson-note">Nội dung đang được biên soạn</p>}
                       <p className="lesson-note">
                         {vocabCount} từ vựng · {unit.grammar.length} ngữ pháp · Đã thuộc {knownVocabCount}/{vocabCount}

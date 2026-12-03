@@ -37,3 +37,51 @@ Từ ngày 2026-11-29, Haru dừng hoàn toàn chuỗi P04/P05 cũ (Supabase, In
 | Domain, port/adapter, ranh giới Clean Architecture | `.github/skills/haru-clean-feature/SKILL.md` |
 | Nội dung Hangeul, fixture preview/published và audio | `.github/skills/haru-hangeul-content/SKILL.md` |
 | Web responsive, Playwright và WCAG 2.2 AA | `.github/skills/haru-responsive-qa/SKILL.md` |
+
+## Chuẩn bị staging 0 đồng (2026-12-02)
+
+Người dùng yêu cầu không phát sinh chi phí, đã có Cloudflare Free; email hỗ trợ là `letuankhai.hk@gmail.com`. Đang chuẩn bị cấu hình Web static tại Cloudflare; API Fastify/PostgreSQL giữ kiến trúc hiện tại. Người dùng đã chọn Render Free + Neon Free (2026-12-03); đã tạo branch Neon staging riêng và áp dụng schema 001–003, đã triển khai và kiểm tra API/Web online, lưu quiz/cài đặt qua reload và cô lập hai phiên khách đạt. Link và bằng chứng tại docs/staging.md. Production kiểm tra origin HTTPS, secret và port; `/live` kiểm tra tiến trình, `/health` kiểm tra PostgreSQL. Theo dõi phần còn lại tại [staging](staging.md). Khôi phục mật khẩu qua email và các gate vận hành/phát hành còn mở; trạng thái kiểm thử mới nhất tại release-validation.md.
+
+## Tài khoản và phục hồi kết nối (đã kiểm tra local)
+
+Phạm vi: xác nhận mật khẩu đăng ký, đổi mật khẩu, thu hồi phiên khác, xóa tài khoản có xác minh, trạng thái phiên hết hạn, HTTP timeout/cold start và giữ phản hồi quiz. Đã commit local `0f654c5`, chưa push/deploy trong lượt tài khoản. Đã đạt 70 unit/integration, 52 E2E Chromium/WebKit, lint/typecheck, build API/Web và export Expo iOS/Android. Bằng chứng và giới hạn kiểm chứng tại [bàn giao tài khoản](account-release.md).
+
+| Mã | Quyết định còn mở | Điều kiện tiếp tục |
+|---|---|---|
+| D07 | Khôi phục mật khẩu qua email chưa khả dụng; chưa có domain và dịch vụ gửi | Chọn dịch vụ gửi phù hợp ngân sách 0đ, xác minh người gửi, cấu hình secret server; thiết kế token một lần có hạn và kiểm thử chống dò tài khoản trước khi bật UI |
+
+## Tiếp tục học và cải thiện luồng bài (đã triển khai local)
+
+Checkpoint theo bài/phần/mode và đã xem mẫu ngữ pháp trên Web/Expo; bố cục đã trở về hai tab và thẻ bài theo quyết định bên dưới. Không thay nội dung giáo trình. Migration 004 tương thích dữ liệu cũ; ADR 0004 ghi hợp đồng mới. Đã push và triển khai staging từ ca014ef ngày 2026-12-03; xem release-validation.md. Unit/integration 79/79; E2E full 58/60, hai ca lỗi tải tài nguyên đạt khi chạy lại riêng 2/2. Build Web/API và export Expo iOS/Android đạt; chưa QA thiết bị thật. Bằng chứng/gate tại `docs/study-flow-release.md`.
+
+Điều chỉnh UI tiếp theo theo yêu cầu: trở lại bố cục cũ trên Web/Expo, giữ checkpoint, đã xem ngữ pháp, gợi ý bài tiếp và xử lý xung đột. Hai tab Từ vựng/Ngữ pháp thay thanh ba bước; không thay migration hoặc dữ liệu.
+
+## Gate vận hành sau push dev
+
+Đã push ca014ef, kiểm tra tài khoản local14/14 và mất mạng2/2 browser, backup/restore Neon thật và migration004 đã đạt. API Render và Web Cloudflare đã triển khai thành công từ ca014ef; staging account smoke đạt, tài khoản thử đã dọn. Bỏ qua điện thoại thật theo yêu cầu. Công cụ và bằng chứng tại docs/database-backup.md và docs/release-validation.md. Cần thay database credential do sự cố AX output trước nhận dữ liệu thật.
+
+## Lộ trình và Cài đặt theo ảnh tham khảo
+
+Prompt thực hiện: `docs/prompts/roadmap-settings.md`. Web/Expo chuyển lộ trình sang Hangeul + sáu quyển, tiến độ thật và mở rộng danh sách bài Hangeul; cài đặt dạng thẻ với ba lựa chọn hiện có và mẫu xem trước. Không đổi nội dung, ID, hợp đồng lưu trữ hoặc bố cục bài học. Theme, font, nhiều màu nhấn và các tiện ích mở rộng của ảnh chưa được triển khai. Bằng chứng thực chạy cập nhật tại `docs/roadmap-settings-release.md`.
+
+## Cài đặt theme, font và màu nhấn
+
+Đã triển khai Web/Expo và migration005 theo ADR0005. Có Sáng/Tối/Hệ thống, bảy màu nhấn, Noto Sans/Itim/Baloo 2; đồng bộ server và tương thích client cũ. Đã áp dụng migration trên local, chưa staging. Bàn giao: docs/appearance-release.md. Font native đã đóng gói OFL, chưa thử điện thoại thật.
+
+## Trang chủ gọn và palette đồng bộ
+
+Theo yêu cầu mới, Trang chủ Web/Expo ưu tiên kệ sách, gom giới thiệu và resume, bỏ lưới chặng lớn; thêm trang trí chuyển động nhẹ có pause/reduced-motion. Palette sinh màu giấy/grid/bìa theo accent, giữ nền ngoài Web trắng. Bàn giao: docs/home-refresh-release.md. Chưa deploy staging.
+
+## Phản hồi khách và theme
+
+Theo yêu cầu mới, Trang chủ không có banner đăng nhập; các tổng kết tiến độ được dành cho thành viên và lời nhắc đăng nhập nằm ở màn học. Theme hoạt động ngay khi chọn, khách có cài đặt thiết bị theo ADR0006, không lưu tiến độ offline. Bìa sách đã hoàn tác về chữ Hàn/đường cong, bỏ liên kết nhanh/nút motion cuối trang và giữ màu mốc lộ trình ban đầu. Chưa deploy staging.
+
+Bàn giao các phản hồi UI gần nhất: docs/visitor-ui-release.md. Nhãn Đang mở đã căn đúng mép phải bằng hàng tiêu đề phủ hai cột; không thay kích thước hay gộp với nút Vào học.
+
+
+Tạm ưu tiên phát triển bằng phiên khách (2026-12-03): bỏ lời nhắc đăng nhập ở màn học trên Web/Expo. Luồng tài khoản giữ nguyên để hoàn thiện sau; không ép đăng xuất hoặc xóa tiến độ đã có. Khách mới tiếp tục dùng guest API như hiện tại.
+
+
+## Tra từ điển API
+
+Bản local2026-12-03 tích hợp NIKL Hàn–Việt trên Web/Expo theo ADR0007. Tìm từ mục tiếng Hàn, kết quả theo nguồn, guest dùng được; key chỉ server. Không migration, không lưu tiến độ/lịch sử tra trên thiết bị. Phạm vi, kiểm tra và phần nối tiếp tại [dictionary-release.md](dictionary-release.md), hợp đồng tại [ADR0007](adr/0007-korean-dictionary.md). Chưa deploy staging lượt này.

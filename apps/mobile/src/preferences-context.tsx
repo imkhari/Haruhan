@@ -1,11 +1,13 @@
+import { readDevicePreferences, saveDevicePreferences } from './device-preferences'
 import {
   createGetLearningPreferences,
   createUpdateLearningPreferences,
   DEFAULT_LEARNING_PREFERENCES,
+  normalizeLearningPreferences,
   type LearningPreferences,
   type LearningPreferencesInput,
 } from '@haru/learning'
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ApiRequestError, createHttpPreferencesRepository } from './api'
 import { useSession } from './session-context'
 
@@ -18,6 +20,8 @@ interface PreferencesContextValue {
   readonly state: PreferencesState
   readonly saveStatus: 'idle' | 'saving' | 'saved' | 'error'
   readonly saveError: string | null
+  readonly appearance: LearningPreferences
+  previewAppearance(input: Partial<LearningPreferencesInput> | null): void
   refresh(): Promise<void>
   updatePreferences(input: LearningPreferencesInput): Promise<boolean>
 }
@@ -33,6 +37,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const getPreferencesUseCase = useMemo(() => createGetLearningPreferences(repository), [repository])
   const updatePreferencesUseCase = useMemo(() => createUpdateLearningPreferences(repository), [repository])
 
+  const [preview, setPreview] = useState<LearningPreferences | null>(null)
   const [state, setState] = useState<PreferencesState>({
     status: 'loading',
     preferences: DEFAULT_LEARNING_PREFERENCES,
@@ -40,26 +45,29 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [saveError, setSaveError] = useState<string | null>(null)
 
+  const readVersion = useRef(0)
   const refresh = useCallback(async () => {
+    const version = ++readVersion.current
+    const setCurrent: typeof setState = next => { if (version === readVersion.current) setState(next) }
     if (sessionState.status === 'loading') {
-      setState({ status: 'loading', preferences: DEFAULT_LEARNING_PREFERENCES })
+      setCurrent({ status: 'loading', preferences: await readDevicePreferences() })
       return
     }
-    if (sessionState.status === 'signed_out' || sessionState.status === 'error') {
-      setState({ status: 'ready', preferences: DEFAULT_LEARNING_PREFERENCES })
+    if (sessionState.status === 'signed_out' || sessionState.status === 'error' || (sessionState.status === 'ready' && sessionState.user.isGuest)) {
+      setCurrent({ status: 'ready', preferences: await readDevicePreferences() })
       return
     }
 
-    setState((prev) => ({ status: 'loading', preferences: prev.preferences }))
+    setCurrent((prev) => ({ status: 'loading', preferences: prev.preferences }))
     try {
       const loaded = await getPreferencesUseCase.execute()
-      setState({ status: 'ready', preferences: loaded })
+      setCurrent({ status: 'ready', preferences: loaded })
     } catch (error) {
       if (error instanceof ApiRequestError && error.status === 401) {
         handleUnauthorized()
         return
       }
-      setState((prev) => ({
+      setCurrent((prev) => ({
         status: 'error',
         preferences: prev.preferences,
         errorMessage:
@@ -68,7 +76,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
             : 'Không tải được cài đặt học tập từ PostgreSQL.',
       }))
     }
-  }, [sessionState.status, getPreferencesUseCase, handleUnauthorized])
+  }, [sessionState, getPreferencesUseCase, handleUnauthorized])
 
   useEffect(() => {
     setSaveStatus('idle')
@@ -78,16 +86,33 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
 
   const updatePreferences = useCallback(
     async (input: LearningPreferencesInput): Promise<boolean> => {
-      if (sessionState.status !== 'ready') {
-        setSaveStatus('error')
-        setSaveError('Cần phiên học hợp lệ để lưu cài đặt.')
-        return false
+      readVersion.current++
+      if (sessionState.status !== 'ready' || sessionState.user.isGuest) {
+        const preferences = normalizeLearningPreferences(input)
+        try {
+          await saveDevicePreferences(preferences)
+          // Keep an existing guest's server copy for a later account upgrade.
+          // Device persistence is sufficient for visitors; never retry this optional write.
+          if (sessionState.status === 'ready' && sessionState.user.isGuest) {
+            void updatePreferencesUseCase.execute(input).catch(() => {})
+          }
+          setState({ status: 'ready', preferences })
+          setPreview(null)
+          setSaveStatus('saved')
+          setSaveError(null)
+          return true
+        } catch {
+          setSaveStatus('error')
+          setSaveError('Đã xem trước thay đổi, nhưng thiết bị không cho phép lưu cài đặt. Hãy kiểm tra quyền lưu trữ rồi thử lại.')
+          return false
+        }
       }
       setSaveStatus('saving')
       setSaveError(null)
       try {
         const updated = await updatePreferencesUseCase.execute(input)
         setState({ status: 'ready', preferences: updated })
+        setPreview(null)
         setSaveStatus('saved')
         return true
       } catch (error) {
@@ -103,12 +128,17 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         return false
       }
     },
-    [sessionState.status, updatePreferencesUseCase, handleUnauthorized],
+    [sessionState, updatePreferencesUseCase, handleUnauthorized],
   )
 
+  const preferencesRef = useRef(state.preferences)
+  preferencesRef.current = state.preferences
+  const previewAppearance = useCallback((input: Partial<LearningPreferencesInput> | null) => {
+    setPreview(input ? normalizeLearningPreferences({ ...preferencesRef.current, ...input }) : null)
+  }, [])
   const value = useMemo<PreferencesContextValue>(
-    () => ({ state, saveStatus, saveError, refresh, updatePreferences }),
-    [state, saveStatus, saveError, refresh, updatePreferences],
+    () => ({ state, saveStatus, saveError, refresh, updatePreferences, appearance: preview ?? state.preferences, previewAppearance }),
+    [state, saveStatus, saveError, refresh, updatePreferences, preview, previewAppearance],
   )
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>

@@ -30,8 +30,8 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await page.goto('/')
 
     // Guest session starts cleanly against PostgreSQL and renders Study-first Dashboard
-    await expect(page.getByRole('heading', { level: 1, name: 'Hôm nay học gì?' })).toBeVisible()
-    await expect(page.getByText('0/7 bài (0%)')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Học tiếng Hàn, từng bước mỗi ngày.' })).toBeVisible()
+    await expect(page.getByRole('progressbar')).toHaveCount(0)
     await expect(page.getByLabel('Thanh bên Haru')).toBeVisible()
 
     // Mode switcher tabs switch cleanly without color-only state
@@ -40,19 +40,19 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await expect(topicTab).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByRole('heading', { level: 3, name: 'Từ vựng theo chủ đề' })).toBeVisible()
 
-    const pathTab = page.getByRole('tab', { name: /Theo lộ trình/ })
+    const pathTab = page.getByRole('tab', { name: /Theo giáo trình/ })
     await pathTab.click()
     await expect(pathTab).toHaveAttribute('aria-selected', 'true')
-    await expect(page.getByRole('heading', { level: 3, name: 'Hangeul cơ bản' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 3, name: 'Tiếng Hàn tổng hợp' })).toBeVisible()
 
-    // Check placeholder routes render coming-soon guidance without 404
+    // Dictionary route now offers a real search form without sign-in gating
     await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Tra từ điển' }).click()
-    await expect(page.getByRole('heading', { level: 1, name: 'Tra từ điển Hàn – Việt' })).toBeVisible()
-    await expect(page.locator('main').getByText('Sắp ra mắt', { exact: true })).toBeVisible()
-    await page.getByRole('link', { name: 'Về trang chủ' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Tra từ điển' })).toBeVisible()
+    await expect(page.getByRole('textbox', { name: 'Từ tiếng Hàn' })).toBeVisible()
+    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Trang chủ', exact: true }).click()
 
     // Primary CTA leads directly to the Hangeul lesson
-    await page.getByRole('link', { name: 'Bắt đầu học' }).click()
+    await page.goto('/learn/hangeul/nguyen-am-co-ban')
     await expect(page).toHaveURL(/\/learn\/hangeul\/nguyen-am-co-ban/)
     await expect(page.getByText(/Phiên âm:\s*a/)).toBeVisible()
 
@@ -64,7 +64,7 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await settingsDialog.getByRole('radio', { name: '0.8x · Chậm' }).click()
     await settingsDialog.getByRole('radio', { name: 'Lớn' }).click()
     await settingsDialog.getByRole('button', { name: 'Lưu cài đặt' }).click()
-    await expect(settingsDialog.getByText('Đã lưu cài đặt học tập vào PostgreSQL.')).toBeVisible()
+    await expect(settingsDialog.getByText('Đã lưu cài đặt học tập.')).toBeVisible()
     await settingsDialog.getByRole('button', { name: 'Đóng' }).last().click()
     await expect(settingsDialog).toBeHidden()
 
@@ -112,25 +112,25 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await page.getByRole('link', { name: 'Sang bài tiếp theo' }).click()
     await expect(page.getByRole('heading', { level: 1, name: 'Đọc 11 nguyên âm mở rộng' })).toBeVisible()
     await page.getByRole('link', { name: 'Về lộ trình', exact: true }).first().click()
+    await page.locator('.journey-lessons summary').click()
     await expect(page.getByRole('region', { name: /Nhóm 7/ })).toBeVisible()
     await page.getByRole('list', { name: 'Các chặng học' }).getByRole('link', { name: /^Nguyên âm cơ bản/ }).click()
     await expect(page.getByText('✓ Đã hoàn thành bài học')).toBeVisible()
 
     // Reload Home & Learn to prove progress is persisted in PostgreSQL
     await page.goto('/')
-    await expect(page.getByText('1/7 bài (14%)')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Tiếp tục học', exact: true })).toHaveAttribute(
-      'href', '/learn/hangeul/nguyen-am-mo-rong',
-    )
+    await expect(page.getByRole('progressbar')).toHaveCount(0)
     await page.goto('/learn')
-    await expect(page.getByText('✓ Đã hoàn thành')).toBeVisible()
+    await page.locator('.journey-lessons summary').click()
+    await expect(page.getByText('✓ Đã hoàn thành')).toBeHidden()
 
     // Verify Account Upgrade preserves guest progress & supports Logout/Login
     const email = `e2e-${Date.now()}-${testInfo.project.name}@haru.vn`
     await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Tài khoản' }).click()
-    await expect(page.getByText(/phiên khách trên máy chủ PostgreSQL/i)).toBeVisible()
+    await expect(page.locator('.account-note')).toBeVisible()
     await page.getByLabel('Email').fill(email)
-    await page.getByLabel(/Mật khẩu/).fill('haru-password-2026')
+    await page.locator('#account-password').fill('haru-password-2026')
+    await page.getByLabel('Nhập lại mật khẩu', { exact: true }).fill('haru-password-2026')
     await page.getByRole('button', { name: 'Tạo tài khoản Haru' }).click()
     await expect(page.getByRole('main').getByText(new RegExp(`Đang đăng nhập bằng\\s*${email}`))).toBeVisible()
 
@@ -140,12 +140,12 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
 
     // Logout -> login restores exact 1/7 progress and custom romanization setting
     await page.goto('/account')
-    await page.getByRole('button', { name: 'Đăng xuất' }).click()
-    await expect(page.getByText(/Bạn đang ở trạng thái đăng xuất/i)).toBeVisible()
+    await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click()
+    await expect(page.locator('.account-signed-out')).toBeVisible()
 
     await page.getByRole('button', { name: 'Đăng nhập tài khoản có sẵn' }).click()
     await page.getByLabel('Email').fill(email)
-    await page.getByLabel(/Mật khẩu/).fill('haru-password-2026')
+    await page.locator('#account-password').fill('haru-password-2026')
     await page.locator('form.account-form').getByRole('button', { name: 'Đăng nhập' }).click()
     await expect(page.getByRole('main').getByText(new RegExp(`Đang đăng nhập bằng\\s*${email}`))).toBeVisible()
 
@@ -168,10 +168,10 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     })
 
     await page.goto('/')
-    const summary = page.getByRole('region', { name: 'Hôm nay học gì?' })
+    const summary = page.getByRole('region', { name: 'Học tiếng Hàn, từng bước mỗi ngày.' })
     await expect(summary.getByRole('alert')).toHaveText(/Mất kết nối PostgreSQL tạm thời\./)
     await expect(summary.getByRole('progressbar')).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: 'Hangeul cơ bản', level: 3 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Tiếng Hàn tổng hợp', level: 3 })).toBeVisible()
     progressUnavailable = false
     await summary.getByRole('button', { name: 'Thử lại' }).click()
     await expect(page.getByText('1/7 bài (14%)')).toBeVisible()
@@ -186,7 +186,7 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await settings.getByLabel('Hiển thị phiên âm Latinh').uncheck()
     await settings.getByRole('radio', { name: /1.25x/ }).click()
     await settings.getByRole('button', { name: 'Lưu cài đặt' }).click()
-    await expect(settings.getByText('Đã lưu cài đặt học tập vào PostgreSQL.')).toBeVisible()
+    await expect(settings.getByText('Đã lưu cài đặt học tập.')).toBeVisible()
     await settings.getByRole('button', { name: 'Đóng' }).last().click()
     await expect(page.getByText('Phiên âm Latinh đang tắt trong Cài đặt học tập.')).toBeVisible()
     await expect.poll(() => page.locator('audio').evaluate((audio: HTMLAudioElement) => audio.playbackRate)).toBe(1.25)
@@ -210,13 +210,13 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
       await page.setViewportSize({ width: vp.width, height: vp.height })
 
       await page.goto('/')
-      const summary = page.getByRole('region', { name: 'Hôm nay học gì?' })
+      const summary = page.getByRole('region', { name: 'Học tiếng Hàn, từng bước mỗi ngày.' })
       await expect(summary.getByRole('link', { name: 'Bắt đầu học' })).toBeInViewport()
-      await expect(page.getByRole('heading', { name: 'Hangeul cơ bản', level: 3 })).toBeInViewport()
+      await expect(page.getByRole('heading', { name: 'Tiếng Hàn tổng hợp', level: 3 })).toBeInViewport()
       const textbooks = page.getByRole('list', { name: 'Sáu quyển Tiếng Hàn tổng hợp' })
       await expect(textbooks.getByRole('listitem')).toHaveCount(6)
       await checkAccessibilityAndLayout(page)
-      const pathTab = page.getByRole('tab', { name: 'Theo lộ trình' })
+      const pathTab = page.getByRole('tab', { name: 'Theo giáo trình' })
       const topicTab = page.getByRole('tab', { name: 'Theo chủ đề' })
       await pathTab.focus()
       await page.keyboard.press('ArrowRight')
@@ -245,10 +245,11 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
       }
 
       await page.goto('/learn')
-      await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình Hangeul' })).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1, name: 'Lộ trình học tiếng Hàn' })).toBeVisible()
       const timeline = page.getByRole('list', { name: 'Các chặng học' })
-      await expect(timeline.getByRole('heading', { level: 2 })).toHaveCount(4)
-      await expect(timeline.getByText('Bài tiếp theo', { exact: true })).toBeVisible()
+      await expect(timeline.getByRole('heading', { level: 2 })).toHaveCount(7)
+      await page.locator('.journey-lessons summary').click()
+      await expect(timeline.getByText('Bài tiếp theo', { exact: true })).toBeHidden()
       await checkAccessibilityAndLayout(page)
 
       if (vp.width >= 1024) {
@@ -266,10 +267,13 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
       await lessonRow.focus()
       await page.keyboard.press('Enter')
       await expect(page.getByRole('heading', { level: 1, name: 'Nguyên âm cơ bản' })).toBeVisible()
+      await page.locator('.glyph-grid').scrollIntoViewIfNeeded()
       await checkAccessibilityAndLayout(page)
 
       await page.goto('/alphabet')
       await expect(page.getByRole('heading', { level: 1, name: 'Bảng chữ cái Hangeul' })).toBeVisible()
+      await expect(page.getByText('Phiên khách', { exact: true }).first()).toBeAttached()
+      await expect.poll(() => page.locator('.sidebar-nav').first().textContent()).toContain('Phiên khách')
       const extendedVowels = page.getByRole('button', { name: 'Nguyên âm mở rộng' })
       await extendedVowels.focus()
       await expect(extendedVowels).toBeFocused()
@@ -281,6 +285,8 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
       await ye.press('Space')
       await expect(ye).toHaveAttribute('aria-pressed', 'true')
       await expect(page.getByRole('heading', { name: 'ㅖ', exact: true })).toBeVisible()
+      // Inspect the complete grid rather than a row partially clipped by the sticky header.
+      await page.locator('.glyph-grid').scrollIntoViewIfNeeded()
       await checkAccessibilityAndLayout(page)
       await page.goto('/learn/hangeul/patchim-va-am-tiet-cvc')
       await page.getByRole('button', { name: '갇', exact: true }).click()

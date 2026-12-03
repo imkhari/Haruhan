@@ -1,11 +1,16 @@
+import { DeleteAccount } from '../src/delete-account'
 import { useState } from 'react'
 import { StyleSheet, Text, TextInput, View } from 'react-native'
+import { AccountSecurity } from '../src/account-security'
 import { useSession } from '../src/session-context'
-import { ActionButton, PrimaryLink, Screen, colors, styles } from '../src/ui'
+import { ActionButton, PrimaryLink, Screen, useUi, withInterfaceFont } from '../src/ui'
 
 type AuthMode = 'register' | 'login'
 
 export default function AccountScreen() {
+  const { colors, styles } = useUi()
+  const accountStyle = makeaccountStyle(colors)
+
   const {
     state,
     retryConnection,
@@ -18,22 +23,26 @@ export default function AccountScreen() {
   const [mode, setMode] = useState<AuthMode>('register')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmation, setConfirmation] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState<{ error: boolean; text: string } | null>(null)
 
   async function handleSubmit() {
     if (busy) return
+    if (mode === 'register' && password !== confirmation) { setStatus({ error: true, text: 'Hai mật khẩu chưa khớp.' }); return }
     setBusy(true)
     setStatus(null)
     try {
       if (mode === 'register') {
         await registerAccount(email, password)
-        setStatus({ error: false, text: 'Đã đăng ký và đồng bộ tài khoản với PostgreSQL.' })
+        setStatus({ error: false, text: 'Đã tạo tài khoản. Tiến độ học thử được giữ nguyên.' })
       } else {
         await loginAccount(email, password)
         setStatus({ error: false, text: 'Đăng nhập thành công.' })
       }
       setPassword('')
+      setConfirmation('')
     } catch (error) {
       setStatus({
         error: true,
@@ -79,20 +88,21 @@ export default function AccountScreen() {
       {state.status === 'ready' && !state.user.isGuest && (
         <View style={accountStyle.panel}>
           <Text style={styles.body}>✓ Đang đăng nhập bằng {state.user.email}.</Text>
-          <Text style={styles.body}>Tiến độ và cài đặt học tập được lưu trực tiếp trong PostgreSQL.</Text>
+          <Text style={styles.body}>Tiến độ và cài đặt được lưu theo tài khoản của bạn.</Text>
           <ActionButton label={busy ? 'Đang đăng xuất…' : 'Đăng xuất'} secondary disabled={busy} onPress={() => { void handleLogout() }} />
         </View>
       )}
 
+      {state.status === 'ready' && !state.user.isGuest && <><AccountSecurity /><DeleteAccount /></>}
       {(state.status === 'signed_out' || (state.status === 'ready' && state.user.isGuest)) && (
         <View style={accountStyle.panel}>
           {state.status === 'ready' && state.user.isGuest ? (
             <Text style={styles.body}>
-              Bạn đang dùng phiên khách trên máy chủ PostgreSQL. Tạo tài khoản để lưu tiến độ lâu dài trên nhiều thiết bị.
+              Bạn đang dùng phiên khách. Tạo tài khoản để lưu tiến độ lâu dài trên nhiều thiết bị.
             </Text>
           ) : (
             <>
-              <Text style={styles.body}>Bạn đang ở trạng thái đăng xuất.</Text>
+              <Text style={styles.body}>Bạn đã đăng xuất hoặc phiên hết hạn. Đăng nhập lại để mở tiến độ tài khoản; học thử sẽ tạo phiên khách riêng.</Text>
               <ActionButton label="Tiếp tục học thử (Khách)" secondary disabled={busy} onPress={() => { void startGuestSession() }} />
             </>
           )}
@@ -100,17 +110,19 @@ export default function AccountScreen() {
           <View style={styles.actionRow}>
             <ActionButton
               label="Đăng ký"
+              disabled={busy}
               secondary={mode !== 'register'}
               onPress={() => {
-                setMode('register')
+                setMode('register'); setPassword(''); setConfirmation('')
                 setStatus(null)
               }}
             />
             <ActionButton
               label="Đăng nhập"
+              disabled={busy}
               secondary={mode !== 'login'}
               onPress={() => {
-                setMode('login')
+                setMode('login'); setPassword(''); setConfirmation('')
                 setStatus(null)
               }}
             />
@@ -135,7 +147,8 @@ export default function AccountScreen() {
           <TextInput
             accessibilityLabel="Mật khẩu"
             style={accountStyle.input}
-            secureTextEntry
+            secureTextEntry={!showPassword}
+            maxLength={128}
             autoCapitalize="none"
             autoCorrect={false}
             editable={!busy}
@@ -144,6 +157,9 @@ export default function AccountScreen() {
             placeholder="••••••••"
           />
 
+          <ActionButton label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} secondary onPress={() => setShowPassword(!showPassword)} />
+          {mode === 'register' && <><Text style={styles.body}>Nhập lại mật khẩu</Text><TextInput accessibilityLabel="Nhập lại mật khẩu" style={accountStyle.input} secureTextEntry autoCapitalize="none" autoCorrect={false} maxLength={128} editable={!busy} value={confirmation} onChangeText={setConfirmation} /></>}
+          {mode === 'login' && <Text style={styles.body}>Đăng nhập mở tiến độ tài khoản có sẵn, không tự gộp tiến độ khách. Khôi phục mật khẩu qua email chưa được hỗ trợ trong bản thử nghiệm.</Text>}
           <ActionButton
             label={busy ? 'Đang xử lý…' : mode === 'register' ? 'Tạo tài khoản Haru' : 'Đăng nhập'}
             disabled={busy}
@@ -163,7 +179,7 @@ export default function AccountScreen() {
   )
 }
 
-const accountStyle = StyleSheet.create({
+const makeaccountStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   panel: { gap: 12, padding: 16, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   input: { minHeight: 48, padding: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.line, color: colors.ink, fontSize: 16 },
-})
+}), colors.fontFamily)

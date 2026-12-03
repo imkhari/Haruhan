@@ -11,7 +11,7 @@ import { findAudio, vocabItems, vocabTopics } from '../src/catalog'
 import { usePreferences } from '../src/preferences-context'
 import { Pronunciation, stopPronunciation } from '../src/pronunciation'
 import { useSession } from '../src/session-context'
-import { ActionButton, PrimaryLink, ProgressSummary, Screen, colors, styles } from '../src/ui'
+import { ActionButton, PrimaryLink, ProgressSummary, Screen, useUi, withInterfaceFont } from '../src/ui'
 
 type VocabLoadState =
   | { readonly status: 'loading' }
@@ -29,6 +29,9 @@ const PART_OF_SPEECH_VI: Record<VocabPartOfSpeech, string> = {
 }
 
 export default function VocabScreen() {
+  const { colors, styles } = useUi()
+  const vocabStyle = makevocabStyle(colors)
+
   const { state: sessionState, apiClient, retryConnection, startGuestSession, handleUnauthorized } = useSession()
   const { state: { preferences } } = usePreferences()
   const isLargeText = preferences.textScale === 'large'
@@ -248,7 +251,7 @@ export default function VocabScreen() {
   )
 }
 
-const vocabStyle = StyleSheet.create({
+const makevocabStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   card: {
     padding: 16,
     gap: 8,
@@ -278,4 +281,4 @@ const vocabStyle = StyleSheet.create({
     color: colors.ink,
     fontWeight: '700',
   },
-})
+}), colors.fontFamily)

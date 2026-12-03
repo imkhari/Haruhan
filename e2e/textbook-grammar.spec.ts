@@ -1,6 +1,9 @@
+import { registerProgressMember } from './progress-member'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => { await page.goto('/account'); await registerProgressMember(page) })
 
 const textbookCatalog = JSON.parse(readFileSync(new URL('../packages/content/data/textbook.json', import.meta.url), 'utf8')) as {
   units: { id: string; vocab: unknown[] }[]
@@ -60,15 +63,15 @@ test.describe('Step 4 Textbook & Grammar PostgreSQL flow', () => {
     await expect(page.getByText(/Chính xác! "한국"/)).toBeVisible()
 
     // Check Ngữ pháp tab inside the unit
-    await page.getByRole('tab', { name: /Ngữ pháp \(2\)/ }).click()
+    await page.getByRole('tab', { name: /^Ngữ pháp \(/ }).click()
     await expect(page.getByText('N + 입니다 / 입니까?')).toBeVisible()
 
     // Switch back to Từ vựng, queue the unit's words, and mark it completed
-    await page.getByRole('tab', { name: `Từ vựng (${firstUnitWordCount})` }).click()
+    await page.getByRole('tab', { name: /^Từ vựng \(/ }).click()
     await page.getByRole('button', { name: '★ Thêm cả bài vào ôn tập' }).click()
     await expect(page.getByText(`Đã đưa ${firstUnitWordCount} từ vựng của bài vào lịch ôn tập`, { exact: false })).toBeVisible()
 
-    await page.getByRole('button', { name: 'Đánh dấu hoàn thành bài' }).click()
+    await page.getByRole('button', { name: 'Tự đánh dấu hoàn thành bài' }).click()
     await expect(page.getByRole('button', { name: '✓ Đã hoàn thành bài' })).toBeDisabled()
 
     // Reload unit & verify volume progress saved in PostgreSQL

@@ -1,4 +1,7 @@
+import { registerProgressMember } from './progress-member'
 import { expect, test } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => { await page.goto('/account'); await registerProgressMember(page) })
 import { readFileSync } from 'node:fs'
 
 const catalog = JSON.parse(readFileSync(new URL('../packages/content/data/textbook.json', import.meta.url), 'utf8')) as { units: { id: string; vocab: unknown[] }[] }

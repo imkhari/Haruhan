@@ -15,7 +15,7 @@ import {
 import { lessonCatalog, textbookUnits, vocabItems } from '../src/catalog'
 import { usePreferences } from '../src/preferences-context'
 import { useSession } from '../src/session-context'
-import { ActionButton, PrimaryLink, ProgressSummary, Screen, colors, styles } from '../src/ui'
+import { ActionButton, PrimaryLink, ProgressSummary, Screen, useUi, withInterfaceFont } from '../src/ui'
 
 type ReviewLoadState =
   | { readonly status: 'loading' }
@@ -31,6 +31,9 @@ interface AnswerOutcome {
 }
 
 export default function ReviewScreen() {
+  const { colors, styles } = useUi()
+  const reviewStyle = makereviewStyle(colors)
+
   const { state: sessionState, apiClient, retryConnection, startGuestSession, handleUnauthorized } = useSession()
   const { state: { preferences } } = usePreferences()
   const isLargeText = preferences.textScale === 'large'
@@ -346,7 +349,7 @@ export default function ReviewScreen() {
   )
 }
 
-const reviewStyle = StyleSheet.create({
+const makereviewStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   card: {
     padding: 16,
     gap: 12,
@@ -394,4 +397,4 @@ const reviewStyle = StyleSheet.create({
     fontSize: 24,
     fontWeight: '700',
   },
-})
+}), colors.fontFamily)

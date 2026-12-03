@@ -1,3 +1,5 @@
+import { useStudy } from '../../src/study-context'
+import { STUDY_MODE_LABELS } from '@haru/learning'
 import {
   createGetTextbookOverview,
   type TextbookVolumeSummary,
@@ -8,7 +10,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { ApiRequestError, createHttpTextbookRepository } from '../../src/api'
 import { textbookUnits, textbookVolumes } from '../../src/catalog'
 import { useSession } from '../../src/session-context'
-import { ActionButton, PrimaryLink, ProgressSummary, Screen, colors, styles } from '../../src/ui'
+import { ActionButton, PrimaryLink, ProgressSummary, Screen, useUi, withInterfaceFont } from '../../src/ui'
 
 type LoadState =
   | { readonly status: 'loading' }
@@ -17,6 +19,11 @@ type LoadState =
   | { readonly status: 'ready'; readonly summary: TextbookVolumeSummary }
 
 export default function TextbookVolumeScreen() {
+  const { colors, styles } = useUi()
+  const volumeStyle = makevolumeStyle(colors)
+
+  const {entries,entriesStatus,refreshEntries}=useStudy()
+  useEffect(()=>{void refreshEntries().catch(()=>{})},[refreshEntries])
   const { volume: volumeSlug } = useLocalSearchParams<{ volume?: string }>()
   const volume = useMemo(
     () => textbookVolumes.find((entry) => entry.slug === volumeSlug),
@@ -111,6 +118,7 @@ export default function TextbookVolumeScreen() {
         </View>
       )}
 
+      {entriesStatus==='error'&&<ActionButton label="Tải lại vị trí bài học" secondary onPress={()=>{void refreshEntries().catch(()=>{})}}/>}
       {summary && (
         <>
           <ProgressSummary
@@ -130,7 +138,7 @@ export default function TextbookVolumeScreen() {
             </View>
           ) : (
             <View style={{ gap: 12 }}>
-              {summary.units.map(({ unit, vocabCount, knownVocabCount, completed }) => (
+              {summary.units.map(({ unit, vocabCount, knownVocabCount, completed, hasVocabActivity }) => (
                 <Link
                   key={unit.id}
                   href={{ pathname: '/textbook/[volume]/[slug]', params: { volume: volume.slug, slug: unit.slug } }}
@@ -146,11 +154,11 @@ export default function TextbookVolumeScreen() {
                           <Text accessibilityLanguage="ko-KR" style={volumeStyle.unitKo}>{unit.titleKo}</Text>
                           <View style={[styles.badge, completed ? styles.badgeDone : styles.badgeTodo]}>
                             <Text style={[styles.badgeText, completed ? styles.badgeDoneText : styles.badgeTodoText]}>
-                              {completed ? '✓ Hoàn thành' : `Bài ${unit.order}`}
+                              {completed?'✓ Hoàn thành':(hasVocabActivity||entries.some((c)=>c.module==='textbook'&&c.lessonId===unit.id))?'Đang học':entriesStatus==='ready'?'Chưa học':entriesStatus==='error'?'Chưa tải vị trí':'Đang tải vị trí…'}
                             </Text>
                           </View>
                         </View>
-                        <Text style={styles.lessonTitle}>{unit.titleVi}</Text>
+                        <Text style={styles.lessonTitle}>{unit.titleVi}</Text>{(()=>{const cp=entries.find((c)=>c.module==='textbook'&&c.lessonId===unit.id);return cp?<Text style={styles.sample}>{STUDY_MODE_LABELS[cp.mode]}</Text>:null})()}
                         <Text style={styles.sample}>
                           {vocabCount} từ vựng · {unit.grammar.length} ngữ pháp · Đã thuộc {knownVocabCount}/{vocabCount}
                         </Text>
@@ -167,7 +175,7 @@ export default function TextbookVolumeScreen() {
   )
 }
 
-const volumeStyle = StyleSheet.create({
+const makevolumeStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   card: {
     padding: 16,
     borderRadius: 16,
@@ -203,4 +211,4 @@ const volumeStyle = StyleSheet.create({
     fontWeight: '700',
     fontSize: 16,
   },
-})
+}), colors.fontFamily)

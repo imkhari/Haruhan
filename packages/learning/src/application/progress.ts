@@ -110,6 +110,15 @@ export function createSubmitLessonQuiz(
         completion: persisted.completion,
       }
     },
-    retrySave: (lessonId: string): Promise<SaveCompletionResult> => saveCompletion(lessonId),
+    retrySave: async (lessonId: string): Promise<SaveCompletionResult> => {
+      // A failed response can follow a committed write. Reconcile before resubmitting.
+      try {
+        const existing = (await progressRepository.listCompleted()).find((item) => item.lessonId === lessonId)
+        if (existing) return { ok: true, completion: existing }
+        return saveCompletion(lessonId)
+      } catch (error) {
+        return { ok: false, errorMessage: error instanceof Error ? error.message : 'Chưa kiểm tra được tiến độ. Hãy thử lại.' }
+      }
+    },
   }
 }

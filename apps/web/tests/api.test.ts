@@ -85,7 +85,7 @@ describe('Web HTTP adapter for PostgreSQL backend', () => {
         audioSpeed: 1.25,
         textScale: 'large',
       }),
-    ).toEqual({ showRomanization: false, audioSpeed: 1.25, textScale: 'large' })
+    ).toEqual({ showRomanization: false, audioSpeed: 1.25, textScale: 'large', theme: 'light', accentColor: 'cyan', interfaceFont: 'noto' })
     expect(await vocabRepo.listLearned()).toEqual([
       { vocabId: 'annyeonghaseyo', topicId: 'greetings', learnedAt: '2026-11-29T01:00:00.000Z' },
     ])
