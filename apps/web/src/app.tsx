@@ -1,3 +1,5 @@
+import { DictionaryProvider } from './use-dictionary'
+import { DictionaryPage } from './dictionary'
 import { StudyProvider } from './study-context'
 import { ConnectionStatus } from './connection-status'
 import { AlphabetPage } from './alphabet'
@@ -83,16 +85,7 @@ function ScopedLearningApp() {
             <Route path="/grammar/:volume/:unit/:point" element={<GrammarPage />} />
             <Route path="/coming/:feature" element={<ModulePlaceholderPage title="Tính năng đang được chuẩn bị" subtitle="Haru đang phát triển tính năng này." plannedFocus="Bạn có thể tiếp tục học với giáo trình hiện có." />} />
             <Route path="/review" element={<ReviewPage />} />
-            <Route
-              path="/dictionary"
-              element={(
-                <ModulePlaceholderPage
-                  title="Tra từ điển Hàn – Việt"
-                  subtitle="Tìm nghĩa tiếng Việt, cách chia cơ bản và ví dụ sử dụng thực tế."
-                  plannedFocus="Mục tra từ điển sẽ sẵn sàng ở chặng mở rộng dữ liệu máy chủ."
-                />
-              )}
-            />
+            <Route path="/dictionary" element={<DictionaryPage />} />
             <Route path="/account" element={<AccountScreen />} />
             <Route path="/support" element={<SupportPage />} />
             <Route path="*" element={<NotFound />} />
@@ -106,7 +99,7 @@ function ScopedLearningApp() {
 export function App() {
   return (
     <SessionProvider>
-      <ScopedLearningApp />
+      <DictionaryProvider><ScopedLearningApp /></DictionaryProvider>
     </SessionProvider>
   )
 }

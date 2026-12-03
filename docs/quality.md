@@ -32,3 +32,10 @@
 ## Khách và cài đặt thiết bị
 
 `e2e/visitor-settings.spec.ts`: Trang chủ không có banner đăng nhập; không có phiên vẫn preview/lưu/reload theme; đóng không lưu hoàn tác; badge mốc giữ bảy màu. Các test tiến độ dùng fixture thành viên để phân biệt với khách. `roadmap-settings.spec.ts` đo mép phải badge và CTA tại768/1440; axe kiểm tra panel settings không bị footer che tùy chọn.
+
+
+## Kiểm tra từ điển
+
+Bản local2026-12-03 tích hợp NIKL Hàn–Việt trên Web/Expo theo ADR0007. Tìm từ mục tiếng Hàn, kết quả theo nguồn, guest dùng được; key chỉ server. Không migration, không lưu tiến độ/lịch sử tra trên thiết bị. Phạm vi, kiểm tra và phần nối tiếp tại [dictionary-release.md](dictionary-release.md), hợp đồng tại [ADR0007](adr/0007-korean-dictionary.md). Chưa deploy staging lượt này.
+
+`e2e/dictionary.spec.ts` dùng fixture test-only cho nghĩa/linknguồn/lỗi và axe360/768/1440, theme tối/cam; trì hoãn guest bootstrap để kiểm chứng không mất kết quả. `apps/api/tests/dictionary.test.ts` kiểm tra XML/DTD, input, thiếu key, rate limit và lỗi nguồn; live smoke kiểm tra riêng, không biến response thật thành fixture.

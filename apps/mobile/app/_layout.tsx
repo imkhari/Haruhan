@@ -1,3 +1,4 @@
+import { DictionaryProvider } from '../src/use-dictionary'
 import { useFonts } from 'expo-font'
 import noto from '../assets/fonts/NotoSans.ttf'
 import itim from '../assets/fonts/Itim-Regular.ttf'
@@ -57,5 +58,5 @@ function AppStack() {
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({ NotoSans: noto, Itim: itim, Baloo2: baloo })
   if (!fontsLoaded && !fontError) return <View><Text>Đang tải phông chữ…</Text></View>
-  return <SafeAreaProvider><SessionProvider><ScopedApp /></SessionProvider></SafeAreaProvider>
+  return <SafeAreaProvider><SessionProvider><DictionaryProvider><ScopedApp /></DictionaryProvider></SessionProvider></SafeAreaProvider>
 }

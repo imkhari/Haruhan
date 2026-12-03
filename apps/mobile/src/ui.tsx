@@ -33,7 +33,8 @@ export const colors = {
 export function Screen({
   children,
   scrollRef,
-}: PropsWithChildren<{ scrollRef?: RefObject<ScrollViewInstance | null> }>) {
+  compact = false,
+}: PropsWithChildren<{ scrollRef?: RefObject<ScrollViewInstance | null>; compact?: boolean }>) {
   const { styles } = useUi()
 
   const insets = useSafeAreaInsets()
@@ -43,6 +44,7 @@ export function Screen({
       style={styles.screen}
       contentContainerStyle={[
         styles.screenContent,
+        compact && { gap: 10 },
         { paddingBottom: Math.max(24, insets.bottom + 16) },
       ]}
     >

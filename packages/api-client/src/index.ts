@@ -1,3 +1,4 @@
+import { dictionaryResponse } from './dictionary-schema'
 import { checkpointSchema, checkpointResponse, checkpointsResponse, viewedResponse } from './study-schema'
 import type { StudyDraft, StudyModule, StudyCheckpoint, StudyRepository } from '@haru/learning'
 import {
@@ -115,6 +116,7 @@ export function createHaruApiClient(options: {
   }
 
   return {
+    async searchDictionary(query:string,page=1) { return dictionaryResponse.parse(await request(`/dictionary?q=${encodeURIComponent(query)}&page=${page}`)) },
     async getStudyCheckpoint(module: StudyModule, lessonId: string): Promise<StudyCheckpoint | null> { return checkpointResponse.parse(await request(`/study/checkpoints/${module}/${encodeURIComponent(lessonId)}`)).checkpoint },
     async getStudyResume(): Promise<StudyCheckpoint|null> { return checkpointResponse.parse(await request('/study/resume')).checkpoint },
     async listStudyCheckpoints(): Promise<readonly StudyCheckpoint[]> { return checkpointsResponse.parse(await request('/study/checkpoints')).checkpoints },

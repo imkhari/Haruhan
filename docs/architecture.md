@@ -39,3 +39,8 @@ docs/                    # Tài liệu sản phẩm, UX, ADR, chất lượng v�
 Domain types, giải quyết ID/fallback, deck và chọn bài tiếp theo ở `packages/learning/src/domain/study.ts`; writer CAS/coalescing không phụ thuộc UI ở `application/study.ts`. `StudyRepository` được nối bởi `createHttpStudyRepository`. Hai app có StudyProvider trong scope danh tính/token, writer cache trong bộ nhớ qua điều hướng và hook theo dõi thay đổi ngữ nghĩa; không lưu tiến độ vào storage thiết bị.
 
 API tách `apps/api/src/study-routes.ts` với `/study/resume`, `/study/checkpoints`, `/study/checkpoints/:module/:lessonId` và `/study/grammar/:unitId/:pointId`. Migration 004 tạo hai bảng mới cùng index/sequence. Đọc/ghi luôn theo user_id server, payload bounded/strict, item thuộc đúng bài, CAS và UUID idempotency. Xem [ADR 0004](adr/0004-study-checkpoints.md).
+
+
+## Adapter từ điển
+
+Bản local2026-12-03 tích hợp NIKL Hàn–Việt trên Web/Expo theo ADR0007. Tìm từ mục tiếng Hàn, kết quả theo nguồn, guest dùng được; key chỉ server. Không migration, không lưu tiến độ/lịch sử tra trên thiết bị. Phạm vi, kiểm tra và phần nối tiếp tại [dictionary-release.md](dictionary-release.md), hợp đồng tại [ADR0007](adr/0007-korean-dictionary.md). Chưa deploy staging lượt này.

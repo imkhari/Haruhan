@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export interface ApiConfig {
+  readonly dictionaryApiKey?: string
   readonly databaseUrl: string
   readonly port: number
   readonly authSecret: string
@@ -68,6 +69,7 @@ export function loadApiConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
   }
 
   return {
+    dictionaryApiKey: env.KRDICT_API_KEY?.trim() || undefined,
     databaseUrl,
     port,
     authSecret,

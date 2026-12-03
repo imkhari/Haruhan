@@ -8,6 +8,7 @@ const pool = new Pool({ connectionString: config.databaseUrl, connectionTimeoutM
 
 const server = createApiServer({
   pool,
+  dictionary: { apiKey: config.dictionaryApiKey },
   authSecret: config.authSecret,
   corsOrigins: config.corsOrigins,
   enableLogging: true,

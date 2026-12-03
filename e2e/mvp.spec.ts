@@ -45,11 +45,11 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     await expect(pathTab).toHaveAttribute('aria-selected', 'true')
     await expect(page.getByRole('heading', { level: 3, name: 'Tiếng Hàn tổng hợp' })).toBeVisible()
 
-    // Check placeholder routes render coming-soon guidance without 404
+    // Dictionary route now offers a real search form without sign-in gating
     await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Tra từ điển' }).click()
-    await expect(page.getByRole('heading', { level: 1, name: 'Tra từ điển Hàn – Việt' })).toBeVisible()
-    await expect(page.locator('main').getByText('Sắp ra mắt', { exact: true })).toBeVisible()
-    await page.getByRole('link', { name: 'Về trang chủ' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Tra từ điển' })).toBeVisible()
+    await expect(page.getByRole('textbox', { name: 'Từ tiếng Hàn' })).toBeVisible()
+    await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Trang chủ', exact: true }).click()
 
     // Primary CTA leads directly to the Hangeul lesson
     await page.goto('/learn/hangeul/nguyen-am-co-ban')

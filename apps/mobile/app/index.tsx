@@ -17,7 +17,7 @@ const TOPICS = [
   { id: 't-vocab', title: 'Từ vựng', href: '/vocab' as const, active: vocabItems.length > 0 },
   { id: 't-grammar', title: 'Ngữ pháp', href: '/grammar' as const, active: textbookUnits.length > 0 },
   { id: 't-review', title: 'Ôn tập', href: '/review' as const, active: lessonCatalog.list().length > 0 || vocabItems.length > 0 || textbookUnits.length > 0 },
-  { id: 't-dict', title: 'Tra từ điển', href: '/dictionary' as const, active: false },
+  { id: 't-dict', title: 'Tra từ điển', href: '/dictionary' as const, active: true },
 ] as const
 
 export default function HomeScreen() {
