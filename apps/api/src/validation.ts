@@ -48,3 +48,12 @@ export const submitReviewBodySchema = z.object({
 export const textbookVocabStateBodySchema = z.object({
   status: z.enum(['known', 'unknown']),
 })
+
+export const changePasswordSchema = z.object({
+  currentPassword: passwordSchema,
+  newPassword: passwordSchema,
+}).refine((value) => value.currentPassword !== value.newPassword, {
+  message: 'Mật khẩu mới cần khác mật khẩu hiện tại.',
+})
+
+export const deleteAccountSchema = z.object({ password: passwordSchema, confirmation: z.literal('XÓA') })

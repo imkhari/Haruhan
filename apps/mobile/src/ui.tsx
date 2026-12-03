@@ -1,3 +1,4 @@
+import { ConnectionStatus } from './connection-status'
 import type { PropsWithChildren, RefObject } from 'react'
 import { Link } from 'expo-router'
 import type { Href } from 'expo-router'
@@ -39,6 +40,7 @@ export function Screen({
         { paddingBottom: Math.max(24, insets.bottom + 16) },
       ]}
     >
+      <ConnectionStatus />
       {children}
     </ScrollView>
   )

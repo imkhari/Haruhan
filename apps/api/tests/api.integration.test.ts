@@ -171,6 +171,70 @@ describe('Backend API PostgreSQL integration tests', () => {
     ])
   })
 
+  it('changes passwords atomically, revokes other sessions, and isolates accounts', async () => {
+    const register = async (email: string) => (await app.inject({ method: 'POST', url: '/auth/register', payload: { email, password: 'old-password-123' } })).json<{ token: string; user: { id: string } }>()
+    const a = await register('security-a@example.test'), b = await register('security-b@example.test')
+    const headers = { authorization: `Bearer ${a.token}` }
+    const other = (await app.inject({ method: 'POST', url: '/auth/login', payload: { email: 'security-a@example.test', password: 'old-password-123' } })).json<{ token: string }>()
+    await app.inject({ method: 'POST', url: '/progress/lessons/hangeul-basic-vowels/complete', headers, payload: {} })
+    const change = (currentPassword: string, newPassword: string) => app.inject({ method: 'POST', url: '/auth/change-password', headers, payload: { currentPassword, newPassword } })
+    expect((await change('wrong-password', 'new-password-123')).statusCode).toBe(400)
+    expect((await change('old-password-123', 'short')).statusCode).toBe(400)
+    expect((await change('old-password-123', 'old-password-123')).statusCode).toBe(400)
+    const changes = await Promise.all([change('old-password-123', 'new-password-123'), change('old-password-123', 'another-password-123')])
+    expect(changes.map((r) => r.statusCode).sort()).toEqual([200, 400])
+    expect((await app.inject({ url: '/auth/me', headers: { authorization: `Bearer ${other.token}` } })).statusCode).toBe(401)
+    expect((await app.inject({ url: '/auth/me', headers })).statusCode).toBe(200)
+    expect((await app.inject({ url: '/auth/me', headers: { authorization: `Bearer ${b.token}` } })).statusCode).toBe(200)
+    expect((await app.inject({ url: '/progress', headers })).json().completions).toHaveLength(1)
+    expect((await app.inject({ method: 'POST', url: '/auth/login', payload: { email: 'security-a@example.test', password: 'old-password-123' } })).statusCode).toBe(401)
+    const winningPassword = changes[0].statusCode === 200 ? 'new-password-123' : 'another-password-123'
+    const login = await app.inject({ method: 'POST', url: '/auth/login', payload: { email: 'security-a@example.test', password: winningPassword } })
+    expect(login.statusCode).toBe(200)
+    expect((await app.inject({ method: 'POST', url: '/auth/logout-others', headers, payload: {} })).statusCode).toBe(200)
+    expect((await app.inject({ url: '/auth/me', headers: { authorization: `Bearer ${login.json().token}` } })).statusCode).toBe(401)
+    expect((await app.inject({ url: '/auth/me', headers })).statusCode).toBe(200)
+  })
+
+  it('rolls back account deletion when a dependent delete fails', async () => {
+    const account = (await app.inject({ method: 'POST', url: '/auth/register', payload: { email: 'rollback@example.test', password: 'password-123' } })).json()
+    const headers = { authorization: `Bearer ${account.token}` }
+    await pool.query("INSERT INTO lesson_progress (user_id, lesson_id) VALUES ($1, 'hangeul-basic-vowels')", [account.user.id])
+    await pool.query("CREATE FUNCTION reject_test_delete() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'test delete failure'; END $$")
+    await pool.query('CREATE TRIGGER fail_delete BEFORE DELETE ON lesson_progress FOR EACH ROW EXECUTE FUNCTION reject_test_delete()')
+    try {
+      expect((await app.inject({ method: 'POST', url: '/auth/delete-account', headers, payload: { password: 'password-123', confirmation: 'XÓA' } })).statusCode).toBe(500)
+      expect((await app.inject({ url: '/auth/me', headers })).statusCode).toBe(200)
+      expect((await app.inject({ url: '/progress', headers })).json().completions).toHaveLength(1)
+    } finally {
+      await pool.query('DROP TRIGGER fail_delete ON lesson_progress')
+      await pool.query('DROP FUNCTION reject_test_delete()')
+    }
+  })
+
+  it('deletes only a confirmed registered account and cascades all learning data', async () => {
+    const guest = (await app.inject({ method: 'POST', url: '/auth/guest', payload: {} })).json()
+    expect((await app.inject({ method: 'POST', url: '/auth/delete-account', headers: { authorization: `Bearer ${guest.token}` }, payload: { password: 'password-123', confirmation: 'XÓA' } })).statusCode).toBe(403)
+    const a = (await app.inject({ method: 'POST', url: '/auth/register', payload: { email: 'delete@example.test', password: 'password-123' } })).json()
+    const headers = { authorization: `Bearer ${a.token}` }
+    const id = a.user.id
+    await pool.query("INSERT INTO lesson_progress (user_id, lesson_id) VALUES ($1, 'hangeul-basic-vowels')", [id])
+    await pool.query("INSERT INTO vocab_progress (user_id, vocab_id, topic_id) VALUES ($1, 'vocab', 'topic')", [id])
+    await pool.query("INSERT INTO review_records (user_id, item_type, item_id) VALUES ($1, 'lesson', 'hangeul-basic-vowels')", [id])
+    await pool.query("INSERT INTO textbook_unit_progress (user_id, unit_id) VALUES ($1, 'unit')", [id])
+    await pool.query("INSERT INTO textbook_vocab_states (user_id, vocab_id, unit_id, status) VALUES ($1, 'word', 'unit', 'known')", [id])
+    const remove = (password: string, confirmation: string) => app.inject({ method: 'POST', url: '/auth/delete-account', headers, payload: { password, confirmation } })
+    expect((await remove('password-123', 'wrong')).statusCode).toBe(400)
+    expect((await remove('wrong-password', 'XÓA')).statusCode).toBe(400)
+    expect((await remove('password-123', 'XÓA')).statusCode).toBe(200)
+    for (const table of ['sessions', 'lesson_progress', 'vocab_progress', 'review_records', 'textbook_unit_progress', 'textbook_vocab_states', 'learning_preferences']) {
+      expect((await pool.query(`SELECT COUNT(*)::int AS count FROM ${table} WHERE user_id = $1`, [id])).rows[0].count).toBe(0)
+    }
+    expect((await app.inject({ url: '/auth/me', headers })).statusCode).toBe(401)
+    expect((await app.inject({ url: '/auth/me', headers: { authorization: `Bearer ${guest.token}` } })).statusCode).toBe(200)
+    expect((await app.inject({ method: 'POST', url: '/auth/login', payload: { email: 'delete@example.test', password: 'password-123' } })).statusCode).toBe(401)
+  })
+
   it('keeps the earliest completion timestamp on repeat and concurrent completion requests', async () => {
     const guestRes = await app.inject({ method: 'POST', url: '/auth/guest' })
     const { token } = guestRes.json<{ token: string }>()

@@ -128,9 +128,10 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
     // Verify Account Upgrade preserves guest progress & supports Logout/Login
     const email = `e2e-${Date.now()}-${testInfo.project.name}@haru.vn`
     await page.getByLabel('Thanh bên Haru').getByRole('link', { name: 'Tài khoản' }).click()
-    await expect(page.getByText(/phiên khách trên máy chủ PostgreSQL/i)).toBeVisible()
+    await expect(page.locator('.account-note')).toBeVisible()
     await page.getByLabel('Email').fill(email)
-    await page.getByLabel(/Mật khẩu/).fill('haru-password-2026')
+    await page.locator('#account-password').fill('haru-password-2026')
+    await page.getByLabel('Nhập lại mật khẩu', { exact: true }).fill('haru-password-2026')
     await page.getByRole('button', { name: 'Tạo tài khoản Haru' }).click()
     await expect(page.getByRole('main').getByText(new RegExp(`Đang đăng nhập bằng\\s*${email}`))).toBeVisible()
 
@@ -140,12 +141,12 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
 
     // Logout -> login restores exact 1/7 progress and custom romanization setting
     await page.goto('/account')
-    await page.getByRole('button', { name: 'Đăng xuất' }).click()
-    await expect(page.getByText(/Bạn đang ở trạng thái đăng xuất/i)).toBeVisible()
+    await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click()
+    await expect(page.locator('.account-signed-out')).toBeVisible()
 
     await page.getByRole('button', { name: 'Đăng nhập tài khoản có sẵn' }).click()
     await page.getByLabel('Email').fill(email)
-    await page.getByLabel(/Mật khẩu/).fill('haru-password-2026')
+    await page.locator('#account-password').fill('haru-password-2026')
     await page.locator('form.account-form').getByRole('button', { name: 'Đăng nhập' }).click()
     await expect(page.getByRole('main').getByText(new RegExp(`Đang đăng nhập bằng\\s*${email}`))).toBeVisible()
 

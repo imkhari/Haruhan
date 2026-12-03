@@ -25,3 +25,11 @@ docs/                    # Tài liệu sản phẩm, UX, ADR, chất lượng v�
 - Khi người học đăng ký (`POST /auth/register`) trong khi đang giữ phiên khách hợp lệ, server nâng cấp chính `user_id` đó thành tài khoản email/mật khẩu (băm `scrypt`) và giữ nguyên toàn bộ tiến độ lẫn cài đặt.
 - Đổi phiên (`login`, `logout`, `register`) tạo lại khóa phiên giao diện (`key={sessionKey}`) để ngăn rò rỉ dữ liệu bộ nhớ giữa User A và User B.
 - Mất kết nối API/PostgreSQL không bao giờ ghi âm thầm vào IndexedDB hay SQLite; giao diện luôn hiện thông báo lỗi kèm nút **Thử lại**.
+
+## Tài khoản và kết nối (2026-12-03)
+
+- `POST /auth/change-password` xác minh mật khẩu hiện tại, cập nhật scrypt trong transaction và thu hồi các phiên khác; giữ phiên hiện tại và dữ liệu học. Đăng nhập và thao tác bảo mật khóa hàng user để tuần tự hóa thay đổi credentials.
+- `POST /auth/logout-others` thu hồi các phiên khác theo user_id xác thực. `POST /auth/delete-account` yêu cầu mật khẩu và chuỗi xác nhận `XÓA`, xóa user cùng dữ liệu phụ thuộc qua khóa ngoại CASCADE trong transaction. Endpoint có rate limit; không nhận user_id từ client.
+- Phiên hết hạn/thu hồi chuyển sang đăng xuất, không tự tạo guest. Client lưu dấu `signed_out` trong kho token để giữ lựa chọn qua reload/khởi động lại; đây không phải lưu tiến độ offline.
+- HTTP client dùng chung báo request chậm sau 8 giây, timeout 75 giây bao gồm đọc body, dùng AbortController và dọn timer. Không tự retry request ghi. Cài đặt và đáp án giữ trong bộ nhớ giao diện khi mạng lỗi; retry lưu quiz đọc lại tiến độ trước khi ghi để xử lý trường hợp response mất sau commit.
+- Khôi phục mật khẩu qua email chưa triển khai vì chưa có domain/dịch vụ gửi. Không có reset token hay đường vòng xác thực.

@@ -11,3 +11,7 @@ Haru là ứng dụng học tiếng Hàn cho người Việt trên Web responsiv
 - **Lộ trình và bài học Hangeul (`/learn`, `/learn/hangeul/:slug`):** chọn ký tự, nghe phát âm chuẩn với ghi nguồn đầy đủ, làm quiz nhận diện, xem giải thích từng câu và lưu hoàn thành về PostgreSQL.
 - **Cài đặt học tập (`learning_preferences`):** đồng bộ PostgreSQL qua tài khoản/phiên: bật/tắt phiên âm Latinh, tốc độ phát âm (`0.8x`, `1.0x`, `1.25x`), và cỡ chữ tiếng Hàn (`Tiêu chuẩn` / `Lớn`), áp dụng ngay vào bài học.
 - **Tài khoản (`/account`):** cho phép học thử ngay bằng phiên khách trên server hoặc đăng ký/đăng nhập email + mật khẩu để đồng bộ tiến độ giữa các thiết bị.
+
+## Hoàn thiện tài khoản trước release
+
+Bản local bổ sung xác nhận mật khẩu khi đăng ký, đổi mật khẩu có xác minh mật khẩu cũ, đăng xuất thiết bị khác và xóa tài khoản có xác nhận. Giữ tiến độ guest khi đăng ký mới; không tự gộp khi đăng nhập tài khoản có sẵn. Phiên hết hạn không tự chuyển sang guest. Phản hồi mạng chậm/timeout rõ ràng, không tự gửi lại thao tác ghi; giữ đáp án quiz khi lưu lỗi. Khôi phục mật khẩu qua email chưa khả dụng do chưa có dịch vụ gửi và tên miền riêng.

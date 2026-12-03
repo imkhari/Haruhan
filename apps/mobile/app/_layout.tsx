@@ -3,15 +3,23 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { NavigationMenu } from '../src/navigation-menu'
 import { LearningProvider } from '../src/learning-context'
 import { PreferencesProvider } from '../src/preferences-context'
-import { SessionProvider } from '../src/session-context'
+import { SessionProvider, useSession } from '../src/session-context'
 import { colors } from '../src/ui'
 
-export default function RootLayout() {
+function ScopedApp() {
+  const { state } = useSession()
+  const sessionKey = state.status === 'ready' ? state.user.id : state.status
   return (
-    <SafeAreaProvider>
-      <SessionProvider>
-        <PreferencesProvider>
+        <PreferencesProvider key={sessionKey}>
           <LearningProvider>
+            <AppStack />
+          </LearningProvider>
+        </PreferencesProvider>
+  )
+}
+
+function AppStack() {
+  return (
             <Stack
               screenOptions={{
                 headerStyle: { backgroundColor: colors.background },
@@ -34,9 +42,9 @@ export default function RootLayout() {
               <Stack.Screen name="settings" options={{ title: 'Cài đặt học tập', presentation: 'modal' }} />
               <Stack.Screen name="account" options={{ title: 'Tài khoản' }} />
             </Stack>
-          </LearningProvider>
-        </PreferencesProvider>
-      </SessionProvider>
-    </SafeAreaProvider>
   )
+}
+
+export default function RootLayout() {
+  return <SafeAreaProvider><SessionProvider><ScopedApp /></SessionProvider></SafeAreaProvider>
 }

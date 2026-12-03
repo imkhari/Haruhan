@@ -32,6 +32,16 @@ describe('Backend API unit tests (auth, validation, rate limit, boundary guards)
     }
   })
 
+  it('rate limits account-management endpoints and requires a session', async () => {
+    const app = createApiServer({ pool: {} as Pool, authSecret: 'unit-secret-0123456789abcdef', rateLimit: { maxRequests: 1, windowMs: 60_000 } })
+    try {
+      for (const url of ['/auth/change-password', '/auth/logout-others', '/auth/delete-account']) {
+        expect((await app.inject({ method: 'POST', url, payload: {} })).statusCode).toBe(401)
+        expect((await app.inject({ method: 'POST', url, payload: {} })).statusCode).toBe(429)
+      }
+    } finally { await app.close() }
+  })
+
   it('hashes passwords with per-user scrypt salts and verifies in constant time', async () => {
     const hashA = await hashPassword('HaruKorean2026!')
     const hashB = await hashPassword('HaruKorean2026!')

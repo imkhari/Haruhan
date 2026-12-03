@@ -36,6 +36,7 @@ export function createMobileApiClient(options: {
   baseUrl: string
   getToken?: () => string | null
   fetchImpl?: typeof fetch
+  onSlowRequestChange?: (delta: number) => void
 }): HaruApiClient {
   return createHaruApiClient(options)
 }

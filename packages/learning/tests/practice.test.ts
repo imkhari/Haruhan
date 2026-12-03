@@ -180,6 +180,17 @@ describe('Quiz submission and learning path progress', () => {
     })
   })
 
+  it('reconciles a committed completion before retrying an uncertain save', async () => {
+    const completion = { lessonId: sampleLesson.id, completedAt: '2026-11-29T00:00:10.000Z' }
+    let writes = 0
+    const submitQuiz = createSubmitLessonQuiz({
+      listCompleted: async () => [completion],
+      markCompleted: async () => { writes++; return completion },
+    })
+    expect(await submitQuiz.retrySave(sampleLesson.id)).toEqual({ ok: true, completion })
+    expect(writes).toBe(0)
+  })
+
   it('groups legacy and new lessons and distinguishes positional next from unfinished next', async () => {
     const second = { ...secondLesson, groupId: 'extended-vowels' }
     const catalog = createLessonCatalog([second, sampleLesson])

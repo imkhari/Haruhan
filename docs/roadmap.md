@@ -41,3 +41,11 @@ Từ ngày 2026-11-29, Haru dừng hoàn toàn chuỗi P04/P05 cũ (Supabase, In
 ## Chuẩn bị staging 0 đồng (2026-12-02)
 
 Người dùng yêu cầu không phát sinh chi phí, đã có Cloudflare Free; email hỗ trợ là `letuankhai.hk@gmail.com`. Đang chuẩn bị cấu hình Web static tại Cloudflare; API Fastify/PostgreSQL giữ kiến trúc hiện tại. Người dùng đã chọn Render Free + Neon Free (2026-12-03); đã tạo branch Neon staging riêng và áp dụng schema 001–003, đã triển khai và kiểm tra API/Web online, lưu quiz/cài đặt qua reload và cô lập hai phiên khách đạt. Link và bằng chứng tại docs/staging.md. Production kiểm tra origin HTTPS, secret và port; `/live` kiểm tra tiến trình, `/health` kiểm tra PostgreSQL. Theo dõi phần còn lại tại [staging](staging.md). Quên mật khẩu, xóa tài khoản, kiểm thử phát hành và vận hành vẫn chưa hoàn thành.
+
+## Tài khoản và phục hồi kết nối (đã kiểm tra local)
+
+Phạm vi: xác nhận mật khẩu đăng ký, đổi mật khẩu, thu hồi phiên khác, xóa tài khoản có xác minh, trạng thái phiên hết hạn, HTTP timeout/cold start và giữ phản hồi quiz. Chưa commit/deploy các thay đổi này. Đã đạt 70 unit/integration, 52 E2E Chromium/WebKit, lint/typecheck, build API/Web và export Expo iOS/Android. Bằng chứng và giới hạn kiểm chứng tại [bàn giao tài khoản](account-release.md).
+
+| Mã | Quyết định còn mở | Điều kiện tiếp tục |
+|---|---|---|
+| D07 | Khôi phục mật khẩu qua email chưa khả dụng; chưa có domain và dịch vụ gửi | Chọn dịch vụ gửi phù hợp ngân sách 0đ, xác minh người gửi, cấu hình secret server; thiết kế token một lần có hạn và kiểm thử chống dò tài khoản trước khi bật UI |

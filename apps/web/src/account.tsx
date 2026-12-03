@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { DeleteAccount } from './delete-account'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
+import { AccountSecurity } from './account-security'
 import { useSession } from './session-context'
 
 type AuthMode = 'register' | 'login'
@@ -17,13 +19,21 @@ export function AccountScreen() {
   const [mode, setMode] = useState<AuthMode>('register')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmation, setConfirmation] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [busy, setBusy] = useState(false)
   const [statusMessage, setStatusMessage] = useState<{ error: boolean; text: string } | null>(null)
+
+  const statusRef = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (statusMessage?.error) statusRef.current?.focus() }, [statusMessage])
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     if (busy) return
 
+    if (mode === 'register' && password !== confirmation) {
+      setStatusMessage({ error: true, text: 'Hai mật khẩu chưa khớp.' }); return
+    }
     setBusy(true)
     setStatusMessage(null)
     try {
@@ -31,16 +41,17 @@ export function AccountScreen() {
         await registerAccount(email, password)
         setStatusMessage({
           error: false,
-          text: 'Đã đăng ký và đồng bộ tài khoản với PostgreSQL.',
+          text: 'Đã tạo tài khoản. Tiến độ học thử của bạn được giữ nguyên.',
         })
       } else {
         await loginAccount(email, password)
         setStatusMessage({
           error: false,
-          text: 'Đăng nhập thành công. Tiến độ từ PostgreSQL đã được tải.',
+          text: 'Đăng nhập thành công. Bạn có thể tiếp tục học.',
         })
       }
       setPassword('')
+      setConfirmation('')
     } catch (error) {
       setStatusMessage({
         error: true,
@@ -73,7 +84,7 @@ export function AccountScreen() {
 
   return (
     <section className="page-content account-page" aria-labelledby="account-heading">
-      <p className="eyebrow">Đồng bộ PostgreSQL</p>
+      <p className="eyebrow">Học trên nhiều thiết bị</p>
       <h1 id="account-heading">Tài khoản Haru</h1>
 
       {state.status === 'loading' && (
@@ -94,7 +105,7 @@ export function AccountScreen() {
           <p>
             ✓ Đang đăng nhập bằng <strong>{state.user.email}</strong>.
           </p>
-          <p>Tiến độ học và cài đặt học tập được lưu trực tiếp trên cơ sở dữ liệu PostgreSQL.</p>
+          <p>Tiến độ và cài đặt được lưu theo tài khoản của bạn.</p>
           <div className="status-actions">
             <Link className="button" to="/learn">
               Tiếp tục học
@@ -111,15 +122,17 @@ export function AccountScreen() {
         </div>
       )}
 
+      {state.status === 'ready' && !state.user.isGuest && <><AccountSecurity /><DeleteAccount /></>}
+
       {(state.status === 'signed_out' || (state.status === 'ready' && state.user.isGuest)) && (
         <div className="status-panel account-panel">
           {state.status === 'ready' && state.user.isGuest ? (
             <p className="account-note">
-              Bạn đang học bằng <strong>phiên khách trên máy chủ PostgreSQL</strong>. Khi đăng ký tài khoản ở dưới, toàn bộ tiến độ và cài đặt hiện tại sẽ được gắn vào tài khoản mới của bạn.
+              Bạn đang học bằng <strong>phiên khách</strong>. Khi đăng ký tài khoản ở dưới, toàn bộ tiến độ và cài đặt hiện tại sẽ được gắn vào tài khoản mới của bạn.
             </p>
           ) : (
             <div className="account-signed-out">
-              <p>Bạn đang ở trạng thái đăng xuất. Hãy đăng nhập, tạo tài khoản mới hoặc tiếp tục bằng phiên khách.</p>
+              <p>Bạn đã đăng xuất hoặc phiên đã hết hạn. Đăng nhập lại để mở tiến độ tài khoản. Nếu chọn học thử, Haru sẽ tạo phiên khách riêng.</p>
               <button
                 type="button"
                 className="button button-secondary"
@@ -135,9 +148,12 @@ export function AccountScreen() {
             <button
               type="button"
               className={mode === 'register' ? 'segmented-btn is-selected' : 'segmented-btn'}
+              disabled={busy}
               aria-pressed={mode === 'register'}
               onClick={() => {
                 setMode('register')
+                setPassword('')
+                setConfirmation('')
                 setStatusMessage(null)
               }}
             >
@@ -146,9 +162,12 @@ export function AccountScreen() {
             <button
               type="button"
               className={mode === 'login' ? 'segmented-btn is-selected' : 'segmented-btn'}
+              disabled={busy}
               aria-pressed={mode === 'login'}
               onClick={() => {
                 setMode('login')
+                setPassword('')
+                setConfirmation('')
                 setStatusMessage(null)
               }}
             >
@@ -175,9 +194,10 @@ export function AccountScreen() {
               <label htmlFor="account-password">Mật khẩu (tối thiểu 8 ký tự)</label>
               <input
                 id="account-password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                 minLength={8}
+                maxLength={128}
                 required
                 disabled={busy}
                 value={password}
@@ -186,6 +206,10 @@ export function AccountScreen() {
               />
             </div>
 
+            <label><input type="checkbox" checked={showPassword} onChange={(event) => setShowPassword(event.target.checked)} /> Hiện mật khẩu</label>
+            {mode === 'register' && <div className="field-group"><label htmlFor="account-confirmation">Nhập lại mật khẩu</label><input id="account-confirmation" type="password" autoComplete="new-password" required minLength={8} maxLength={128} disabled={busy} value={confirmation} onChange={(event) => setConfirmation(event.target.value)} /></div>}
+            {mode === 'login' && state.status === 'ready' && state.user.isGuest && <p>Đăng nhập sẽ mở tiến độ của tài khoản có sẵn. Tiến độ khách hiện tại không tự gộp vào tài khoản đó.</p>}
+            {mode === 'login' && <p>Khôi phục mật khẩu qua email chưa được hỗ trợ trong bản thử nghiệm này.</p>}
             <button className="button" type="submit" disabled={busy}>
               {busy
                 ? 'Đang xử lý…'
@@ -199,6 +223,8 @@ export function AccountScreen() {
 
       {statusMessage && (
         <div
+          ref={statusRef}
+          tabIndex={-1}
           className={statusMessage.error ? 'status-panel error' : 'status-panel success'}
           role={statusMessage.error ? 'alert' : 'status'}
         >

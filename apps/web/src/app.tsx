@@ -1,3 +1,4 @@
+import { ConnectionStatus } from './connection-status'
 import { AlphabetPage } from './alphabet'
 import { Link, Route, Routes, useParams } from 'react-router'
 import { AccountScreen } from './account'
@@ -58,10 +59,11 @@ function ScopedLearningApp() {
   const sessionKey = sessionState.status === 'ready' ? sessionState.user.id : sessionState.status
 
   return (
-    <PreferencesProvider>
+    <PreferencesProvider key={sessionKey}>
       <LearningProvider>
         <AppShell>
-          <Routes key={sessionKey}>
+          <ConnectionStatus />
+          <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/learn" element={<LearnPathPage />} />
             <Route path="/learn/hangeul/:slug" element={<LessonRoute />} />

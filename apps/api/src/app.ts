@@ -28,6 +28,8 @@ import { loadCatalogIndex } from './catalog-ids'
 import { createSlidingWindowRateLimiter } from './rate-limit'
 import {
   authCredentialsSchema,
+  changePasswordSchema,
+  deleteAccountSchema,
   completeLessonBodySchema,
   lessonIdSchema,
   preferencesBodySchema,
@@ -229,7 +231,7 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     logger: enableLogging
       ? {
           redact: {
-            paths: ['req.headers.authorization', 'req.headers.cookie', 'req.body.password', '*.password'],
+            paths: ['req.headers.authorization', 'req.headers.cookie', 'req.body.password', '*.password', 'req.body.currentPassword', 'req.body.newPassword'],
             censor: '[REDACTED]',
           },
         }
@@ -443,6 +445,8 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     try {
       const registered = await withTransaction(pool, async (client) => {
         if (existingAuth?.user.isGuest) {
+          const account = await lockAccount(client, existingAuth)
+          if (!account.is_guest) throw Object.assign(new Error('Phiên này đã được nâng cấp. Hãy đăng nhập bằng tài khoản của bạn.'), { statusCode: 409 })
           await client.query(
             `
             UPDATE users
@@ -510,32 +514,17 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     }
 
     const { email, password } = parsed.data
-    const userResult = await pool.query<{
-      id: string
-      email: string
-      password_hash: string
-    }>(
-      `
-      SELECT id, email, password_hash
-      FROM users
-      WHERE email = $1 AND is_guest = FALSE
-      LIMIT 1
-      `,
-      [email],
-    )
-
-    const userRow = userResult.rows[0]
-    const targetHash = userRow?.password_hash ?? (await getDummyPasswordHash())
-    const valid = await verifyPassword(password, targetHash)
-
-    if (!userRow || !valid) {
-      return reply.status(401).send({
-        error: 'INVALID_CREDENTIALS',
-        message: 'Email hoặc mật khẩu không đúng.',
-      })
-    }
-
-    const token = await withTransaction(pool, (client) => createSessionForUser(client, userRow.id))
+    const loggedIn = await withTransaction(pool, async (client) => {
+      const result = await client.query<{ id: string; email: string; password_hash: string }>(
+        'SELECT id, email, password_hash FROM users WHERE email = $1 AND is_guest = FALSE FOR UPDATE', [email])
+      const user = result.rows[0]
+      const valid = await verifyPassword(password, user?.password_hash ?? await getDummyPasswordHash())
+      if (!user || !valid) return null
+      const token = await createSessionForUser(client, user.id)
+      return { token, user }
+    })
+    if (!loggedIn) return reply.status(401).send({ error: 'INVALID_CREDENTIALS', message: 'Email hoặc mật khẩu không đúng.' })
+    const { token, user: userRow } = loggedIn
     return reply.status(200).send({
       token,
       user: {
@@ -552,6 +541,62 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
 
     await pool.query('DELETE FROM sessions WHERE id = $1 AND user_id = $2', [auth.sessionId, auth.user.id])
     return reply.status(200).send({ ok: true })
+  })
+
+  async function lockAccount(client: PoolClient, auth: AuthenticatedContext) {
+    const result = await client.query<{ password_hash: string; email: string; is_guest: boolean }>('SELECT password_hash, email, is_guest FROM users WHERE id = $1 FOR UPDATE', [auth.user.id])
+    const session = await client.query('SELECT id FROM sessions WHERE id = $1 AND user_id = $2 AND expires_at > NOW()', [auth.sessionId, auth.user.id])
+    if (!result.rows[0] || !session.rows[0]) {
+      throw Object.assign(new Error('Phiên đăng nhập không hợp lệ hoặc đã hết hạn.'), { statusCode: 401 })
+    }
+    return result.rows[0]
+  }
+
+  app.post('/auth/delete-account', async (request, reply) => {
+    if (!enforceRateLimit(request, reply, 'auth:delete-account')) return
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+    if (auth.user.isGuest) return reply.status(403).send({ error: 'REGISTER_REQUIRED', message: 'Chỉ tài khoản đã đăng ký mới dùng chức năng này.' })
+    const parsed = deleteAccountSchema.safeParse(request.body)
+    if (!parsed.success) return reply.status(400).send({ error: 'VALIDATION_ERROR', message: 'Nhập mật khẩu và gõ XÓA để xác nhận.' })
+    const deleted = await withTransaction(pool, async (client) => {
+      const row = await lockAccount(client, auth)
+      if (!(await verifyPassword(parsed.data.password, row.password_hash))) return false
+      await client.query('DELETE FROM users WHERE id = $1', [auth.user.id])
+      return true
+    })
+    if (!deleted) return reply.status(400).send({ error: 'INCORRECT_PASSWORD', message: 'Mật khẩu không đúng.' })
+    return reply.send({ ok: true })
+  })
+
+  app.post('/auth/change-password', async (request, reply) => {
+    if (!enforceRateLimit(request, reply, 'auth:change-password')) return
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+    if (auth.user.isGuest) return reply.status(403).send({ error: 'REGISTER_REQUIRED', message: 'Hãy tạo tài khoản trước khi đổi mật khẩu.' })
+    const parsed = changePasswordSchema.safeParse(request.body)
+    if (!parsed.success) return reply.status(400).send({ error: 'VALIDATION_ERROR', message: parsed.error.issues[0]?.message })
+    const changed = await withTransaction(pool, async (client) => {
+      // Serialize password changes for this user, including concurrent requests.
+      const row = await lockAccount(client, auth)
+      if (!row || !(await verifyPassword(parsed.data.currentPassword, row.password_hash))) return false
+      await client.query('UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2', [await hashPassword(parsed.data.newPassword), auth.user.id])
+      await client.query('DELETE FROM sessions WHERE user_id = $1 AND id <> $2', [auth.user.id, auth.sessionId])
+      return true
+    })
+    if (!changed) return reply.status(400).send({ error: 'INCORRECT_PASSWORD', message: 'Mật khẩu hiện tại không đúng.' })
+    return reply.send({ ok: true })
+  })
+
+  app.post('/auth/logout-others', async (request, reply) => {
+    if (!enforceRateLimit(request, reply, 'auth:logout-others')) return
+    const auth = await requireSession(request, reply)
+    if (!auth) return
+    await withTransaction(pool, async (client) => {
+      await lockAccount(client, auth)
+      await client.query('DELETE FROM sessions WHERE user_id = $1 AND id <> $2', [auth.user.id, auth.sessionId])
+    })
+    return reply.send({ ok: true })
   })
 
   app.get('/auth/me', async (request, reply) => {

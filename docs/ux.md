@@ -32,3 +32,12 @@ Web và Expo dùng cùng catalog để tìm cấu trúc tiếng Hàn, giải th�
 ## Phản hồi trạng thái mạng & cơ sở dữ liệu
 
 - Phân biệt đang tải, chưa đăng nhập, chưa có bài xuất bản, lỗi tải tiến độ và tiến độ đã xác nhận. Khi lỗi, hiển thị **Thử lại** trong thẻ tiến độ và tiếp tục hiển thị danh mục có sẵn.
+
+## Tài khoản và kết nối
+
+- Đăng ký có xác nhận mật khẩu, hiện/ẩn mật khẩu và giải thích giữ tiến độ guest. Đăng nhập tài khoản có sẵn không tự gộp tiến độ guest.
+- Tài khoản đã đăng ký có khối bảo mật (đổi mật khẩu, đăng xuất thiết bị khác) và khối xóa tài khoản riêng. Xóa yêu cầu mật khẩu và gõ `XÓA`, mô tả rõ dữ liệu không khôi phục. Form xác nhận mở ngay trong trang, không dùng modal.
+- Phiên hết hạn có lối đăng nhập lại hoặc chủ động học thử bằng guest mới. Lỗi mạng/503/timeout giữ token, không đổi danh tính.
+- Thông báo phản hồi chậm trung tính, biến mất khi không còn request chậm. Timeout không khẳng định ghi thất bại: cho kiểm tra phiên/tài khoản trước khi gửi lại. Không có retry ghi tự động.
+- Khi xóa lỗi không rõ kết quả, nút kiểm tra trạng thái kiểm tra phiên. Phiên không còn hợp lệ chỉ chứng minh không thể truy cập bằng phiên đó, không phải bằng chứng chắc chắn tài khoản đã xóa.
+- Quên mật khẩu qua email ghi rõ chưa khả dụng trong bản thử nghiệm, không hiển thị thông báo gửi email giả.
