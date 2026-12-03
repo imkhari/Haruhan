@@ -4,8 +4,8 @@ Trạng thái đã xác minh ngày 2026-12-03: Web Cloudflare Free, API Render F
 
 - Web: https://haru-staging-web.letuankhai-hk.workers.dev
 - API: https://haru-staging-api.onrender.com (`/health`, `/live`)
-- Mã triển khai: `e846d06` trên nhánh `dev`; Cloudflare version `15ae48af-d277-4ddd-a10e-2013d8ee58cf`.
-- Database: project Haru, branch `haru-staging` riêng (schema-only lúc tạo), PostgreSQL 18, database `neondb`. Đã áp dụng schema tương đương migration 001–003 trong một transaction qua SQL Editor và ghi nhận vào `schema_migrations`; không nhập dữ liệu local.
+- Mã triển khai: `ca014ef` trên nhánh `dev`; Render deployment `dep-dc8lfmmtlv9c73d9vo7g`, Cloudflare version `5cfd3e20-3a62-4d31-a281-92e686d566ac`.
+- Database: project Haru, branch `haru-staging` riêng (schema-only lúc tạo), PostgreSQL 18, database `neondb`. Đã áp dụng schema tương đương migration 001–003 trong một transaction qua SQL Editor và ghi nhận vào `schema_migrations`; sau backup/restore đã áp dụng migration 004. Không nhập dữ liệu local.
 - Render: service `haru-staging-api`, Node 22.23.3, Free, không có thẻ; auto-deploy Off. DATABASE_URL và AUTH_SECRET chỉ đặt trong environment server.
 
 Nếu dịch vụ yêu cầu trả phí, dừng tại bước đó. Khi hết quota, chấp nhận tạm ngừng dịch vụ; không tự nâng cấp.
@@ -28,7 +28,7 @@ Chạy `pnpm db:migrate` một lần ở bước release trước khi khởi đ�
 
 ## Email và release
 
-Email hỗ trợ do chủ dự án cung cấp: letuankhai.hk@gmail.com. Email này chưa được dùng làm danh tính gửi thư tự động. Chưa cấu hình nhà cung cấp email hoặc gửi thư thật. Luồng quên mật khẩu, xóa tài khoản, sao lưu/khôi phục, giám sát và kiểm thử release vẫn đang thực hiện. Không coi cấu hình hosting là bản hoàn chỉnh sẵn sàng phát hành.
+Email hỗ trợ do chủ dự án cung cấp: letuankhai.hk@gmail.com. Email này chưa được dùng làm danh tính gửi thư tự động. Chưa cấu hình nhà cung cấp email hoặc gửi thư thật. Quên mật khẩu qua email và giám sát vẫn còn mở. Đổi mật khẩu, thu hồi phiên, xóa tài khoản và sao lưu/khôi phục đã được kiểm chứng; xem release-validation.md về phạm vi kiểm thử. Không coi cấu hình hosting là bản hoàn chỉnh sẵn sàng phát hành.
 
 ## Render và Neon
 
@@ -50,8 +50,8 @@ Bước tiếp theo: hoàn thiện các gate release trong phần Email và rele
 
 ## Cập nhật chuẩn bị release ngày 2026-12-03
 
-- Nhánh dev đã push tới d730e1c (gồm0f654c5 về tài khoản). Deployment API/Web cũ vẫn là e846d06 cho tới khi xác nhận triển khai mới; không suy diễn push thành deploy.
+- Nhánh dev đã push tới ca014ef (gồm0f654c5 về tài khoản). API/Web đã deploy thành công từ ca014ef, kiểm tra tài khoản staging đạt và tài khoản thử đã xóa.
 - Đã backup Neon thật vào file local quyền600, khôi phục nguyên archive trên PostgreSQL18.7 riêng, đối chiếu hash/số hàng tất cả bảng và thử004 trên bản khôi phục thành công. Sau đó đã áp dụng migration004 lên staging. Dữ liệu/schema001–003 giữ nguyên.
 - Đã thêm công cụ/runbook sao lưu, kiểm thử mất mạng giữ câu trả lời. Điện thoại thật được bỏ qua theo yêu cầu chủ dự án vì thiết bị hỏng.
-- Build Web với API staging đạt giới hạn Cloudflare Free. Chưa deploy Web mới trước API; thao tác Render đang chờ cửa sổ Chrome ổn định. Theo dõi kết quả tại [release-validation.md](release-validation.md).
+- Build Web với API staging đạt giới hạn Cloudflare Free. Đã deploy Web sau khi API Live; kiểm tra UI online giữ bố cục cũ và có trạng thái lưu vị trí học. Theo dõi kết quả tại [release-validation.md](release-validation.md).
 - Có sự cố Render đưa connection string vào AX output dù ô đang che; file secret tạm đã được xóa, không đưa secret vào repo. Cần thay database credential trước khi nhận dữ liệu thật.

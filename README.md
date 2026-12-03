@@ -109,7 +109,7 @@ Vitest và Playwright dùng PostgreSQL cho các kịch bản tích hợp. Bộ t
 
 ## Tiếp tục học (bản local)
 
-Bản local bổ sung điểm tiếp tục theo bài/phần/mục, bộ lọc và xáo trộn thẻ, trạng thái đã xem ngữ pháp trong bố cục hai tab hiện có. Cần migration 004 trước khi chạy API mới. [Hợp đồng lưu vị trí](docs/adr/0004-study-checkpoints.md) · [Bàn giao và kiểm thử](docs/study-flow-release.md). Chưa deploy các thay đổi này lên staging.
+Bản local bổ sung điểm tiếp tục theo bài/phần/mục, bộ lọc và xáo trộn thẻ, trạng thái đã xem ngữ pháp trong bố cục hai tab hiện có. Cần migration 004 trước khi chạy API mới. [Hợp đồng lưu vị trí](docs/adr/0004-study-checkpoints.md) · [Bàn giao và kiểm thử](docs/study-flow-release.md). Đã triển khai lên staging ngày 2026-12-03 sau khi sao lưu/khôi phục Neon và áp dụng migration 004; xem [kết quả xác minh](docs/release-validation.md).
 
 ## Chuẩn bị staging
 

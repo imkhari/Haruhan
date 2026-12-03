@@ -1,4 +1,4 @@
-# Kiểm tra trước cập nhật staging — 2026-12-03
+# Kiểm tra cập nhật staging — 2026-12-03
 
 ## Tài khoản và kết nối
 
@@ -21,9 +21,17 @@ Theo yêu cầu tiếp theo của chủ dự án, bỏ qua điện thoại thậ
 - Backup Neon staging thật: `.local-backups/staging-before-004-1796295931245.dump`, manifest và report `.verified.json`; tạo theo snapshot read-only, khôi phục nguyên archive vào cluster local PostgreSQL18.7 riêng, hash/số hàng mọi bảng khớp, migration004 trên clone đạt.
 - Migration staging đã chạy thành công: chỉ `004_study_checkpoints.sql` được thêm, không sửa001–003.
 - Công cụ Postgres.app18.1 không restore được metadata pg_attver từ server18.7. Đã cài Homebrew PostgreSQL18.7 riêng để diễn tập, không start brew services hoặc đổi server/database Postgres.app. Không sửa dump để bỏ lỗi.
-- Sự cố bảo mật trong lượt thao tác UI: Render trả connection string trong AX output dù ô đang che. Không chép giá trị vào mã/Git/tài liệu; cần thay database credential trước khi nhận dữ liệu thật. Không thay AUTH_SECRET. File secret tạm sẽ được dọn sau thao tác; archive backup được giữ local quyền600.
+- Sự cố bảo mật trong lượt thao tác UI: Render trả connection string trong AX output dù ô đang che. Không chép giá trị vào mã/Git/tài liệu; cần thay database credential trước khi nhận dữ liệu thật. Không thay AUTH_SECRET. File secret tạm đã được xóa; archive backup được giữ local quyền600.
 
-Chưa xác nhận deployment API/Web mới: thao tác Render bị ngắt khi Chrome đổi cửa sổ. Kiểm tra endpoint mới hiện còn404; không bấm deploy lặp khi chưa đối chiếu trạng thái. Web mới chưa deploy trước API. Kết quả cuối được cập nhật theo bằng chứng thực chạy.
+### Triển khai đã xác minh
+
+- Đã push `dev` tới `ca014ef`; Render deploy từ commit này thành công, trạng thái **Live**, deployment `dep-dc8lfmmtlv9c73d9vo7g` (1 phút 35 giây). Auto-deploy vẫn Off, gói Free.
+- Build Web với URL API staging đạt; kiểm tra giới hạn Cloudflare đạt 2.336 file / 22,8 MiB. Deploy thành công sau API, Worker version `5cfd3e20-3a62-4d31-a281-92e686d566ac`; JS `index-GeL3EtUB.js`, CSS `index-D4zvnIXI.css`.
+- `pnpm --filter @haru/api exec tsx scripts/staging-account-smoke.ts`: **đạt trên staging**. Đăng ký giữ dữ liệu khách/checkpoint/cài đặt; đổi mật khẩu và đăng nhập lại; thu hồi phiên khác; mật khẩu cũ bị từ chối; xóa tài khoản thử và xác minh không đăng nhập lại được; CORS đạt. Tài khoản thử `example.test` đã được dọn.
+- Kiểm tra Web online: Trang chủ tải tiến độ khách; reload `/account` có xác nhận mật khẩu; deep link quyển 1 tải đủ danh sách 15 bài và mở bài 1 thành công. Bài học giữ hai tab Từ vựng/Ngữ pháp và bốn chế độ luyện tập, có thông báo lưu vị trí học. Không đổi dữ liệu tiến độ khách cũ trong lượt kiểm tra giao diện.
+- Log thực chạy local: `/tmp/haru-staging-final-build.log`, `/tmp/haru-staging-final-assets.log`, `/tmp/haru-staging-web-deploy.log`, `/tmp/haru-staging-account-smoke.log`. Log tạm không phải artifact được Git lưu.
+
+Còn trước phát hành: thay database credential do sự cố AX output; khôi phục mật khẩu qua email chưa có nhà cung cấp. Điện thoại thật được bỏ qua theo yêu cầu, không coi các kiểm tra browser là kiểm chứng native.
 
 ## Mất mạng thực tế giả lập
 

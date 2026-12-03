@@ -40,7 +40,7 @@ Từ ngày 2026-11-29, Haru dừng hoàn toàn chuỗi P04/P05 cũ (Supabase, In
 
 ## Chuẩn bị staging 0 đồng (2026-12-02)
 
-Người dùng yêu cầu không phát sinh chi phí, đã có Cloudflare Free; email hỗ trợ là `letuankhai.hk@gmail.com`. Đang chuẩn bị cấu hình Web static tại Cloudflare; API Fastify/PostgreSQL giữ kiến trúc hiện tại. Người dùng đã chọn Render Free + Neon Free (2026-12-03); đã tạo branch Neon staging riêng và áp dụng schema 001–003, đã triển khai và kiểm tra API/Web online, lưu quiz/cài đặt qua reload và cô lập hai phiên khách đạt. Link và bằng chứng tại docs/staging.md. Production kiểm tra origin HTTPS, secret và port; `/live` kiểm tra tiến trình, `/health` kiểm tra PostgreSQL. Theo dõi phần còn lại tại [staging](staging.md). Quên mật khẩu, xóa tài khoản, kiểm thử phát hành và vận hành vẫn chưa hoàn thành.
+Người dùng yêu cầu không phát sinh chi phí, đã có Cloudflare Free; email hỗ trợ là `letuankhai.hk@gmail.com`. Đang chuẩn bị cấu hình Web static tại Cloudflare; API Fastify/PostgreSQL giữ kiến trúc hiện tại. Người dùng đã chọn Render Free + Neon Free (2026-12-03); đã tạo branch Neon staging riêng và áp dụng schema 001–003, đã triển khai và kiểm tra API/Web online, lưu quiz/cài đặt qua reload và cô lập hai phiên khách đạt. Link và bằng chứng tại docs/staging.md. Production kiểm tra origin HTTPS, secret và port; `/live` kiểm tra tiến trình, `/health` kiểm tra PostgreSQL. Theo dõi phần còn lại tại [staging](staging.md). Khôi phục mật khẩu qua email và các gate vận hành/phát hành còn mở; trạng thái kiểm thử mới nhất tại release-validation.md.
 
 ## Tài khoản và phục hồi kết nối (đã kiểm tra local)
 
@@ -52,10 +52,10 @@ Phạm vi: xác nhận mật khẩu đăng ký, đổi mật khẩu, thu hồi p
 
 ## Tiếp tục học và cải thiện luồng bài (đã triển khai local)
 
-Checkpoint theo bài/phần/mode và đã xem mẫu ngữ pháp trên Web/Expo; bố cục đã trở về hai tab và thẻ bài theo quyết định bên dưới. Không thay nội dung giáo trình. Migration 004 tương thích dữ liệu cũ; ADR 0004 ghi hợp đồng mới. Được đưa vào commit theo yêu cầu tiếp theo của người dùng; chưa push hoặc deploy. Unit/integration 79/79; E2E full 58/60, hai ca lỗi tải tài nguyên đạt khi chạy lại riêng 2/2. Build Web/API và export Expo iOS/Android đạt; chưa QA thiết bị thật. Bằng chứng/gate tại `docs/study-flow-release.md`.
+Checkpoint theo bài/phần/mode và đã xem mẫu ngữ pháp trên Web/Expo; bố cục đã trở về hai tab và thẻ bài theo quyết định bên dưới. Không thay nội dung giáo trình. Migration 004 tương thích dữ liệu cũ; ADR 0004 ghi hợp đồng mới. Đã push và triển khai staging từ ca014ef ngày 2026-12-03; xem release-validation.md. Unit/integration 79/79; E2E full 58/60, hai ca lỗi tải tài nguyên đạt khi chạy lại riêng 2/2. Build Web/API và export Expo iOS/Android đạt; chưa QA thiết bị thật. Bằng chứng/gate tại `docs/study-flow-release.md`.
 
 Điều chỉnh UI tiếp theo theo yêu cầu: trở lại bố cục cũ trên Web/Expo, giữ checkpoint, đã xem ngữ pháp, gợi ý bài tiếp và xử lý xung đột. Hai tab Từ vựng/Ngữ pháp thay thanh ba bước; không thay migration hoặc dữ liệu.
 
 ## Gate vận hành sau push dev
 
-Đã push d730e1c, kiểm tra tài khoản local14/14 và mất mạng2/2 browser, backup/restore Neon thật và migration004 đã đạt. Bỏ qua điện thoại thật theo yêu cầu. Chưa xác nhận deployment API/Web mới; chờ hoàn tất thao tác Render rồi kiểm tra tài khoản staging. Công cụ và bằng chứng tại docs/database-backup.md và docs/release-validation.md. Cần thay database credential do sự cố AX output trước nhận dữ liệu thật.
+Đã push ca014ef, kiểm tra tài khoản local14/14 và mất mạng2/2 browser, backup/restore Neon thật và migration004 đã đạt. API Render và Web Cloudflare đã triển khai thành công từ ca014ef; staging account smoke đạt, tài khoản thử đã dọn. Bỏ qua điện thoại thật theo yêu cầu. Công cụ và bằng chứng tại docs/database-backup.md và docs/release-validation.md. Cần thay database credential do sự cố AX output trước nhận dữ liệu thật.
