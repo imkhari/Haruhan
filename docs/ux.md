@@ -74,3 +74,6 @@ Màu nhấn điều khiển cả giấy kẻ ô, đường kẻ, tint chọn, n�
 Bỏ banner đăng nhập Trang chủ. Khách xem danh mục và chọn bài tự nhiên; lời nhắc đăng nhập cho tiến độ nằm trong route học. Cài đặt khách lưu thiết bị theo ADR0006; theme/font/màu preview ngay, nhấn Lưu để giữ, Đóng để bỏ thay đổi chưa lưu. Không chuyển tiến độ sang local storage.
 
 Bìa sách giữ kiểu chữ Hàn lớn và đường cong; bỏ dải liên kết nhanh và nút motion cuối trang. Trang trí chạy một lần dưới5 giây, không cần điều khiển dừng và tôn trọng reduced-motion. Mốc Hangeul/sáu quyển giữ bảy màu nhận diện ban đầu, không đổi theo accent. Nội dung này thay các quyết định trước đó về bìa nhãn trắng, liên kết nhanh, motion lặp và màu mốc theo theme.
+
+
+Tạm ưu tiên phát triển bằng phiên khách (2026-12-03): bỏ lời nhắc đăng nhập ở màn học trên Web/Expo. Luồng tài khoản giữ nguyên để hoàn thiện sau; không ép đăng xuất hoặc xóa tiến độ đã có. Khách mới tiếp tục dùng guest API như hiện tại.

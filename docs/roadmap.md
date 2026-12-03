@@ -77,3 +77,6 @@ Theo yêu cầu mới, Trang chủ Web/Expo ưu tiên kệ sách, gom giới thi
 Theo yêu cầu mới, Trang chủ không có banner đăng nhập; các tổng kết tiến độ được dành cho thành viên và lời nhắc đăng nhập nằm ở màn học. Theme hoạt động ngay khi chọn, khách có cài đặt thiết bị theo ADR0006, không lưu tiến độ offline. Bìa sách đã hoàn tác về chữ Hàn/đường cong, bỏ liên kết nhanh/nút motion cuối trang và giữ màu mốc lộ trình ban đầu. Chưa deploy staging.
 
 Bàn giao các phản hồi UI gần nhất: docs/visitor-ui-release.md. Nhãn Đang mở đã căn đúng mép phải bằng hàng tiêu đề phủ hai cột; không thay kích thước hay gộp với nút Vào học.
+
+
+Tạm ưu tiên phát triển bằng phiên khách (2026-12-03): bỏ lời nhắc đăng nhập ở màn học trên Web/Expo. Luồng tài khoản giữ nguyên để hoàn thiện sau; không ép đăng xuất hoặc xóa tiến độ đã có. Khách mới tiếp tục dùng guest API như hiện tại.

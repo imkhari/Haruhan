@@ -32,7 +32,7 @@ test('public home has no sign-in banner; theme previews and persists without a s
   await page.goto('/learn')
   const milestoneColors = await page.locator('.timeline-mark').evaluateAll(nodes => nodes.map(el => getComputedStyle(el).backgroundColor))
   expect(new Set(milestoneColors).size).toBe(7)
-  await expect(page.locator('.progress-signin')).toContainText('Đăng nhập để lưu và xem tiến độ')
+  await expect(page.locator('.progress-signin')).toHaveCount(0)
   await expect(page.getByRole('progressbar')).toHaveCount(0)
   await page.getByRole('button', { name: 'Cài đặt học tập', exact: true }).filter({ visible: true }).first().click()
   await dialog.getByRole('button',{name:'Sáng',exact:true}).click()

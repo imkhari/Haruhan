@@ -27,3 +27,6 @@ Quyết định UI ngày 2026-12-03: khôi phục bố cục trước cập nh�
 ## Điều chỉnh trải nghiệm khách và cài đặt
 
 Trang chủ cho xem như khách, không banner đăng nhập. Vào màn học mới nhắc đăng nhập để lưu và xem tiến độ. Giữ khả năng học thử/nâng cấp guest API tương thích; không tự gộp tài khoản. Khách có thể thay theme/font/màu ngay và lưu cài đặt trên thiết bị theo ADR0006; đây là ngoại lệ cho preferences, không phải lưu tiến độ offline.
+
+
+Tạm ưu tiên phát triển bằng phiên khách (2026-12-03): bỏ lời nhắc đăng nhập ở màn học trên Web/Expo. Luồng tài khoản giữ nguyên để hoàn thiện sau; không ép đăng xuất hoặc xóa tiến độ đã có. Khách mới tiếp tục dùng guest API như hiện tại.

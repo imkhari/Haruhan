@@ -15,3 +15,8 @@ Theme/font/màu nhấn áp dụng ngay khi chọn để xem trước; Lưu giữ
 ## Điều chỉnh thị giác đã chốt
 
 Bìa sách trở về chữ Hàn lớn/đường cong như trước. Bỏ dải liên kết nhanh và nút điều khiển chuyển động cuối Trang chủ; chuyển động trang trí tự kết thúc dưới5 giây và tôn trọng reduced-motion. Bảy mốc Lộ trình giữ màu riêng ban đầu, không bị accent ghi đè.
+
+
+## Tạm hoãn lời nhắc đăng nhập
+
+Theo yêu cầu 2026-12-03, tạm bỏ lời nhắc đăng nhập cả trong màn học Web/Expo để tập trung phát triển bằng phiên khách. Không đổi xác thực server, không ép đăng xuất thành viên, không xóa dấu đăng xuất hoặc tiến độ. Khách mới vẫn dùng guest API hiện có. Luồng tài khoản để hoàn thiện sau.

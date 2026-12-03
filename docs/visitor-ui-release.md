@@ -26,3 +26,8 @@ PreferencesProvider và device-preferences.ts ở Web/Expo; SettingsDialog và S
 Luồng khách/theme/checkpoint đã đạt14/14. Test tiến độ sử dụng tài khoản thử example.test, không sửa tài khoản người dùng. Đã bổ sung chặn response đọc cài đặt cũ ghi đè lựa chọn mới khi chuyển phiên/lưu. Bộ căn phải16 ca được chạy với server E2E mới hoàn toàn sau khi phát hiện server cũ dừng giữa lượt; lỗi connection-refused của lượt cũ không được tính là kết quả UI.
 
 Lượt xác minh cuối sau sửa căn phải và độ tương phản: 4/4 ca Chromium/WebKit đạt (tablet 768px và journey/settings, gồm đo mép phải nhãn ở 768px/1440px). ESLint và typecheck sáu workspace đạt; Expo export iOS/Android đạt. Chưa xác minh trên điện thoại thật.
+
+
+## Giai đoạn phát triển bằng khách
+
+Đã bỏ lời nhắc đăng nhập ở màn học trên Web/Expo. Giữ tài khoản, dữ liệu và guest API hiện có. ESLint và typecheck Web/Expo đạt; 4/4 E2E Chromium/WebKit đạt (không banner trong route học; theme khách preview/lưu/reload, responsive axe). Chưa thử thiết bị thật. Log local: /tmp/haru-guest-dev-e2e.log. Push/deploy được xác minh riêng sau khi hoàn thành; không coi commit là đã deploy.
