@@ -9,7 +9,10 @@
     "build": "tsc -p tsconfig.build.json",
     "db:migrate": "tsx src/db-migrate.ts",
     "typecheck": "tsc",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:backup": "tsx scripts/database-backup.ts backup",
+    "db:restore": "tsx scripts/database-backup.ts restore",
+    "db:verify-backup": "tsx scripts/verify-backup.ts"
   },
   "dependencies": {
     "@fastify/cors": "11.2.0",

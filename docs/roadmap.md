@@ -55,3 +55,7 @@ Phạm vi: xác nhận mật khẩu đăng ký, đổi mật khẩu, thu hồi p
 Checkpoint theo bài/phần/mode và đã xem mẫu ngữ pháp trên Web/Expo; bố cục đã trở về hai tab và thẻ bài theo quyết định bên dưới. Không thay nội dung giáo trình. Migration 004 tương thích dữ liệu cũ; ADR 0004 ghi hợp đồng mới. Được đưa vào commit theo yêu cầu tiếp theo của người dùng; chưa push hoặc deploy. Unit/integration 79/79; E2E full 58/60, hai ca lỗi tải tài nguyên đạt khi chạy lại riêng 2/2. Build Web/API và export Expo iOS/Android đạt; chưa QA thiết bị thật. Bằng chứng/gate tại `docs/study-flow-release.md`.
 
 Điều chỉnh UI tiếp theo theo yêu cầu: trở lại bố cục cũ trên Web/Expo, giữ checkpoint, đã xem ngữ pháp, gợi ý bài tiếp và xử lý xung đột. Hai tab Từ vựng/Ngữ pháp thay thanh ba bước; không thay migration hoặc dữ liệu.
+
+## Gate vận hành sau push dev
+
+Đã push d730e1c, kiểm tra tài khoản local14/14 và mất mạng2/2 browser, backup/restore Neon thật và migration004 đã đạt. Bỏ qua điện thoại thật theo yêu cầu. Chưa xác nhận deployment API/Web mới; chờ hoàn tất thao tác Render rồi kiểm tra tài khoản staging. Công cụ và bằng chứng tại docs/database-backup.md và docs/release-validation.md. Cần thay database credential do sự cố AX output trước nhận dữ liệu thật.

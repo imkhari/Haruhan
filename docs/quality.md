@@ -22,3 +22,9 @@
 - `packages/learning/tests/study.test.ts`: ID/ordinal fallback, shuffle/filter rỗng, bài tiếp/cuối quyển, CAS writer coalescing, không retry ghi ngầm, reconcile mất response và disposal.
 - Integration API: nâng từ schema 001–003 lên 004 vẫn giữ completion, không backfill checkpoint; ID ngoại bài/payload lạ bị từ chối; CAS insert/update đồng thời; replay mutation không đổi timestamp; user isolation, guest upgrade và cascade xóa.
 - `e2e/study-resume.spec.ts`: đi từ bài → Trang chủ → trở lại đúng thẻ/hướng/filter/mẫu/chế độ; lỗi không chặn học, xung đột có lựa chọn, hoàn thành/ôn lại/next và đổi tài khoản; axe/responsive 360/768/1440 trên hai browser. Suite MVP cũ tiếp tục kiểm tra Hangeul quiz, audio/cài đặt, retry và tài khoản.
+
+## Gate sao lưu và mất mạng
+
+- `pnpm --filter @haru/api db:verify-backup`: hai cluster tạm, so khớp hash/số hàng, sequence, phiên/đăng nhập, checkpoint và từ chối restore đích không trống; không dùng staging.
+- `e2e/offline-answer.spec.ts`: offline thật trong browser context giữ ba đáp án và feedback, khôi phục mạng rồi lưu có chủ đích và kiểm tra qua reload.
+- Backup staging phải có archive, checksum, bản khôi phục riêng và chứng minh migration chạy trên clone trước khi chạy lên staging. Dùng toolchain cùng bản vá PostgreSQL để tránh metadata không tương thích; không bỏ lỗi restore để qua gate.

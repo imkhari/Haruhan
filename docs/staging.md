@@ -46,3 +46,12 @@ Rollback API chọn deployment trước trong Render; rollback Web chọn versio
 - Audio đã đóng gói và nút phát hoạt động không hiện lỗi trong lượt thử; chưa thay thế kiểm tra nghe trên từng thiết bị hoặc toàn bộ catalog.
 
 Bước tiếp theo: hoàn thiện các gate release trong phần Email và release, kiểm tra đầy đủ theo `docs/quality.md`, rồi mới đánh giá phát hành chính thức. Staging này độc lập với API/database local và có cold start Render khoảng 50 giây hoặc hơn sau thời gian không dùng.
+
+
+## Cập nhật chuẩn bị release ngày 2026-12-03
+
+- Nhánh dev đã push tới d730e1c (gồm0f654c5 về tài khoản). Deployment API/Web cũ vẫn là e846d06 cho tới khi xác nhận triển khai mới; không suy diễn push thành deploy.
+- Đã backup Neon thật vào file local quyền600, khôi phục nguyên archive trên PostgreSQL18.7 riêng, đối chiếu hash/số hàng tất cả bảng và thử004 trên bản khôi phục thành công. Sau đó đã áp dụng migration004 lên staging. Dữ liệu/schema001–003 giữ nguyên.
+- Đã thêm công cụ/runbook sao lưu, kiểm thử mất mạng giữ câu trả lời. Điện thoại thật được bỏ qua theo yêu cầu chủ dự án vì thiết bị hỏng.
+- Build Web với API staging đạt giới hạn Cloudflare Free. Chưa deploy Web mới trước API; thao tác Render đang chờ cửa sổ Chrome ổn định. Theo dõi kết quả tại [release-validation.md](release-validation.md).
+- Có sự cố Render đưa connection string vào AX output dù ô đang che; file secret tạm đã được xóa, không đưa secret vào repo. Cần thay database credential trước khi nhận dữ liệu thật.
