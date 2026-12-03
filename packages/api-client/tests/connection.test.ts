@@ -60,3 +60,8 @@ describe('bounded HTTP requests', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 })
+
+it('rejects malformed checkpoint responses at the HTTP boundary', async () => {
+  const client=createHaruApiClient({baseUrl:'/api',fetchImpl:vi.fn<typeof fetch>().mockResolvedValue(Response.json({checkpoint:{module:'textbook',url:'https://outside.example'}}))})
+  await expect(client.getStudyResume()).rejects.toThrow()
+})

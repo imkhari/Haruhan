@@ -44,8 +44,14 @@ Người dùng yêu cầu không phát sinh chi phí, đã có Cloudflare Free; 
 
 ## Tài khoản và phục hồi kết nối (đã kiểm tra local)
 
-Phạm vi: xác nhận mật khẩu đăng ký, đổi mật khẩu, thu hồi phiên khác, xóa tài khoản có xác minh, trạng thái phiên hết hạn, HTTP timeout/cold start và giữ phản hồi quiz. Chưa commit/deploy các thay đổi này. Đã đạt 70 unit/integration, 52 E2E Chromium/WebKit, lint/typecheck, build API/Web và export Expo iOS/Android. Bằng chứng và giới hạn kiểm chứng tại [bàn giao tài khoản](account-release.md).
+Phạm vi: xác nhận mật khẩu đăng ký, đổi mật khẩu, thu hồi phiên khác, xóa tài khoản có xác minh, trạng thái phiên hết hạn, HTTP timeout/cold start và giữ phản hồi quiz. Đã commit local `0f654c5`, chưa push/deploy trong lượt tài khoản. Đã đạt 70 unit/integration, 52 E2E Chromium/WebKit, lint/typecheck, build API/Web và export Expo iOS/Android. Bằng chứng và giới hạn kiểm chứng tại [bàn giao tài khoản](account-release.md).
 
 | Mã | Quyết định còn mở | Điều kiện tiếp tục |
 |---|---|---|
 | D07 | Khôi phục mật khẩu qua email chưa khả dụng; chưa có domain và dịch vụ gửi | Chọn dịch vụ gửi phù hợp ngân sách 0đ, xác minh người gửi, cấu hình secret server; thiết kế token một lần có hạn và kiểm thử chống dò tài khoản trước khi bật UI |
+
+## Tiếp tục học và cải thiện luồng bài (đã triển khai local)
+
+Checkpoint theo bài/phần/mode và đã xem mẫu ngữ pháp trên Web/Expo; bố cục đã trở về hai tab và thẻ bài theo quyết định bên dưới. Không thay nội dung giáo trình. Migration 004 tương thích dữ liệu cũ; ADR 0004 ghi hợp đồng mới. Được đưa vào commit theo yêu cầu tiếp theo của người dùng; chưa push hoặc deploy. Unit/integration 79/79; E2E full 58/60, hai ca lỗi tải tài nguyên đạt khi chạy lại riêng 2/2. Build Web/API và export Expo iOS/Android đạt; chưa QA thiết bị thật. Bằng chứng/gate tại `docs/study-flow-release.md`.
+
+Điều chỉnh UI tiếp theo theo yêu cầu: trở lại bố cục cũ trên Web/Expo, giữ checkpoint, đã xem ngữ pháp, gợi ý bài tiếp và xử lý xung đột. Hai tab Từ vựng/Ngữ pháp thay thanh ba bước; không thay migration hoặc dữ liệu.

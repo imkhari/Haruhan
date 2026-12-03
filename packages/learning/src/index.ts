@@ -95,3 +95,5 @@ export type {
   HangeulQuestionOption,
 } from './domain/hangeul'
 export { normalizeGrammarSearch, searchGrammar } from './domain/grammar-search'
+export * from './domain/study'
+export * from './application/study'

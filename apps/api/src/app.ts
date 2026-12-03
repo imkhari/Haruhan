@@ -1,3 +1,4 @@
+import { registerStudyRoutes } from './study-routes'
 import { randomUUID } from 'node:crypto'
 import cors from '@fastify/cors'
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify'
@@ -362,6 +363,8 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
     )
     return rawToken
   }
+
+  registerStudyRoutes(app, pool, requireSession)
 
   app.get('/live', async () => ({ status: 'ok' }))
 

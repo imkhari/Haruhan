@@ -1,3 +1,6 @@
+import { mkdtemp, copyFile, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { createApiServer, purgeExpiredSessions } from '../src/app'
@@ -15,7 +18,15 @@ describe('Backend API PostgreSQL integration tests', () => {
   beforeAll(async () => {
     cluster = await startTemporaryPostgresCluster('haru_api_integration')
     pool = new Pool({ connectionString: cluster.databaseUrl })
-    const appliedFirst = await runMigrations(pool)
+    const oldDir=await mkdtemp(join(tmpdir(),'haru-schema-before-study-'))
+    for(const name of ['001_initial.sql','002_vocab_and_review.sql','003_textbook_and_grammar.sql']) await copyFile(new URL(`../migrations/${name}`,import.meta.url),join(oldDir,name))
+    const appliedFirst = await runMigrations(pool,oldDir)
+    await pool.query("INSERT INTO users(id,is_guest) VALUES('00000000-0000-4000-8000-000000000001',true)")
+    await pool.query("INSERT INTO lesson_progress(user_id,lesson_id) VALUES('00000000-0000-4000-8000-000000000001','hangeul-basic-vowels')")
+    expect(await runMigrations(pool)).toContain('004_study_checkpoints.sql')
+    expect((await pool.query("SELECT lesson_id FROM lesson_progress WHERE user_id='00000000-0000-4000-8000-000000000001'")).rows[0].lesson_id).toBe('hangeul-basic-vowels')
+    expect((await pool.query('SELECT COUNT(*)::int AS count FROM study_checkpoints')).rows[0].count).toBe(0)
+    await rm(oldDir,{recursive:true,force:true})
     expect(appliedFirst).toContain('001_initial.sql')
     expect(appliedFirst).toContain('002_vocab_and_review.sql')
 
@@ -233,6 +244,36 @@ describe('Backend API PostgreSQL integration tests', () => {
     expect((await app.inject({ url: '/auth/me', headers })).statusCode).toBe(401)
     expect((await app.inject({ url: '/auth/me', headers: { authorization: `Bearer ${guest.token}` } })).statusCode).toBe(200)
     expect((await app.inject({ method: 'POST', url: '/auth/login', payload: { email: 'delete@example.test', password: 'password-123' } })).statusCode).toBe(401)
+  })
+
+  it('persists checkpoints with CAS, idempotency, per-user isolation, grammar views and delete cascade', async()=>{
+    const a=(await app.inject({method:'POST',url:'/auth/guest',payload:{}})).json()
+    const b=(await app.inject({method:'POST',url:'/auth/guest',payload:{}})).json()
+    const headers={authorization:`Bearer ${a.token}`}
+    const unit=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../../../packages/content/data/textbook.json',import.meta.url),'utf8')).units[0]
+    const draft={schemaVersion:1,module:'textbook',lessonId:unit.id,mode:'flashcard',intent:'studying',positions:{flashcard:{itemId:unit.vocab[0].id,ordinal:0,seed:5}}}
+    const mutationId='00000000-0000-4000-8000-000000000001'
+    const send=(revision:number,id:string,data:unknown=draft)=>app.inject({method:'PUT',url:'/study/checkpoints',headers,payload:{draft:data,revision,mutationId:id}})
+    const first=await send(0,mutationId);expect(first.statusCode).toBe(200)
+    expect(first.json().checkpoint.revision).toBe(1)
+    const repeated=await send(0,mutationId);expect(repeated.json().checkpoint).toEqual(first.json().checkpoint)
+    const parallel=await Promise.all([send(1,'00000000-0000-4000-8000-000000000002'),send(1,'00000000-0000-4000-8000-000000000003')])
+    expect(parallel.map((r)=>r.statusCode).sort()).toEqual([200,409])
+    expect((await app.inject({url:'/study/resume',headers:{authorization:`Bearer ${b.token}`}})).json().checkpoint).toBeNull()
+    expect((await send(2,'00000000-0000-4000-8000-000000000004',{...draft,positions:{flashcard:{itemId:'foreign-word',ordinal:0}}})).statusCode).toBe(400)
+    expect((await send(2,'00000000-0000-4000-8000-000000000004',{...draft,url:'https://evil.example'})).statusCode).toBe(400)
+    const point=unit.grammar[0].id
+    expect((await app.inject({method:'PUT',url:`/study/grammar/${unit.id}/${point}`,headers,payload:{}})).statusCode).toBe(200)
+    expect((await app.inject({method:'PUT',url:`/study/grammar/${unit.id}/${point}`,headers,payload:{}})).json().viewed).toEqual([point])
+    expect((await app.inject({method:'PUT',url:`/study/grammar/${unit.id}/foreign`,headers,payload:{}})).statusCode).toBe(400)
+    const registered=(await app.inject({method:'POST',url:'/auth/register',headers,payload:{email:'checkpoint@example.test',password:'password-123'}})).json()
+    const accountHeaders={authorization:`Bearer ${registered.token}`}
+    expect((await app.inject({url:'/study/resume',headers:accountHeaders})).json().checkpoint.lessonId).toBe(unit.id)
+    expect((await app.inject({url:'/progress',headers:accountHeaders})).json().completions).toEqual([])
+    expect((await app.inject({url:'/textbook/progress',headers:accountHeaders})).json().completions).toEqual([])
+    expect((await app.inject({method:'POST',url:'/auth/delete-account',headers:accountHeaders,payload:{password:'password-123',confirmation:'XÓA'}})).statusCode).toBe(200)
+    expect((await pool.query('SELECT COUNT(*)::int AS count FROM study_checkpoints WHERE user_id=$1',[a.user.id])).rows[0].count).toBe(0)
+    expect((await pool.query('SELECT COUNT(*)::int AS count FROM grammar_views WHERE user_id=$1',[a.user.id])).rows[0].count).toBe(0)
   })
 
   it('keeps the earliest completion timestamp on repeat and concurrent completion requests', async () => {

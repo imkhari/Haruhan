@@ -271,6 +271,8 @@ test.describe('Haru PostgreSQL + App Shell E2E', () => {
 
       await page.goto('/alphabet')
       await expect(page.getByRole('heading', { level: 1, name: 'Bảng chữ cái Hangeul' })).toBeVisible()
+      await expect(page.getByText('Phiên khách', { exact: true }).first()).toBeAttached()
+      await expect.poll(() => page.locator('.sidebar-nav').first().textContent()).toContain('Phiên khách')
       const extendedVowels = page.getByRole('button', { name: 'Nguyên âm mở rộng' })
       await extendedVowels.focus()
       await expect(extendedVowels).toBeFocused()

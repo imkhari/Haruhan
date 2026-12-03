@@ -41,3 +41,12 @@ Web và Expo dùng cùng catalog để tìm cấu trúc tiếng Hàn, giải th�
 - Thông báo phản hồi chậm trung tính, biến mất khi không còn request chậm. Timeout không khẳng định ghi thất bại: cho kiểm tra phiên/tài khoản trước khi gửi lại. Không có retry ghi tự động.
 - Khi xóa lỗi không rõ kết quả, nút kiểm tra trạng thái kiểm tra phiên. Phiên không còn hợp lệ chỉ chứng minh không thể truy cập bằng phiên đó, không phải bằng chứng chắc chắn tài khoản đã xóa.
 - Quên mật khẩu qua email ghi rõ chưa khả dụng trong bản thử nghiệm, không hiển thị thông báo gửi email giả.
+
+## Tiếp tục học trong bố cục hiện có
+
+- Khi có checkpoint hợp lệ, Trang chủ có một CTA Tiếp tục học chính, tên quyển/bài và phần hiện tại. Tiến độ Hangeul giữ trong hero hiện có; không mất lối mở lộ trình.
+- Theo quyết định hoàn tác bố cục ngày 2026-12-03: dùng hai tab Từ vựng / Ngữ pháp, bộ chọn bốn chế độ Flashcard / Trắc nghiệm / Gõ từ / Luyện nghe ở vị trí cũ. Ngữ pháp hiển thị toàn danh sách và xác nhận Đã xem từng mẫu; checkpoint đưa về mẫu đang xem. Danh sách bài giữ dạng thẻ ban đầu. Không thêm thẻ hero hoặc thanh điều hướng ba bước mới.
+- Bộ lọc Tất cả/Đã thuộc/Chưa thuộc lưu cùng vị trí. Empty filter trở về tất cả và giải thích; khôi phục mặt trước, không phát audio.
+- Thông báo vị trí phân biệt đang tải, pending, đã xác nhận, lỗi và xung đột. Có tải vị trí mới hoặc chủ động lưu đề xuất. Chưa đọc metadata không được hiển thị Chưa học thay thế lỗi.
+- Danh sách bài dùng hàng liên kết gọn. Đang học dựa vào checkpoint hoặc hoạt động từ đã lưu; completed cũ vẫn hiển thị hoàn thành. Không bịa lịch sử gần nhất từ số từ đã thuộc.
+- Khi reload, đáp án đang gõ/điểm phiên cũ không được phục hồi; vị trí câu được phục hồi và kết quả tính trong phiên mới, có giải thích ngay trên màn.

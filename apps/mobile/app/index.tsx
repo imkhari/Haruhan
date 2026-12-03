@@ -1,3 +1,6 @@
+import { resolveStudyResume } from '@haru/learning'
+import { useStudy } from '../src/study-context'
+import { ResumeCard } from '../src/resume-card'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { alphabetGroups, lessonCatalog, textbookUnits, textbookVolumes, vocabItems } from '../src/catalog'
@@ -56,6 +59,8 @@ const TOPICS = [
 ] as const
 
 export default function HomeScreen() {
+  const {resume}=useStudy()
+  const resumeTarget=resolveStudyResume(resume.checkpoint,lessonCatalog.list(),textbookUnits,textbookVolumes)
   const { state, refresh } = useLearning()
   const { state: sessionState, startGuestSession } = useSession()
   const [viewMode, setViewMode] = useState<StudyViewMode>('path')
@@ -75,12 +80,12 @@ export default function HomeScreen() {
           Bắt đầu từng bước cùng Haru
         </Text>
         <Text style={styles.body}>
-          Học Hangeul, nghe phát âm chuẩn và đồng bộ tiến độ trực tiếp với máy chủ PostgreSQL.
+          Học Hangeul, nghe phát âm chuẩn và theo dõi tiến độ trên các thiết bị.
         </Text>
 
         {state.status === 'loading' && (
           <Text accessibilityLiveRegion="polite" style={styles.body}>
-            Đang đồng bộ tiến độ với PostgreSQL…
+            Đang tải tiến độ học…
           </Text>
         )}
 
@@ -109,8 +114,9 @@ export default function HomeScreen() {
           <ProgressSummary completedCount={completedCount} totalCount={totalCount} />
         )}
 
+        {resumeTarget && <ResumeCard />}
         <View style={styles.actionRow}>
-          {nextLesson ? (
+          {resumeTarget ? null : nextLesson ? (
             <PrimaryLink
               href={{ pathname: '/learn/hangeul/[slug]', params: { slug: nextLesson.slug } }}
               label={ctaLabel}
@@ -213,7 +219,7 @@ export default function HomeScreen() {
         <Text style={styles.body}>
           {sessionState.status === 'ready'
             ? sessionState.user.isGuest
-              ? 'Đang học với phiên khách lưu trên PostgreSQL.'
+              ? 'Đang học với phiên khách.'
               : `Đã đồng bộ tài khoản: ${sessionState.user.email}`
             : 'Quản lý cài đặt học tập và đồng bộ tài khoản.'}
         </Text>

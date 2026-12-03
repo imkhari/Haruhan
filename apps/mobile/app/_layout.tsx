@@ -1,3 +1,4 @@
+import { StudyProvider } from '../src/study-context'
 import { Stack } from 'expo-router'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { NavigationMenu } from '../src/navigation-menu'
@@ -11,9 +12,9 @@ function ScopedApp() {
   const sessionKey = state.status === 'ready' ? state.user.id : state.status
   return (
         <PreferencesProvider key={sessionKey}>
-          <LearningProvider>
+          <StudyProvider key={state.status === 'ready' ? state.token : state.status}><LearningProvider>
             <AppStack />
-          </LearningProvider>
+          </LearningProvider></StudyProvider>
         </PreferencesProvider>
   )
 }

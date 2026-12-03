@@ -36,9 +36,9 @@ function CharacterDetail({ character }: { character: HangeulCharacter }) {
   )
 }
 
-export function CharacterPicker({ characters }: { characters: readonly HangeulCharacter[] }) {
+export function CharacterPicker({ characters, selectedId: controlledId, onSelect }: { characters: readonly HangeulCharacter[]; selectedId?: string; onSelect?: (id:string)=>void }) {
   const [selectedId, setSelectedId] = useState(characters[0]?.id)
-  const selected = characters.find((character) => character.id === selectedId) ?? characters[0]
+  const selected = characters.find((character) => character.id === (controlledId??selectedId)) ?? characters[0]
   if (!selected) return null
 
   return (
@@ -48,7 +48,7 @@ export function CharacterPicker({ characters }: { characters: readonly HangeulCh
         <ul className="glyph-grid">
           {characters.map((character) => (
             <li key={character.id}>
-              <button type="button" aria-pressed={character.id === selected.id} onClick={() => { stopPronunciation(); setSelectedId(character.id) }}>
+              <button type="button" aria-pressed={character.id === selected.id} onClick={() => { stopPronunciation(); setSelectedId(character.id); onSelect?.(character.id) }}>
                 <span lang="ko">{character.glyph}</span>
               </button>
             </li>

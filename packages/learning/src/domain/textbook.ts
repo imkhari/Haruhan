@@ -82,6 +82,7 @@ export interface TextbookUnitSummary {
   readonly unit: TextbookUnit
   readonly vocabCount: number
   readonly knownVocabCount: number
+  readonly hasVocabActivity?: boolean
   readonly completed: boolean
   readonly completedAt?: string
 }
@@ -150,6 +151,7 @@ export function computeTextbookVolumeSummary(
         unit,
         vocabCount: unit.vocab.length,
         knownVocabCount,
+        hasVocabActivity: vocabStates.some((entry) => entry.unitId === unit.id),
         completed: Boolean(completion),
         completedAt: completion?.completedAt,
       }

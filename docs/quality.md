@@ -5,9 +5,9 @@
 | Lint & kiến trúc | `pnpm lint` | ESLint 0 lỗi, 0 cảnh báo; giữ nguyên ranh giới `@haru/learning` thuần |
 | Kiểu dữ liệu | `pnpm typecheck` | TypeScript strict pass toàn bộ `packages/*` và `apps/*` (`api`, `web`, `mobile`) |
 | Build Backend API | `pnpm --filter @haru/api build` | Biên dịch `apps/api` sang `apps/api/dist/` không lỗi TypeScript |
-| Unit & Integration PostgreSQL | `pnpm test` | Domain quiz, preferences, vocab & review (`@haru/learning`), validation/auth/rate-limit API, Web/Mobile HTTP adapters và test tích hợp `apps/api` chạy trực tiếp với PostgreSQL thật (migration `001` + `002` idempotent, `ON CONFLICT DO NOTHING`, lịch ôn tập SRS, cô lập User A/B, từ chối token sai, dọn phiên hết hạn) |
+| Unit & Integration PostgreSQL | `pnpm test` | Domain quiz, preferences, vocab & review (`@haru/learning`), validation/auth/rate-limit API, Web/Mobile HTTP adapters và test tích hợp `apps/api` chạy trực tiếp với PostgreSQL thật (migration `001`–`004` idempotent, `ON CONFLICT DO NOTHING`, lịch ôn tập SRS, cô lập User A/B, từ chối token sai, dọn phiên hết hạn) |
 | Đóng gói Web | `pnpm build` | `vite build` tạo asset production kèm static fallback routes |
-| E2E Web + Accessibility | `pnpm test:e2e` | Playwright trên **Chromium & WebKit** tại **360 / 768 / 1440 px**, nối backend API + PostgreSQL thật: phiên khách tự tạo, Study-first Dashboard + chuyển chế độ, sidebar desktop / drawer mobile, Cài đặt học tập lưu PostgreSQL qua reload, bảng chữ cái chọn bằng bàn phím, cài đặt phát âm và dừng audio khi đổi chữ, chuyển giữa các bài, học + quiz lưu PostgreSQL qua reload, từ vựng (`/vocab`) lọc chủ đề & đánh dấu đã học lưu PostgreSQL, ôn tập (`/review`) trả lời cập nhật streak/lịch ôn tập PostgreSQL, nâng cấp/đăng nhập tài khoản, trang `Sắp ra mắt` (`/grammar`), báo lỗi + Retry khi API gián đoạn, và `axe-core` WCAG 2.2 AA 0 vi phạm |
+| E2E Web + Accessibility | `pnpm test:e2e` | Playwright trên **Chromium & WebKit** tại **360 / 768 / 1440 px**, nối backend API + PostgreSQL thật: phiên khách tự tạo, Study-first Dashboard + chuyển chế độ, sidebar desktop / drawer mobile, Cài đặt học tập lưu PostgreSQL qua reload, bảng chữ cái chọn bằng bàn phím, cài đặt phát âm và dừng audio khi đổi chữ, chuyển giữa các bài, học + quiz lưu PostgreSQL qua reload, từ vựng (`/vocab`) lọc chủ đề & đánh dấu đã học lưu PostgreSQL, ôn tập (`/review`) trả lời cập nhật streak/lịch ôn tập PostgreSQL, nâng cấp/đăng nhập tài khoản, thư viện ngữ pháp và trang tính năng `Sắp ra mắt`, báo lỗi + Retry khi API gián đoạn, và `axe-core` WCAG 2.2 AA 0 vi phạm |
 | Kiểm tra Mobile Expo | `pnpm check:expo` và `EXPO_OFFLINE=1 pnpm build:mobile` | Xác nhận tương thích SDK 58 và xuất bundle Metro iOS/Android thành công |
 
 ## Bổ sung tài khoản và HTTP client
@@ -16,3 +16,9 @@
 - `packages/api-client/tests/connection.test.ts`: nhiều request chậm, timeout body/hủy signal, dọn timer, phân biệt 401/429/503/network, không tự retry ghi.
 - `e2e/account-security.spec.ts`: xác nhận mật khẩu, bảo mật, xóa tài khoản test, đăng xuất qua reload, phản hồi chậm phục hồi, token được giữ khi 503, phiên bị thu hồi không tạo guest; axe/responsive 360/768/1440 trên Chromium/WebKit.
 - `packages/learning/tests/practice.test.ts`: trước khi thử lưu lại quiz phải đối chiếu hoàn thành đã commit, tránh gửi ghi lặp khi mất response.
+
+## Checkpoint và luồng bài
+
+- `packages/learning/tests/study.test.ts`: ID/ordinal fallback, shuffle/filter rỗng, bài tiếp/cuối quyển, CAS writer coalescing, không retry ghi ngầm, reconcile mất response và disposal.
+- Integration API: nâng từ schema 001–003 lên 004 vẫn giữ completion, không backfill checkpoint; ID ngoại bài/payload lạ bị từ chối; CAS insert/update đồng thời; replay mutation không đổi timestamp; user isolation, guest upgrade và cascade xóa.
+- `e2e/study-resume.spec.ts`: đi từ bài → Trang chủ → trở lại đúng thẻ/hướng/filter/mẫu/chế độ; lỗi không chặn học, xung đột có lựa chọn, hoàn thành/ôn lại/next và đổi tài khoản; axe/responsive 360/768/1440 trên hai browser. Suite MVP cũ tiếp tục kiểm tra Hangeul quiz, audio/cài đặt, retry và tài khoản.

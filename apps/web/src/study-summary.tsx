@@ -1,3 +1,7 @@
+import { ResumeCard } from './resume-card'
+import { resolveStudyResume } from '@haru/learning'
+import { useStudy } from './study-context'
+import { textbookUnits, textbookVolumes } from './catalog'
 import { useId } from 'react'
 import { Link } from 'react-router'
 import { lessonCatalog } from './catalog'
@@ -9,6 +13,8 @@ export function StudySummary({ page }: { page: 'home' | 'path' }) {
   const { startGuestSession } = useSession()
   const headingId = useId()
   const isHome = page === 'home'
+  const {resume}=useStudy()
+  const hasResume=isHome&&Boolean(resolveStudyResume(resume.checkpoint,lessonCatalog.list(),textbookUnits,textbookVolumes))
   const path = state.status === 'ready' ? state.path : undefined
   const nextLesson = path?.nextLesson
   const reviewLesson = path?.isCompletedAll ? path.items[0]?.lesson : undefined
@@ -65,7 +71,8 @@ export function StudySummary({ page }: { page: 'home' | 'path' }) {
               max={path.totalCount}
               aria-label="Tiến độ chặng Hangeul cơ bản"
             />
-            {suggestedLesson && (
+            {hasResume && <ResumeCard />}
+            {suggestedLesson && !hasResume && (
               <div className="study-summary-action">
                 <div>
                   <span className="study-summary-action-label">{nextLesson ? 'Bài kế tiếp' : 'Bài ôn tập'}</span>

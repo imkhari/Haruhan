@@ -1,3 +1,6 @@
+import { useStudyTracking } from './use-study-tracking'
+import { CheckpointNotice } from './checkpoint-notice'
+import { restoreStudyPosition, type StudyDraft } from '@haru/learning'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { findFollowingLesson, type HangeulLesson, type SubmitQuizResult } from '@haru/learning'
@@ -6,7 +9,7 @@ import { CharacterPicker } from './character-picker'
 import { Pronunciation } from './pronunciation'
 import { useLearning } from './learning-context'
 
-function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
+function LessonQuiz({ lesson, onComplete, onEnter }: { lesson: HangeulLesson; onComplete:()=>void; onEnter:()=>void }) {
   const { submitQuiz, retrySaveQuiz } = useLearning()
   const quizIdPrefix = useId()
   const [answers, setAnswers] = useState<Record<string, string>>({})
@@ -36,6 +39,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
 
   function handleSelect(questionId: string, optionId: string) {
     if (pendingSave.current || isLocked) return
+    onEnter()
     setAnswers((prev) => ({ ...prev, [questionId]: optionId }))
     setMissingIds((prev) => prev.filter((id) => id !== questionId))
   }
@@ -56,6 +60,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
       }
       setMissingIds([])
       setResult(outcome)
+      if(outcome.status==='graded'&&outcome.passed&&outcome.saveStatus==='saved')onComplete()
       requestAnimationFrame(() => {
         resultSummaryRef.current?.focus()
       })
@@ -74,6 +79,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
     try {
       const retry = await retrySaveQuiz(lesson.id)
       if (retry.ok) {
+        onComplete()
         setResult({
           status: 'graded',
           passed: true,
@@ -115,7 +121,7 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
         <p className="lesson-note">Chọn một đáp án cho mỗi câu hỏi rồi nhấn Nộp bài.</p>
       </div>
 
-      <form className="quiz-form" noValidate onSubmit={(event) => { void handleSubmit(event) }}>
+      <form onFocusCapture={()=>{if(result?.status!=='graded'||!result.passed||result.saveStatus!=='saved')onEnter()}} className="quiz-form" noValidate onSubmit={(event) => { void handleSubmit(event) }}>
         {missingIds.length > 0 && (
           <div className="status-panel status-panel-error" role="alert">
             <p>⚠ Vui lòng chọn đáp án cho tất cả câu hỏi trước khi nộp.</p>
@@ -274,11 +280,24 @@ function LessonQuiz({ lesson }: { lesson: HangeulLesson }) {
 }
 
 export function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
+  const [selectedCharacter,setSelectedCharacter]=useState(lesson.characters[0]?.id)
+  const [studySection,setStudySection]=useState<'characters'|'hangeulQuiz'>('characters')
+  const [studyIntent,setStudyIntent]=useState<'studying'|'completed'>('studying')
+  const [restoredQuiz,setRestoredQuiz]=useState(false)
+  const studyDraft:StudyDraft={schemaVersion:1,module:'hangeul',lessonId:lesson.id,mode:studySection,intent:studyIntent,positions:{characters:{itemId:selectedCharacter??lesson.characters[0].id,ordinal:Math.max(0,lesson.characters.findIndex((c)=>c.id===selectedCharacter))},hangeulQuiz:{itemId:lesson.id,ordinal:0}}}
+  const tracking=useStudyTracking('hangeul',lesson.id,studyDraft,(checkpoint)=>{
+    setSelectedCharacter(lesson.characters[restoreStudyPosition(lesson.characters.map((c)=>c.id),checkpoint?.positions.characters).index]?.id)
+    setStudySection(checkpoint?.mode==='hangeulQuiz'?'hangeulQuiz':'characters');setStudyIntent(checkpoint?.intent??'studying');setRestoredQuiz(checkpoint?.mode==='hangeulQuiz')
+  })
+  function recordCharacter(id:string){tracking.touch();setStudyIntent('studying');setStudySection('characters');setSelectedCharacter(id)}
+  function recordQuiz(){tracking.touch();setStudyIntent('studying');setStudySection('hangeulQuiz')}
+  function recordCompleted(){tracking.touch();setStudyIntent('completed')}
   const { state } = useLearning()
   const isCompleted = state.status === 'ready' && state.path.items.some(
     (item) => item.lesson.id === lesson.id && item.completed,
   )
 
+  useEffect(()=>{if(restoredQuiz){document.getElementById('lesson-quiz')?.scrollIntoView({block:'start'});setRestoredQuiz(false)}},[restoredQuiz])
   return (
     <section className="page-content lesson-page">
       <Link className="back-link" to="/learn">Về lộ trình</Link>
@@ -287,10 +306,11 @@ export function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
       <div className="lesson-badges">
         {lesson.status === 'draft' && <p className="draft-note">Bản xem trước · Đang chờ duyệt nội dung</p>}
         {isCompleted && <p className="status-badge status-done">✓ Đã hoàn thành bài học</p>}
-        <a className="quiz-jump-link" href="#lesson-quiz">Đi tới quiz nhận diện</a>
+        <a onClick={recordQuiz} className="quiz-jump-link" href="#lesson-quiz">Đi tới quiz nhận diện</a>
       </div>
-      <CharacterPicker characters={lesson.characters} />
-      <LessonQuiz key={lesson.id} lesson={lesson} />
+      <CheckpointNotice tracking={tracking}/><p className="lesson-note">Chỉ lưu vị trí; đáp án quiz chưa nộp không được khôi phục sau khi đóng trang.</p>
+      <CharacterPicker characters={lesson.characters} selectedId={selectedCharacter} onSelect={recordCharacter} />
+      <LessonQuiz key={lesson.id} lesson={lesson} onComplete={recordCompleted} onEnter={recordQuiz} />
     </section>
   )
 }

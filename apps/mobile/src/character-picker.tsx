@@ -6,12 +6,12 @@ import { usePreferences } from './preferences-context'
 import { Pronunciation, stopPronunciation } from './pronunciation'
 import { colors, styles } from './ui'
 
-export function CharacterPicker({ characters }: { characters: readonly HangeulCharacter[] }) {
+export function CharacterPicker({ characters, selectedId: controlledId, onSelect }: { characters: readonly HangeulCharacter[]; selectedId?: string; onSelect?: (id:string)=>void }) {
   const { state: { preferences } } = usePreferences()
   const { showRomanization } = preferences
   const isLargeText = preferences.textScale === 'large'
   const [selectedId, setSelectedId] = useState(characters[0]?.id)
-  const selected = characters.find(({ id }) => id === selectedId) ?? characters[0]
+  const selected = characters.find(({ id }) => id === (controlledId??selectedId)) ?? characters[0]
   if (!selected) return null
   const audio = selected.audio && findAudio(selected.audio.src, selected.audio.creditId)
 
@@ -26,7 +26,7 @@ export function CharacterPicker({ characters }: { characters: readonly HangeulCh
             accessibilityLabel={character.glyph}
             accessibilityLanguage="ko-KR"
             accessibilityState={{ selected: character.id === selected.id }}
-            onPress={() => { stopPronunciation(); setSelectedId(character.id) }}
+            onPress={() => { stopPronunciation(); setSelectedId(character.id); onSelect?.(character.id) }}
             style={[lessonStyle.tile, character.id === selected.id && lessonStyle.selected]}
           >
             <Text style={[lessonStyle.glyph, isLargeText && lessonStyle.glyphLarge]}>{character.glyph}</Text>

@@ -1,3 +1,5 @@
+import { checkpointSchema, checkpointResponse, checkpointsResponse, viewedResponse } from './study-schema'
+import type { StudyDraft, StudyModule, StudyCheckpoint, StudyRepository } from '@haru/learning'
 import {
   normalizeLearningPreferences,
   type LearningPreferences,
@@ -113,6 +115,12 @@ export function createHaruApiClient(options: {
   }
 
   return {
+    async getStudyCheckpoint(module: StudyModule, lessonId: string): Promise<StudyCheckpoint | null> { return checkpointResponse.parse(await request(`/study/checkpoints/${module}/${encodeURIComponent(lessonId)}`)).checkpoint },
+    async getStudyResume(): Promise<StudyCheckpoint|null> { return checkpointResponse.parse(await request('/study/resume')).checkpoint },
+    async listStudyCheckpoints(): Promise<readonly StudyCheckpoint[]> { return checkpointsResponse.parse(await request('/study/checkpoints')).checkpoints },
+    async saveStudyCheckpoint(draft: StudyDraft, revision:number, mutationId:string): Promise<StudyCheckpoint> { return checkpointSchema.parse(checkpointResponse.parse(await request('/study/checkpoints',{method:'PUT',body:JSON.stringify({draft,revision,mutationId})})).checkpoint) },
+    async getViewedGrammar(unitId:string): Promise<readonly string[]> { return viewedResponse.parse(await request(`/study/grammar/${encodeURIComponent(unitId)}`)).viewed },
+    async markGrammarViewed(unitId:string,pointId:string): Promise<readonly string[]> { return viewedResponse.parse(await request(`/study/grammar/${encodeURIComponent(unitId)}/${encodeURIComponent(pointId)}`,{method:'PUT',body:'{}'})).viewed },
     createGuestSession(): Promise<AuthResponse> {
       return request<AuthResponse>('/auth/guest', { method: 'POST', body: '{}' })
     },
@@ -271,3 +279,5 @@ export function createHttpTextbookRepository(client: HaruApiClient): TextbookRep
     queueUnitForReview: (unitId) => client.queueTextbookUnitForReview(unitId),
   }
 }
+
+export function createHttpStudyRepository(client: HaruApiClient): StudyRepository { return { get:client.getStudyCheckpoint, latest:client.getStudyResume, list:client.listStudyCheckpoints, save:client.saveStudyCheckpoint, viewed:client.getViewedGrammar, markViewed:client.markGrammarViewed } }

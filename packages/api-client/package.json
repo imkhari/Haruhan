@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@haru/learning": "workspace:*"
+    "@haru/learning": "workspace:*",
+    "zod": "4.4.3"
   }
 }

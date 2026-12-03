@@ -107,6 +107,10 @@ Vitest và Playwright dùng PostgreSQL cho các kịch bản tích hợp. Bộ t
 - [Đặc tả sản phẩm](docs/product.md) và [UI/UX](docs/ux.md) mô tả luồng học và tiêu chí giao diện.
 - [Hợp đồng nội dung](docs/content.md) ghi cách biên soạn, kiểm tra schema, ghi công audio và duyệt bài.
 
+## Tiếp tục học (bản local)
+
+Bản local bổ sung điểm tiếp tục theo bài/phần/mục, bộ lọc và xáo trộn thẻ, trạng thái đã xem ngữ pháp trong bố cục hai tab hiện có. Cần migration 004 trước khi chạy API mới. [Hợp đồng lưu vị trí](docs/adr/0004-study-checkpoints.md) · [Bàn giao và kiểm thử](docs/study-flow-release.md). Chưa deploy các thay đổi này lên staging.
+
 ## Chuẩn bị staging
 
 Hướng dẫn và trạng thái triển khai với ngân sách 0 đồng: [docs/staging.md](docs/staging.md). Đã có [Web staging](https://haru-staging-web.letuankhai-hk.workers.dev) nối API Render và PostgreSQL Neon Free. Render có cold start; các gate release còn lại được ghi trong tài liệu staging.

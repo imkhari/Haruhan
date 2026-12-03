@@ -123,9 +123,13 @@ export function ActionButton({
 export function ProgressSummary({
   completedCount,
   totalCount,
+  label = 'Tiến độ lộ trình',
+  noun = 'bài đã hoàn thành',
 }: {
   completedCount: number
   totalCount: number
+  label?: string
+  noun?: string
 }) {
   const ratio = totalCount > 0 ? Math.min(1, Math.max(0, completedCount / totalCount)) : 0
   return (
@@ -133,12 +137,12 @@ export function ProgressSummary({
       style={styles.progressCard}
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel="Tiến độ lộ trình"
+      accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: totalCount, now: completedCount }}
     >
       <View style={styles.progressHeader}>
-        <Text style={styles.progressTitle}>Tiến độ lộ trình</Text>
-        <Text style={styles.progressCount}>{completedCount}/{totalCount} bài đã hoàn thành</Text>
+        <Text style={styles.progressTitle}>{label}</Text>
+        <Text style={styles.progressCount}>{completedCount}/{totalCount} {noun}</Text>
       </View>
       <View style={styles.progressTrack}>
         <View style={[styles.progressFill, { width: `${ratio * 100}%` }]} />

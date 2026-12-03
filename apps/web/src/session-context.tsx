@@ -18,6 +18,7 @@ export type SessionState =
 interface SessionContextValue {
   readonly state: SessionState
   readonly connectionSlow: boolean
+  reportSlowRequest(delta:number): void
   readonly apiClient: WebApiClient
   retryConnection(): Promise<void>
   startGuestSession(): Promise<void>
@@ -26,7 +27,7 @@ interface SessionContextValue {
   logoutAccount(): Promise<void>
   deleteAccount(password: string, confirmation: string): Promise<void>
   checkSession(): Promise<void>
-  handleUnauthorized(): void
+  handleUnauthorized(expectedToken?:string): void
 }
 
 const SessionContext = createContext<SessionContextValue | null>(null)
@@ -35,14 +36,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const tokenRef = useRef<string | null>(readStoredSessionToken())
   const [state, setState] = useState<SessionState>({ status: 'loading' })
   const [slowRequests, setSlowRequests] = useState(0)
+  const reportSlowRequest=useCallback((delta:number)=>setSlowRequests((count)=>Math.max(0,count+delta)),[])
 
   const apiClient = useMemo(
     () =>
       createWebApiClient({
         getToken: () => tokenRef.current,
-        onSlowRequestChange: (delta) => setSlowRequests((count) => Math.max(0, count + delta)),
+        onSlowRequestChange: reportSlowRequest,
       }),
-    [],
+    [reportSlowRequest],
   )
 
   const commitSession = useCallback((token: string, user: ApiUser) => {
@@ -146,7 +148,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setState({ status: 'signed_out' })
   }, [apiClient])
 
-  const handleUnauthorized = useCallback(() => {
+  const handleUnauthorized = useCallback((expectedToken?:string) => {
+    if(expectedToken && tokenRef.current!==expectedToken)return
     tokenRef.current = null
     writeStoredSessionToken(null)
     setState({ status: 'signed_out' })
@@ -180,6 +183,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       state,
       apiClient,
       connectionSlow: slowRequests > 0,
+      reportSlowRequest,
       retryConnection: bootstrapSession,
       startGuestSession,
       registerAccount,
@@ -193,6 +197,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       state,
       apiClient,
       slowRequests,
+      reportSlowRequest,
       bootstrapSession,
       startGuestSession,
       registerAccount,

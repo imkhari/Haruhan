@@ -161,6 +161,9 @@ importers:
       '@haru/learning':
         specifier: workspace:*
         version: link:../learning
+      zod:
+        specifier: 4.4.3
+        version: 4.4.3
 
   packages/content:
     dependencies:

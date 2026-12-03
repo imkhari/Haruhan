@@ -15,3 +15,11 @@ Haru là ứng dụng học tiếng Hàn cho người Việt trên Web responsiv
 ## Hoàn thiện tài khoản trước release
 
 Bản local bổ sung xác nhận mật khẩu khi đăng ký, đổi mật khẩu có xác minh mật khẩu cũ, đăng xuất thiết bị khác và xóa tài khoản có xác nhận. Giữ tiến độ guest khi đăng ký mới; không tự gộp khi đăng nhập tài khoản có sẵn. Phiên hết hạn không tự chuyển sang guest. Phản hồi mạng chậm/timeout rõ ràng, không tự gửi lại thao tác ghi; giữ đáp án quiz khi lưu lỗi. Khôi phục mật khẩu qua email chưa khả dụng do chưa có dịch vụ gửi và tên miền riêng.
+
+## Tiếp tục học và luồng bài giáo trình
+
+Trang chủ ưu tiên nội dung học được server ghi gần nhất, đưa về đúng bài/phần/mục. Khi chưa có checkpoint hợp lệ vẫn gợi ý Hangeul, không suy diễn bài gần nhất từ completion cũ. Người đã hoàn thành có thể mở bài tiếp theo hoặc chủ động ôn lại.
+
+Bài giáo trình dùng hai tab Từ vựng / Ngữ pháp; trong Từ vựng có Flashcard, Trắc nghiệm, Gõ từ và Luyện nghe. Không khóa thứ tự. Thuộc từ, đã xem mẫu, vị trí và hoàn thành bài được tính riêng. Hoàn thành vẫn do người học tự xác nhận, giữ tương thích dữ liệu cũ. Xem ADR 0004 về giới hạn lưu vị trí và phiên luyện tập.
+
+Quyết định UI ngày 2026-12-03: khôi phục bố cục trước cập nhật checkpoint trên Web/Expo; giữ tính năng mới, tích hợp CTA tiếp tục vào hero cũ, hai tab và bộ chọn bốn mode. Không thay dữ liệu học hoặc API.

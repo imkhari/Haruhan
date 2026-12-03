@@ -1974,3 +1974,9 @@ a.grammar-tile:hover { border-color: var(--brand); transform: translateY(-2px); 
 .grammar-example { background: var(--surface-subtle); border-radius: .6rem; padding: .8rem; display: flex; flex-direction: column; gap: .3rem; }
 .grammar-panel p { line-height: 1.65; }.grammar-panel.grammar-example { background: var(--surface); }
 @media (min-width: 700px) { .grammar-grid, .grammar-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Functional feedback uses the existing layout and surfaces. */
+.checkpoint-notice { color: var(--ink-muted); font-size: .9rem; margin-block: .5rem; }
+.checkpoint-notice p { margin: 0; }
+.textbook-unit-page [hidden] { display: none !important; }
+.grammar-card[data-current="true"] { outline: 2px solid var(--brand); outline-offset: 2px; }

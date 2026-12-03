@@ -33,3 +33,9 @@ docs/                    # Tài liệu sản phẩm, UX, ADR, chất lượng v�
 - Phiên hết hạn/thu hồi chuyển sang đăng xuất, không tự tạo guest. Client lưu dấu `signed_out` trong kho token để giữ lựa chọn qua reload/khởi động lại; đây không phải lưu tiến độ offline.
 - HTTP client dùng chung báo request chậm sau 8 giây, timeout 75 giây bao gồm đọc body, dùng AbortController và dọn timer. Không tự retry request ghi. Cài đặt và đáp án giữ trong bộ nhớ giao diện khi mạng lỗi; retry lưu quiz đọc lại tiến độ trước khi ghi để xử lý trường hợp response mất sau commit.
 - Khôi phục mật khẩu qua email chưa triển khai vì chưa có domain/dịch vụ gửi. Không có reset token hay đường vòng xác thực.
+
+## Tiếp tục học
+
+Domain types, giải quyết ID/fallback, deck và chọn bài tiếp theo ở `packages/learning/src/domain/study.ts`; writer CAS/coalescing không phụ thuộc UI ở `application/study.ts`. `StudyRepository` được nối bởi `createHttpStudyRepository`. Hai app có StudyProvider trong scope danh tính/token, writer cache trong bộ nhớ qua điều hướng và hook theo dõi thay đổi ngữ nghĩa; không lưu tiến độ vào storage thiết bị.
+
+API tách `apps/api/src/study-routes.ts` với `/study/resume`, `/study/checkpoints`, `/study/checkpoints/:module/:lessonId` và `/study/grammar/:unitId/:pointId`. Migration 004 tạo hai bảng mới cùng index/sequence. Đọc/ghi luôn theo user_id server, payload bounded/strict, item thuộc đúng bài, CAS và UUID idempotency. Xem [ADR 0004](adr/0004-study-checkpoints.md).

@@ -1,3 +1,4 @@
+import { StudyProvider } from './study-context'
 import { ConnectionStatus } from './connection-status'
 import { AlphabetPage } from './alphabet'
 import { Link, Route, Routes, useParams } from 'react-router'
@@ -37,6 +38,11 @@ function LessonRoute() {
   return <LessonScreen key={lesson.id} lesson={lesson} />
 }
 
+function TextbookUnitRoute(){
+ const {volume,unitSlug}=useParams()
+ return <TextbookUnitPage key={`${volume}/${unitSlug}`}/>
+}
+
 function NotFound() {
   return (
     <section className="page-content not-found" aria-labelledby="not-found-title">
@@ -60,7 +66,7 @@ function ScopedLearningApp() {
 
   return (
     <PreferencesProvider key={sessionKey}>
-      <LearningProvider>
+      <StudyProvider key={sessionState.status === 'ready' ? sessionState.token : sessionState.status}><LearningProvider>
         <AppShell>
           <ConnectionStatus />
           <Routes>
@@ -70,7 +76,7 @@ function ScopedLearningApp() {
             <Route path="/alphabet" element={<AlphabetPage />} />
             <Route path="/vocab" element={<VocabPage />} />
             <Route path="/textbook/:volume" element={<TextbookVolumePage />} />
-            <Route path="/textbook/:volume/:unitSlug" element={<TextbookUnitPage />} />
+            <Route path="/textbook/:volume/:unitSlug" element={<TextbookUnitRoute />} />
             <Route path="/grammar" element={<GrammarPage />} />
             <Route path="/grammar/:volume" element={<GrammarPage />} />
             <Route path="/grammar/:volume/:unit" element={<GrammarPage />} />
@@ -92,7 +98,7 @@ function ScopedLearningApp() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AppShell>
-      </LearningProvider>
+      </LearningProvider></StudyProvider>
     </PreferencesProvider>
   )
 }
