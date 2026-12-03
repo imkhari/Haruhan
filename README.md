@@ -3,7 +3,6 @@
 <img src="apps/web/public/haru-logo.png" alt="Logo Haru" width="112" height="112">
 
 # Haru · 하루
-
 **Learn Korean. Every day.**
 
 Học tiếng Hàn từng ngày, bắt đầu từ bảng chữ cái Hangeul.<br>
