@@ -427,7 +427,7 @@ export function TextbookUnitPage() {
           {actionError && <p className="quiz-field-error" role="alert">⚠ {actionError}</p>}
           <CheckpointNotice tracking={tracking}/>
           {resumeNote&&<p className="lesson-note" role="status">{resumeNote}</p>}
-          <div className="lesson-note"><span>{grammarLoad==='ready'?`Đã xem ${viewed.length}/${unit.grammar.length} mẫu ngữ pháp`:grammarLoad==='loading'?'Đang tải trạng thái ngữ pháp…':'Chưa tải được trạng thái đã xem; có thể đánh dấu lại.'}</span><span> · Hoàn thành bài: {loadState.completed?'Đã tự xác nhận':'Chưa xác nhận'}</span></div>
+          <div className="lesson-note member-progress"><span>{grammarLoad==='ready'?`Đã xem ${viewed.length}/${unit.grammar.length} mẫu ngữ pháp`:grammarLoad==='loading'?'Đang tải trạng thái ngữ pháp…':'Chưa tải được trạng thái đã xem; có thể đánh dấu lại.'}</span><span> · Hoàn thành bài: {loadState.completed?'Đã tự xác nhận':'Chưa xác nhận'}</span></div>
           <div className="study-summary-progress">
             <div className="study-progress-meta">
               <span>Từ vựng đã thuộc trong bài</span>

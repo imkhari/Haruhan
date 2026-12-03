@@ -1,11 +1,13 @@
 import type { CheckpointState, createCheckpointWriter } from '@haru/learning'
 import { Text, View } from 'react-native'
-import { ActionButton, styles } from './ui'
+import { ActionButton, useUi } from './ui'
 export function CheckpointNotice({
   tracking,
 }: {
   tracking: { state: CheckpointState; writer: ReturnType<typeof createCheckpointWriter> }
 }) {
+  const { styles } = useUi()
+
   const { state, writer } = tracking
   return (
     <View style={{ gap: 8 }}>

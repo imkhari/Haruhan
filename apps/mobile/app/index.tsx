@@ -1,53 +1,15 @@
+import { Link } from 'expo-router'
 import { resolveStudyResume } from '@haru/learning'
 import { useStudy } from '../src/study-context'
 import { ResumeCard } from '../src/resume-card'
-import { useState } from 'react'
-import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import { AccessibilityInfo, Animated, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native'
 import { alphabetGroups, lessonCatalog, textbookUnits, textbookVolumes, vocabItems } from '../src/catalog'
 import { useLearning } from '../src/learning-context'
 import { useSession } from '../src/session-context'
-import { ActionButton, PrimaryLink, ProgressSummary, Screen, colors, styles } from '../src/ui'
+import { ActionButton, PrimaryLink, ProgressSummary, Screen, useUi, withInterfaceFont } from '../src/ui'
 
 type StudyViewMode = 'path' | 'topic'
-
-const STAGES = [
-  {
-    id: 'stage-1',
-    tag: 'Chặng 1',
-    title: 'Hangeul cơ bản',
-    description: 'Học nguyên âm, phụ âm, cách ghép âm tiết, patchim và quy tắc phát âm.',
-    href: '/learn' as const,
-    active: true,
-    cta: 'Mở lộ trình Hangeul',
-  },
-  {
-    id: 'stage-2',
-    tag: 'Tra cứu',
-    title: 'Bảng chữ cái Hangeul',
-    description: 'Xem cấu tạo chữ, cách đọc và mẫu ghép âm tiết.',
-    href: '/alphabet' as const,
-    active: alphabetGroups.length > 0,
-    cta: 'Mở bảng chữ cái',
-  },
-  {
-    id: 'stage-3',
-    tag: 'Chặng 3',
-    title: 'Từ vựng TOPIK I',
-    description: 'Từ vựng nền tảng theo chủ đề giao tiếp hàng ngày.',
-    href: '/vocab' as const,
-    active: vocabItems.length > 0,
-    cta: vocabItems.length > 0 ? 'Học từ vựng' : 'Xem mục từ vựng',
-  },
-  {
-    id: 'stage-4',
-    tag: 'Chặng 4',
-    title: 'Ngữ pháp & Ghép câu',
-    description: 'Cấu trúc câu cơ bản và luyện phản xạ đọc hiểu ngắn.',
-    href: '/grammar' as const,
-    active: textbookUnits.length > 0,
-    cta: textbookUnits.length > 0 ? 'Học ngữ pháp' : 'Xem mục ngữ pháp',
-  },
-] as const
 
 const TOPICS = [
   { id: 't-learn', title: 'Lộ trình Hangeul', href: '/learn' as const, active: true },
@@ -59,12 +21,18 @@ const TOPICS = [
 ] as const
 
 export default function HomeScreen() {
+  const { colors, styles } = useUi()
+  const { width } = useWindowDimensions()
+  const columns = width >= 700 ? 3 : 2
+  const homeStyle = makehomeStyle(colors)
+
   const {resume}=useStudy()
   const resumeTarget=resolveStudyResume(resume.checkpoint,lessonCatalog.list(),textbookUnits,textbookVolumes)
   const { state, refresh } = useLearning()
-  const { state: sessionState, startGuestSession } = useSession()
+  const { startGuestSession, state: sessionState } = useSession()
   const [viewMode, setViewMode] = useState<StudyViewMode>('path')
 
+  const isMember = sessionState.status === 'ready' && !sessionState.user.isGuest
   const isReady = state.status === 'ready'
   const completedCount = isReady ? state.path.completedCount : 0
   const totalCount = isReady ? state.path.totalCount : 0
@@ -74,22 +42,23 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <View style={homeStyle.heroCard}>
+      <View style={homeStyle.heroCard}><HomeDecoration />
         <Text style={homeStyle.eyebrow}>HỌC TIẾNG HÀN MỖI NGÀY</Text>
         <Text accessibilityRole="header" style={styles.title}>
-          Bắt đầu từng bước cùng Haru
+          Học tiếng Hàn, từng bước mỗi ngày.
         </Text>
         <Text style={styles.body}>
-          Học Hangeul, nghe phát âm chuẩn và theo dõi tiến độ trên các thiết bị.
+          Học theo giáo trình, luyện tập và ôn lại cùng Haru.
         </Text>
 
-        {state.status === 'loading' && (
+        {!isMember && <Text style={styles.body}>Chọn giáo trình và bắt đầu theo nhịp của bạn.</Text>}
+        {isMember && state.status === 'loading' && (
           <Text accessibilityLiveRegion="polite" style={styles.body}>
             Đang tải tiến độ học…
           </Text>
         )}
 
-        {state.status === 'error' && (
+        {isMember && state.status === 'error' && (
           <View style={[styles.statusPanel, styles.statusPanelError]}>
             <Text accessibilityLiveRegion="polite" style={styles.statusErrorText}>
               ⚠ {state.errorMessage}
@@ -98,7 +67,7 @@ export default function HomeScreen() {
           </View>
         )}
 
-        {state.status === 'unauthenticated' && (
+        {isMember && state.status === 'unauthenticated' && (
           <View style={[styles.statusPanel, homeStyle.neutralPanel]}>
             <Text style={styles.body}>
               Bạn đang đăng xuất. Khởi tạo phiên khách hoặc đăng nhập để lưu tiến độ.
@@ -110,13 +79,13 @@ export default function HomeScreen() {
           </View>
         )}
 
-        {isReady && totalCount > 0 && (
+        {isMember && isReady && totalCount > 0 && (
           <ProgressSummary completedCount={completedCount} totalCount={totalCount} />
         )}
 
-        {resumeTarget && <ResumeCard />}
+        {isMember && resumeTarget && <ResumeCard />}
         <View style={styles.actionRow}>
-          {resumeTarget ? null : nextLesson ? (
+          {!isMember ? <PrimaryLink href="/learn" label="Bắt đầu học" /> : resumeTarget ? null : nextLesson ? (
             <PrimaryLink
               href={{ pathname: '/learn/hangeul/[slug]', params: { slug: nextLesson.slug } }}
               label={ctaLabel}
@@ -128,117 +97,29 @@ export default function HomeScreen() {
         </View>
       </View>
 
-      <View style={homeStyle.sectionHeader}>
-        <Text accessibilityRole="header" style={styles.subtitle}>Chương trình học</Text>
-        <View style={homeStyle.tabRow} accessibilityRole="tablist">
-          <Pressable
-            accessibilityRole="tab"
-            accessibilityState={{ selected: viewMode === 'path' }}
-            style={[homeStyle.tabButton, viewMode === 'path' && homeStyle.tabButtonSelected]}
-            onPress={() => setViewMode('path')}
-          >
-            <Text style={[homeStyle.tabText, viewMode === 'path' && homeStyle.tabTextSelected]}>
-              {viewMode === 'path' ? '● ' : '○ '}Theo lộ trình
-            </Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="tab"
-            accessibilityState={{ selected: viewMode === 'topic' }}
-            style={[homeStyle.tabButton, viewMode === 'topic' && homeStyle.tabButtonSelected]}
-            onPress={() => setViewMode('topic')}
-          >
-            <Text style={[homeStyle.tabText, viewMode === 'topic' && homeStyle.tabTextSelected]}>
-              {viewMode === 'topic' ? '● ' : '○ '}Theo chủ đề
-            </Text>
-          </Pressable>
-        </View>
+      <View style={homeStyle.tabRow} accessibilityRole="tablist">
+        {(['path', 'topic'] as const).map(mode => <Pressable key={mode} accessibilityRole="tab" accessibilityState={{ selected: viewMode === mode }} onPress={() => setViewMode(mode)} style={[homeStyle.tabButton, viewMode === mode && homeStyle.tabButtonSelected]}><Text style={[homeStyle.tabText, viewMode === mode && homeStyle.tabTextSelected]}>{mode === 'path' ? 'Theo giáo trình' : 'Theo chủ đề'}</Text></Pressable>)}
       </View>
+      {viewMode === 'path' ? <View style={{ gap: 12 }}>
+        <Text accessibilityRole="header" style={styles.subtitle}>Tiếng Hàn tổng hợp</Text>
+        <Text style={styles.body}>Chọn quyển để học từ vựng và ngữ pháp theo từng bài.</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          {textbookVolumes.map((volume, index) => <View key={volume.id} style={{ width: `${(100 / columns) - 2}%` }}><BookLink volume={volume} index={index} /></View>)}
+        </View>
+      </View> : <View style={homeStyle.grid}>{TOPICS.map(topic => <PrimaryLink key={topic.id} href={topic.href} label={`${topic.title}${topic.active ? '' : ' · Sắp ra mắt'}`} secondary />)}</View>}
 
-      {viewMode === 'path' ? (
-        <View style={homeStyle.grid}>
-          {STAGES.map((stage) => (
-            <View
-              key={stage.id}
-              style={[homeStyle.stageCard, stage.active && homeStyle.stageCardActive]}
-            >
-              <View style={homeStyle.cardTop}>
-                <Text style={homeStyle.stageTag}>{stage.tag}</Text>
-                <View style={[styles.badge, stage.active ? styles.badgeDone : styles.badgeTodo]}>
-                  <Text style={[styles.badgeText, stage.active ? styles.badgeDoneText : styles.badgeTodoText]}>
-                    {stage.active ? 'Đang mở' : 'Sắp ra mắt'}
-                  </Text>
-                </View>
-              </View>
-              <Text style={styles.lessonTitle}>{stage.title}</Text>
-              <Text style={styles.body}>{stage.description}</Text>
-              <PrimaryLink href={stage.href} label={stage.cta} secondary={!stage.active} />
-            </View>
-          ))}
-        </View>
-      ) : (
-        <View style={homeStyle.grid}>
-          {TOPICS.map((topic) => (
-            <View
-              key={topic.id}
-              style={[homeStyle.stageCard, topic.active && homeStyle.stageCardActive]}
-            >
-              <View style={homeStyle.cardTop}>
-                <Text style={styles.lessonTitle}>{topic.title}</Text>
-                <View style={[styles.badge, topic.active ? styles.badgeDone : styles.badgeTodo]}>
-                  <Text style={[styles.badgeText, topic.active ? styles.badgeDoneText : styles.badgeTodoText]}>
-                    {topic.active ? 'Sẵn sàng' : 'Sắp ra mắt'}
-                  </Text>
-                </View>
-              </View>
-              <PrimaryLink
-                href={topic.href}
-                label={topic.active ? 'Vào học ngay' : 'Xem thông tin'}
-                secondary={!topic.active}
-              />
-            </View>
-          ))}
-        </View>
-      )}
-
-      <View style={homeStyle.systemSection}>
-        <Text accessibilityRole="header" style={styles.subtitle}>Tiếng Hàn tổng hợp (Quyển 1–6)</Text>
-        <View style={styles.actionRow}>
-          {textbookVolumes.map((volume) => (
-            <PrimaryLink
-              key={volume.id}
-              href={{ pathname: '/textbook/[volume]', params: { volume: volume.slug } }}
-              label={`Quyển ${volume.number}: ${volume.levelLabel}`}
-              secondary={volume.status !== 'active'}
-            />
-          ))}
-        </View>
-      </View>
-
-      <View style={homeStyle.systemSection}>
-        <Text accessibilityRole="header" style={styles.subtitle}>Hệ thống & Cài đặt</Text>
-        <Text style={styles.body}>
-          {sessionState.status === 'ready'
-            ? sessionState.user.isGuest
-              ? 'Đang học với phiên khách.'
-              : `Đã đồng bộ tài khoản: ${sessionState.user.email}`
-            : 'Quản lý cài đặt học tập và đồng bộ tài khoản.'}
-        </Text>
-        <View style={styles.actionRow}>
-          <PrimaryLink href="/settings" label="Cài đặt học tập" secondary />
-          <PrimaryLink href="/account" label="Tài khoản" secondary />
-        </View>
-      </View>
     </Screen>
   )
 }
 
-const homeStyle = StyleSheet.create({
+const makehomeStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   heroCard: {
-    padding: 18,
-    gap: 12,
-    borderRadius: 16,
+    padding: 16,
+    gap: 8,
+    overflow: 'hidden',
+    borderRadius: 6,
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: colors.ink,
     backgroundColor: colors.surface,
   },
   eyebrow: {
@@ -315,4 +196,28 @@ const homeStyle = StyleSheet.create({
     borderColor: colors.line,
     backgroundColor: colors.surface,
   },
-})
+}), colors.fontFamily)
+
+function BookLink({ volume, index }: { volume: typeof textbookVolumes[number]; index: number }) {
+  const { colors, styles } = useUi()
+  const count = textbookUnits.filter(unit => unit.volumeId === volume.id).length
+  return <Link href={{ pathname: '/textbook/[volume]', params: { volume: volume.slug } }} asChild>
+    <Pressable accessibilityRole="link" accessibilityLabel={`Quyển ${volume.number}: ${volume.levelLabel}${volume.status === 'active' ? `, ${count} bài học` : ', đang chuẩn bị'}`} style={{ aspectRatio: 4 / 5, padding: 14, borderRadius: 6, borderWidth: 2, borderColor: colors.ink, backgroundColor: colors.covers[index], justifyContent: 'space-between' }}>
+      <Text style={[styles.sample, { color: index < 3 ? '#172930' : '#FFFFFF' }]}>Quyển {volume.number}</Text>
+      <Text accessibilityLanguage="ko" style={{ fontSize: 44, color: index < 3 ? '#172930' : '#FFFFFF' }}>{volume.glyph}</Text>
+      <View><Text style={[styles.lessonTitle, { color: index < 3 ? '#172930' : '#FFFFFF' }]}>{volume.levelLabel}</Text><Text style={[styles.sample, { color: index < 3 ? '#172930' : '#FFFFFF', fontSize: 11 }]}>{volume.status === 'active' ? `${count} bài học` : 'Đang chuẩn bị'}</Text></View>
+    </Pressable>
+  </Link>
+}
+function HomeDecoration() {
+  const { colors } = useUi()
+  const progress = useRef(new Animated.Value(0)).current
+  const [reduced, setReduced] = useState(true)
+  useEffect(() => { let live = true; void AccessibilityInfo.isReduceMotionEnabled().then(value => { if (live) setReduced(value) }); const listener = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduced); return () => { live = false; listener.remove() } }, [])
+  useEffect(() => {
+    if (reduced) return
+    const loop = Animated.timing(progress, { toValue: 1, duration: 4000, useNativeDriver: true })
+    loop.start(); return () => loop.stop()
+  }, [reduced, progress])
+  return <Animated.View accessible={false} importantForAccessibility="no-hide-descendants" pointerEvents="none" style={{ position: 'absolute', right: -100, top: -100, width: 240, height: 240, borderRadius: 120, borderWidth: 24, borderColor: colors.decoration, opacity: .10, transform: [{ translateX: progress.interpolate({ inputRange: [0, 1], outputRange: [0, -30] }) }, { translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [0, 40] }) }] }} />
+}

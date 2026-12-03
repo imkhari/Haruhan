@@ -59,3 +59,21 @@ Checkpoint theo bài/phần/mode và đã xem mẫu ngữ pháp trên Web/Expo; 
 ## Gate vận hành sau push dev
 
 Đã push ca014ef, kiểm tra tài khoản local14/14 và mất mạng2/2 browser, backup/restore Neon thật và migration004 đã đạt. API Render và Web Cloudflare đã triển khai thành công từ ca014ef; staging account smoke đạt, tài khoản thử đã dọn. Bỏ qua điện thoại thật theo yêu cầu. Công cụ và bằng chứng tại docs/database-backup.md và docs/release-validation.md. Cần thay database credential do sự cố AX output trước nhận dữ liệu thật.
+
+## Lộ trình và Cài đặt theo ảnh tham khảo
+
+Prompt thực hiện: `docs/prompts/roadmap-settings.md`. Web/Expo chuyển lộ trình sang Hangeul + sáu quyển, tiến độ thật và mở rộng danh sách bài Hangeul; cài đặt dạng thẻ với ba lựa chọn hiện có và mẫu xem trước. Không đổi nội dung, ID, hợp đồng lưu trữ hoặc bố cục bài học. Theme, font, nhiều màu nhấn và các tiện ích mở rộng của ảnh chưa được triển khai. Bằng chứng thực chạy cập nhật tại `docs/roadmap-settings-release.md`.
+
+## Cài đặt theme, font và màu nhấn
+
+Đã triển khai Web/Expo và migration005 theo ADR0005. Có Sáng/Tối/Hệ thống, bảy màu nhấn, Noto Sans/Itim/Baloo 2; đồng bộ server và tương thích client cũ. Đã áp dụng migration trên local, chưa staging. Bàn giao: docs/appearance-release.md. Font native đã đóng gói OFL, chưa thử điện thoại thật.
+
+## Trang chủ gọn và palette đồng bộ
+
+Theo yêu cầu mới, Trang chủ Web/Expo ưu tiên kệ sách, gom giới thiệu và resume, bỏ lưới chặng lớn; thêm trang trí chuyển động nhẹ có pause/reduced-motion. Palette sinh màu giấy/grid/bìa theo accent, giữ nền ngoài Web trắng. Bàn giao: docs/home-refresh-release.md. Chưa deploy staging.
+
+## Phản hồi khách và theme
+
+Theo yêu cầu mới, Trang chủ không có banner đăng nhập; các tổng kết tiến độ được dành cho thành viên và lời nhắc đăng nhập nằm ở màn học. Theme hoạt động ngay khi chọn, khách có cài đặt thiết bị theo ADR0006, không lưu tiến độ offline. Bìa sách đã hoàn tác về chữ Hàn/đường cong, bỏ liên kết nhanh/nút motion cuối trang và giữ màu mốc lộ trình ban đầu. Chưa deploy staging.
+
+Bàn giao các phản hồi UI gần nhất: docs/visitor-ui-release.md. Nhãn Đang mở đã căn đúng mép phải bằng hàng tiêu đề phủ hai cột; không thay kích thước hay gộp với nút Vào học.

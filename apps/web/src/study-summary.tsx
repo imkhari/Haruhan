@@ -10,11 +10,13 @@ import { useSession } from './session-context'
 
 export function StudySummary({ page }: { page: 'home' | 'path' }) {
   const { state, refresh } = useLearning()
-  const { startGuestSession } = useSession()
+  const { startGuestSession, state: sessionState } = useSession()
   const headingId = useId()
+  const isGuest = sessionState.status !== 'ready' || sessionState.user.isGuest
   const isHome = page === 'home'
+  const Heading = isHome ? 'h1' : 'h3'
   const {resume}=useStudy()
-  const hasResume=isHome&&Boolean(resolveStudyResume(resume.checkpoint,lessonCatalog.list(),textbookUnits,textbookVolumes))
+  const hasResume=!isGuest&&Boolean(resolveStudyResume(resume.checkpoint,lessonCatalog.list(),textbookUnits,textbookVolumes))
   const path = state.status === 'ready' ? state.path : undefined
   const nextLesson = path?.nextLesson
   const reviewLesson = path?.isCompletedAll ? path.items[0]?.lesson : undefined
@@ -30,13 +32,14 @@ export function StudySummary({ page }: { page: 'home' | 'path' }) {
         <span className="study-summary-mark" aria-hidden="true" lang="ko">한</span>
         <div className="study-summary-heading">
           <p className="eyebrow">{isHome ? 'Chặng 1' : 'Hành trình học'}</p>
-          <h1 id={headingId}>{isHome ? 'Hôm nay học gì?' : 'Lộ trình Hangeul'}</h1>
-          <p className="study-summary-current">{isHome ? 'Hangeul cơ bản' : 'Chặng 1 · Hangeul cơ bản'}</p>
+          <Heading id={headingId}>{isHome ? 'Học tiếng Hàn, từng bước mỗi ngày.' : 'Học tiếp mỗi ngày'}</Heading>
+          <p className="study-summary-current">{isHome ? 'Học theo giáo trình, luyện tập và ôn lại cùng Haru.' : 'Chặng 1 · Hangeul cơ bản'}</p>
         </div>
       </div>
 
       <div className="study-summary-progress">
-        {state.status === 'loading' && <p role="status">Đang tải tiến độ…</p>}
+        {isHome && isGuest ? <div className="study-summary-action"><p>Chọn giáo trình và bắt đầu theo nhịp của bạn.</p><Link className="button" to="/learn">Bắt đầu học →</Link></div> : null}
+        {!(isHome && isGuest) && <>{state.status === 'loading' && <p role="status">Đang tải tiến độ…</p>}
 
         {state.status === 'error' && (
           <div className="study-summary-message">
@@ -87,7 +90,7 @@ export function StudySummary({ page }: { page: 'home' | 'path' }) {
           </>
         )}
 
-        {!hasLessons && <p>Đang chuẩn bị bài học.</p>}
+        {!hasLessons && <p>Đang chuẩn bị bài học.</p>}</> }
       </div>
     </section>
   )

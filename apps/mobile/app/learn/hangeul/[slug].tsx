@@ -10,14 +10,7 @@ import { findAudio, lessonCatalog } from '../../../src/catalog'
 import { useLearning } from '../../../src/learning-context'
 import { usePreferences } from '../../../src/preferences-context'
 import { Pronunciation } from '../../../src/pronunciation'
-import {
-  ActionButton,
-  colors,
-  MissingLesson,
-  PrimaryLink,
-  Screen,
-  styles,
-} from '../../../src/ui'
+import { ActionButton, MissingLesson, PrimaryLink, Screen, useUi, withInterfaceFont } from '../../../src/ui'
 
 export default function LessonRoute() {
   const { slug } = useLocalSearchParams<{ slug: string }>()
@@ -26,6 +19,9 @@ export default function LessonRoute() {
 }
 
 function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
+  const { colors, styles } = useUi()
+  const lessonStyle = makelessonStyle(colors)
+
   const [selectedCharacter,setSelectedCharacter]=useState(lesson.characters[0]?.id)
   const [studySection,setStudySection]=useState<'characters'|'hangeulQuiz'>('characters')
   const [studyIntent,setStudyIntent]=useState<'studying'|'completed'>('studying')
@@ -300,7 +296,7 @@ function LessonScreen({ lesson }: { lesson: HangeulLesson }) {
   )
 }
 
-const lessonStyle = StyleSheet.create({
+const makelessonStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   quizSection: { gap: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.line },
   questionCard: { padding: 16, gap: 12, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   questionInvalid: { borderColor: colors.errorBorder },
@@ -327,4 +323,4 @@ const lessonStyle = StyleSheet.create({
   radioMark: { color: colors.brandDark, fontSize: 18, fontWeight: '700' },
   optionGlyph: { color: colors.brandDark, fontSize: 28 },
   optionGlyphLarge: { fontSize: 36 },
-})
+}), colors.fontFamily)

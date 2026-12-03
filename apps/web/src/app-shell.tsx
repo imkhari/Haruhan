@@ -64,7 +64,7 @@ function SidebarNavContent({
       : sessionState.status === 'error'
         ? 'Mất kết nối'
         : sessionState.status === 'signed_out'
-          ? 'Chưa đăng nhập'
+          ? 'Phiên khách'
           : 'Đang kết nối…'
 
   return (
@@ -153,6 +153,8 @@ function SidebarNavContent({
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
+  const { state: visitorState } = useSession()
+  const isMember = visitorState.status === 'ready' && !visitorState.user.isGuest
   const { state: preferencesState } = usePreferences()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -217,7 +219,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       : 'app-shell'
 
   return (
-    <div className={shellClass}>
+    <div className={shellClass} data-learner={isMember ? 'member' : 'guest'}>
       <a className="skip-link" href="#main-content">
         Bỏ qua tới nội dung chính
       </a>

@@ -2,9 +2,11 @@ import { ApiRequestError } from './api'
 import { useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
 import { useSession } from './session-context'
-import { ActionButton, styles } from './ui'
+import { ActionButton, useUi } from './ui'
 
 export function DeleteAccount() {
+  const { colors, styles } = useUi()
+
   const { deleteAccount, checkSession } = useSession()
   const [open, setOpen] = useState(false)
   const [password, setPassword] = useState('')
@@ -25,7 +27,7 @@ export function DeleteAccount() {
     catch { setError('Chưa thể kiểm tra trạng thái. Hãy kiểm tra kết nối rồi thử lại.') }
     finally { setBusy(false) }
   }
-  const input = { minHeight: 48, borderWidth: 1, borderColor: '#41565E', padding: 12, color: '#172930' }
+  const input = { minHeight: 48, borderWidth: 1, borderColor: colors.line, padding: 12, color: colors.ink }
   return <View style={styles.statusPanel}>
     <Text accessibilityRole="header" style={styles.lessonTitle}>Xóa tài khoản</Text>
     <Text style={styles.body}>Xóa vĩnh viễn tài khoản, tiến độ, cài đặt và lịch ôn tập. Không thể khôi phục dữ liệu này.</Text>

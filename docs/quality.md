@@ -28,3 +28,7 @@
 - `pnpm --filter @haru/api db:verify-backup`: hai cluster tạm, so khớp hash/số hàng, sequence, phiên/đăng nhập, checkpoint và từ chối restore đích không trống; không dùng staging.
 - `e2e/offline-answer.spec.ts`: offline thật trong browser context giữ ba đáp án và feedback, khôi phục mạng rồi lưu có chủ đích và kiểm tra qua reload.
 - Backup staging phải có archive, checksum, bản khôi phục riêng và chứng minh migration chạy trên clone trước khi chạy lên staging. Dùng toolchain cùng bản vá PostgreSQL để tránh metadata không tương thích; không bỏ lỗi restore để qua gate.
+
+## Khách và cài đặt thiết bị
+
+`e2e/visitor-settings.spec.ts`: Trang chủ không có banner đăng nhập; không có phiên vẫn preview/lưu/reload theme; đóng không lưu hoàn tác; badge mốc giữ bảy màu. Các test tiến độ dùng fixture thành viên để phân biệt với khách. `roadmap-settings.spec.ts` đo mép phải badge và CTA tại768/1440; axe kiểm tra panel settings không bị footer che tùy chọn.

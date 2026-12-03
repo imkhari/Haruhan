@@ -4,9 +4,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { findAudio } from './catalog'
 import { usePreferences } from './preferences-context'
 import { Pronunciation, stopPronunciation } from './pronunciation'
-import { colors, styles } from './ui'
+import { useUi, withInterfaceFont } from './ui'
 
 export function CharacterPicker({ characters, selectedId: controlledId, onSelect }: { characters: readonly HangeulCharacter[]; selectedId?: string; onSelect?: (id:string)=>void }) {
+  const { colors, styles } = useUi()
+  const lessonStyle = makelessonStyle(colors)
+
   const { state: { preferences } } = usePreferences()
   const { showRomanization } = preferences
   const isLargeText = preferences.textScale === 'large'
@@ -57,11 +60,11 @@ export function CharacterPicker({ characters, selectedId: controlledId, onSelect
   )
 }
 
-const lessonStyle = StyleSheet.create({
+const makelessonStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tile: { minWidth: 60, minHeight: 64, flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 7, backgroundColor: colors.surface, borderColor: colors.line, borderWidth: 2, borderRadius: 12 },
   selected: { backgroundColor: colors.soft, borderColor: colors.brand },
   glyph: { color: colors.brandDark, fontSize: 34 },
   glyphLarge: { fontSize: 44 },
   detail: { padding: 16, gap: 10, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
-})
+}), colors.fontFamily)

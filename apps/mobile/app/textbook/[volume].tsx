@@ -10,7 +10,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { ApiRequestError, createHttpTextbookRepository } from '../../src/api'
 import { textbookUnits, textbookVolumes } from '../../src/catalog'
 import { useSession } from '../../src/session-context'
-import { ActionButton, PrimaryLink, ProgressSummary, Screen, colors, styles } from '../../src/ui'
+import { ActionButton, PrimaryLink, ProgressSummary, Screen, useUi, withInterfaceFont } from '../../src/ui'
 
 type LoadState =
   | { readonly status: 'loading' }
@@ -19,6 +19,9 @@ type LoadState =
   | { readonly status: 'ready'; readonly summary: TextbookVolumeSummary }
 
 export default function TextbookVolumeScreen() {
+  const { colors, styles } = useUi()
+  const volumeStyle = makevolumeStyle(colors)
+
   const {entries,entriesStatus,refreshEntries}=useStudy()
   useEffect(()=>{void refreshEntries().catch(()=>{})},[refreshEntries])
   const { volume: volumeSlug } = useLocalSearchParams<{ volume?: string }>()
@@ -172,7 +175,7 @@ export default function TextbookVolumeScreen() {
   )
 }
 
-const volumeStyle = StyleSheet.create({
+const makevolumeStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   card: {
     padding: 16,
     borderRadius: 16,
@@ -208,4 +211,4 @@ const volumeStyle = StyleSheet.create({
     fontWeight: '700',
     fontSize: 16,
   },
-})
+}), colors.fontFamily)

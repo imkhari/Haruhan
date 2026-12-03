@@ -65,6 +65,9 @@ interface CompletionRow {
 interface PreferencesRow {
   show_romanization: boolean
   audio_speed: number | string
+  theme: LearningPreferences['theme']
+  accent_color: LearningPreferences['accentColor']
+  interface_font: LearningPreferences['interfaceFont']
   text_scale: string
   updated_at: Date | string
 }
@@ -130,6 +133,9 @@ function mapPreferences(row: PreferencesRow): LearningPreferences {
     showRomanization: row.show_romanization,
     audioSpeed: Number(row.audio_speed) as LearningPreferences['audioSpeed'],
     textScale: row.text_scale as LearningPreferences['textScale'],
+    theme: row.theme,
+    accentColor: row.accent_color,
+    interfaceFont: row.interface_font,
     updatedAt: toIsoTimestamp(row.updated_at),
   })
 }
@@ -691,7 +697,7 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
 
     const result = await pool.query<PreferencesRow>(
       `
-      SELECT show_romanization, audio_speed, text_scale, updated_at
+      SELECT show_romanization, audio_speed, text_scale, theme, accent_color, interface_font, updated_at
       FROM learning_preferences
       WHERE user_id = $1
       LIMIT 1
@@ -714,19 +720,22 @@ export function createApiServer(options: CreateApiServerOptions): FastifyInstanc
       })
     }
 
-    const { showRomanization, audioSpeed, textScale } = parsed.data
+    const { showRomanization, audioSpeed, textScale, theme, accentColor, interfaceFont } = parsed.data
     const result = await pool.query<PreferencesRow>(
       `
-      INSERT INTO learning_preferences (user_id, show_romanization, audio_speed, text_scale, updated_at)
-      VALUES ($1, $2, $3, $4, NOW())
+      INSERT INTO learning_preferences (user_id, show_romanization, audio_speed, text_scale, theme, accent_color, interface_font, updated_at)
+      VALUES ($1, $2, $3, $4, COALESCE($5, 'light'), COALESCE($6, 'cyan'), COALESCE($7, 'noto'), NOW())
       ON CONFLICT (user_id) DO UPDATE
       SET show_romanization = EXCLUDED.show_romanization,
           audio_speed = EXCLUDED.audio_speed,
           text_scale = EXCLUDED.text_scale,
+          theme = COALESCE($5, learning_preferences.theme),
+          accent_color = COALESCE($6, learning_preferences.accent_color),
+          interface_font = COALESCE($7, learning_preferences.interface_font),
           updated_at = NOW()
-      RETURNING show_romanization, audio_speed, text_scale, updated_at
+      RETURNING show_romanization, audio_speed, text_scale, theme, accent_color, interface_font, updated_at
       `,
-      [auth.user.id, showRomanization, audioSpeed, textScale],
+      [auth.user.id, showRomanization, audioSpeed, textScale, theme ?? null, accentColor ?? null, interfaceFont ?? null],
     )
     return reply.status(200).send({
       preferences: mapPreferences(result.rows[0]),

@@ -1,6 +1,9 @@
+import { registerProgressMember } from './progress-member'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
+
+test.beforeEach(async ({ page }) => { await page.goto('/account'); await registerProgressMember(page) })
 
 const textbookCatalog = JSON.parse(readFileSync(new URL('../packages/content/data/textbook.json', import.meta.url), 'utf8')) as {
   units: { id: string; vocab: unknown[] }[]

@@ -4,6 +4,10 @@ import { BrowserRouter } from 'react-router'
 import { App } from './app'
 import '@fontsource-variable/noto-sans'
 import '@fontsource-variable/noto-sans-kr'
+import '@fontsource/itim/latin.css'
+import '@fontsource/itim/vietnamese.css'
+import '@fontsource/baloo-2/latin.css'
+import '@fontsource/baloo-2/vietnamese.css'
 import './styles.css'
 
 createRoot(document.getElementById('root')!).render(

@@ -4,9 +4,12 @@ import { useMemo, useState } from 'react'
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { textbookUnits, textbookVolumes } from '../src/catalog'
 import { usePreferences } from '../src/preferences-context'
-import { PrimaryLink, Screen, colors, styles } from '../src/ui'
+import { PrimaryLink, Screen, useUi, withInterfaceFont } from '../src/ui'
 
 export default function GrammarScreen() {
+  const { colors, styles } = useUi()
+  const grammarStyle = makegrammarStyle(colors)
+
   const { volume: volumeSlug, unit: unitSlug, point: pointId } = useLocalSearchParams<{ volume?: string; unit?: string; point?: string }>()
   const { state: { preferences } } = usePreferences()
   const [query, setQuery] = useState('')
@@ -39,9 +42,9 @@ export default function GrammarScreen() {
   </Screen>
 }
 
-const grammarStyle = StyleSheet.create({
+const makegrammarStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   card: { padding: 16, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface, gap: 8 },
   example: { padding: 16, borderRadius: 14, backgroundColor: colors.subtle, gap: 6 },
   input: { minHeight: 48, borderColor: colors.line, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, color: colors.ink, backgroundColor: colors.surface },
   link: { color: colors.brandDark, fontWeight: '700' },
-})
+}), colors.fontFamily)

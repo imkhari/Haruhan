@@ -4,7 +4,7 @@ import { useFocusEffect } from 'expo-router'
 import { AppState, Linking, Pressable, Text, View } from 'react-native'
 import type { AudioCredit } from '@haru/learning'
 import { usePreferences } from './preferences-context'
-import { styles } from './ui'
+import { useUi } from './ui'
 
 type Playback = 'idle' | 'loading' | 'playing' | 'error'
 type AudioPlayer = ReturnType<typeof createAudioPlayer>
@@ -16,6 +16,8 @@ export function stopPronunciation() {
 }
 
 export function Pronunciation({ asset, credit, glyph }: { asset: number; credit: AudioCredit; glyph: string }) {
+  const { styles } = useUi()
+
   const { state: preferencesState } = usePreferences()
   const audioSpeed = preferencesState.preferences.audioSpeed
   const current = useRef<{ player: AudioPlayer; unsubscribe: () => void } | null>(null)

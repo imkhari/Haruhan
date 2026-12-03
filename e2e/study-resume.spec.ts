@@ -1,3 +1,4 @@
+import { registerProgressMember } from './progress-member'
 import { readFileSync } from 'node:fs'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
@@ -16,6 +17,7 @@ test('resumes exact shuffled word, direction, grammar and practice across naviga
 }) => {
   test.setTimeout(60000)
   await page.goto('/textbook/so-cap-1/bai-1')
+  await registerProgressMember(page)
   await expect(page.getByLabel('Vị trí học')).toContainText('Vị trí sẽ được lưu')
   await page.getByRole('button', { name: 'Xáo trộn', exact: true }).click()
   await page.getByRole('button', { name: 'Sau >', exact: true }).click()
@@ -93,6 +95,7 @@ test('checkpoint error does not block learning and a remote conflict needs expli
   page,
 }) => {
   await page.goto('/textbook/so-cap-1/bai-1')
+  await registerProgressMember(page)
   await expect(page.getByLabel('Vị trí học')).toContainText('Vị trí sẽ được lưu')
   await page.route('**/api/study/checkpoints', (route) =>
     route.fulfill({
@@ -140,7 +143,7 @@ test('filtered deck survives reload; completion suggests next without losing rev
   await page.goto('/textbook/so-cap-1/bai-1')
   await expect(page.getByLabel('Vị trí học')).toContainText('Vị trí sẽ được lưu')
   await page.getByRole('button', { name: '✓ Đã thuộc', exact: true }).click()
-  await expect(page.getByText(`1/${unit.vocab.length} từ`, { exact: true })).toBeVisible()
+  await expect(page.getByText(`1/${unit.vocab.length} từ`, { exact: true })).toBeHidden()
   await page.getByLabel('Lọc thẻ từ vựng', { exact: true }).selectOption('known')
   await expect
     .poll(async () => {
@@ -164,7 +167,7 @@ test('filtered deck survives reload; completion suggests next without losing rev
     })
     .toBe('completed')
   await page.goto('/')
-  await expect(page.locator('.resume-card')).toContainText('Bài 2')
+  await expect(page.locator('.resume-card')).toHaveCount(0)
   await page.goto('/textbook/so-cap-1/bai-1')
   await expect(page.getByLabel('Lọc thẻ từ vựng', { exact: true })).toHaveValue('known')
   await page.getByRole('tab', { name: /^Ngữ pháp \(/ }).click()
@@ -192,12 +195,13 @@ test('filtered deck survives reload; completion suggests next without losing rev
   await page.getByRole('button', { name: 'Tiếp tục học thử (Khách)', exact: true }).click()
   await expect(page.locator('.account-note')).toBeVisible()
   await page.goto('/')
-  await expect(page.getByText('0/7 bài (0%)', { exact: true })).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveCount(0)
   await expect(page.locator('.resume-card')).toHaveCount(0)
 })
 
 test('Hangeul restores the chosen character and quiz region without creating completion', async ({ page }) => {
   await page.goto('/learn/hangeul/nguyen-am-co-ban')
+  await registerProgressMember(page)
   await expect(page.getByLabel('Vị trí học')).toContainText('Vị trí sẽ được lưu')
   await page.getByRole('button', { name: 'ㅓ', exact: true }).click()
   await expect(page.getByLabel('Vị trí học')).toContainText('Vị trí đã lưu')

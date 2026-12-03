@@ -50,3 +50,27 @@ Web và Expo dùng cùng catalog để tìm cấu trúc tiếng Hàn, giải th�
 - Thông báo vị trí phân biệt đang tải, pending, đã xác nhận, lỗi và xung đột. Có tải vị trí mới hoặc chủ động lưu đề xuất. Chưa đọc metadata không được hiển thị Chưa học thay thế lỗi.
 - Danh sách bài dùng hàng liên kết gọn. Đang học dựa vào checkpoint hoặc hoạt động từ đã lưu; completed cũ vẫn hiển thị hoàn thành. Không bịa lịch sử gần nhất từ số từ đã thuộc.
 - Khi reload, đáp án đang gõ/điểm phiên cũ không được phục hồi; vị trí câu được phục hồi và kết quả tính trong phiên mới, có giải thích ngay trên màn.
+
+## Lộ trình và Cài đặt theo ảnh tham khảo (2026-12-03)
+
+`/learn` có tiêu đề, thẻ Hành trình của bạn và timeline Hangeul + sáu quyển. Completion Hangeul và giáo trình đọc qua use case hiện có; lỗi tiến độ không biến thành 0%. Danh sách Hangeul mở rộng bằng details/summary, các quyển đang chuẩn bị không có nút vào bài giả. Không suy diễn trình độ TOPIK từ hoàn thành sách. Checkpoint hợp lệ dùng CTA tiếp tục hiện có trên cả Web và Expo.
+
+Cài đặt Web dùng panel căn giữa có nền sáng, thẻ chọn cyan, header/actions sticky trong panel cuộn; Expo dùng màn safe-area. Tiếng Việt và Yuna là thông tin cấu hình, không phải bộ chọn giả. Ba tùy chọn hiện có vẫn đồng bộ server, có mẫu chữ xem trước và giữ draft khi lưu lỗi. Chưa triển khai theme, nhiều màu, font, đa ngôn ngữ, giọng nam/nữ và tiện ích chat/âm đúng sai trong ảnh. Không thêm field lưu trữ hoặc migration trong lượt này.
+
+## Cập nhật Cài đặt giao diện
+
+Theo yêu cầu tiếp theo, Web và Expo có Chế độ Sáng/Tối/Hệ thống, bảy màu nhấn và ba font Noto Sans/Itim/Baloo 2 dạng ô chọn. Nút Lưu đồng bộ server, không tự retry ghi; lỗi giữ draft. Theme hệ thống theo máy đang dùng, không sao chép kết quả dark/light giữa thiết bị. Các lựa chọn mới đã thay phần giới hạn về theme/font/màu trong đoạn bàn giao trước. Giọng Yuna, ngôn ngữ Việt và bố cục bài học giữ nguyên. Xem ADR0005.
+
+## Trang chủ gọn và màu sắc đồng bộ (2026-12-03)
+
+Trang chủ gộp giới thiệu/tiếp tục trong một thẻ, tiếp theo là tab Theo giáo trình/Theo chủ đề, kệ sáu quyển và dải liên kết nhanh. Không còn bốn thẻ chặng lớn phía trên sách. Web sáu cột desktop, ba cột tablet, hai cột mobile; Expo hai/ba cột theo chiều rộng, giữ CTA resume thật và trạng thái mạng. Số bài lấy từ catalog; quyển chưa mở ghi Đang chuẩn bị.
+
+Hai đường vòng nền Web chuyển động chậm bằng transform, không bắt pointer; Expo có vòng nhẹ trong hero dùng native driver. Có nút dừng/bật; prefers-reduced-motion và AccessibilityInfo giảm chuyển động được tôn trọng. Không flash, không audio hoặc tài nguyên ngoài.
+
+Màu nhấn điều khiển cả giấy kẻ ô, đường kẻ, tint chọn, nút, link, mốc lộ trình và dải bìa sách. Native giữ nền tint từ cùng palette (không giả định đã có grid native). Nền ngoài Web sáng vẫn trắng, nội dung không bị ép chiều cao; footer tiếp tục nằm sau khối giấy tối thiểu theo viewport.
+
+## Điều chỉnh theo phản hồi tiếp theo
+
+Bỏ banner đăng nhập Trang chủ. Khách xem danh mục và chọn bài tự nhiên; lời nhắc đăng nhập cho tiến độ nằm trong route học. Cài đặt khách lưu thiết bị theo ADR0006; theme/font/màu preview ngay, nhấn Lưu để giữ, Đóng để bỏ thay đổi chưa lưu. Không chuyển tiến độ sang local storage.
+
+Bìa sách giữ kiểu chữ Hàn lớn và đường cong; bỏ dải liên kết nhanh và nút motion cuối trang. Trang trí chạy một lần dưới5 giây, không cần điều khiển dừng và tôn trọng reduced-motion. Mốc Hangeul/sáu quyển giữ bảy màu nhận diện ban đầu, không đổi theo accent. Nội dung này thay các quyết định trước đó về bìa nhãn trắng, liên kết nhanh, motion lặp và màu mốc theo theme.

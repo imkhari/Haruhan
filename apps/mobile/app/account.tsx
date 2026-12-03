@@ -3,11 +3,14 @@ import { useState } from 'react'
 import { StyleSheet, Text, TextInput, View } from 'react-native'
 import { AccountSecurity } from '../src/account-security'
 import { useSession } from '../src/session-context'
-import { ActionButton, PrimaryLink, Screen, colors, styles } from '../src/ui'
+import { ActionButton, PrimaryLink, Screen, useUi, withInterfaceFont } from '../src/ui'
 
 type AuthMode = 'register' | 'login'
 
 export default function AccountScreen() {
+  const { colors, styles } = useUi()
+  const accountStyle = makeaccountStyle(colors)
+
   const {
     state,
     retryConnection,
@@ -176,7 +179,7 @@ export default function AccountScreen() {
   )
 }
 
-const accountStyle = StyleSheet.create({
+const makeaccountStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   panel: { gap: 12, padding: 16, borderRadius: 16, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface },
   input: { minHeight: 48, padding: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.line, color: colors.ink, fontSize: 16 },
-})
+}), colors.fontFamily)

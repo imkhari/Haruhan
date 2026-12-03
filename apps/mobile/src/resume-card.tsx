@@ -2,8 +2,10 @@ import { resolveStudyResume } from '@haru/learning'
 import { Text, View } from 'react-native'
 import { lessonCatalog, textbookUnits, textbookVolumes } from './catalog'
 import { useStudy } from './study-context'
-import { ActionButton, PrimaryLink, styles } from './ui'
+import { ActionButton, PrimaryLink, useUi } from './ui'
 export function ResumeCard() {
+  const { styles } = useUi()
+
   const { resume, refresh } = useStudy()
   const target = resolveStudyResume(
     resume.checkpoint,

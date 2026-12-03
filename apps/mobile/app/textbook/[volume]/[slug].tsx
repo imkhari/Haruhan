@@ -22,7 +22,7 @@ import { findAudio, textbookUnits, textbookVolumes } from '../../../src/catalog'
 import { usePreferences } from '../../../src/preferences-context'
 import { Pronunciation, stopPronunciation } from '../../../src/pronunciation'
 import { useSession } from '../../../src/session-context'
-import { ActionButton, PrimaryLink, ProgressSummary, Screen, colors, styles } from '../../../src/ui'
+import { ActionButton, PrimaryLink, ProgressSummary, Screen, useUi, withInterfaceFont } from '../../../src/ui'
 
 type SectionTab = 'vocab' | 'grammar' | 'practice'
 type StudyMode = 'flashcard' | 'quiz' | 'typing' | 'listening'
@@ -51,6 +51,9 @@ export default function TextbookUnitRoute(){
  return <TextbookUnitScreen key={`${volume}/${slug}`}/>
 }
 function TextbookUnitScreen() {
+  const { colors, styles } = useUi()
+  const unitStyle = makeunitStyle(colors)
+
   const { volume: volumeSlug, slug: unitSlug } = useLocalSearchParams<{ volume?: string; slug?: string }>()
   const volume = useMemo(
     () => textbookVolumes.find((entry) => entry.slug === volumeSlug),
@@ -670,7 +673,7 @@ function TextbookUnitScreen() {
   )
 }
 
-const unitStyle = StyleSheet.create({
+const makeunitStyle = (colors: ReturnType<typeof useUi>['colors']) => withInterfaceFont(StyleSheet.create({
   card: {
     padding: 16,
     borderRadius: 16,
@@ -708,7 +711,7 @@ const unitStyle = StyleSheet.create({
     fontWeight: '700',
   },
   hanja: {
-    color: '#855124',
+    color: colors.dark ? '#fdba74' : '#855124',
     fontSize: 13,
     fontWeight: '700',
   },
@@ -743,4 +746,4 @@ const unitStyle = StyleSheet.create({
     backgroundColor: colors.background,
     gap: 4,
   },
-})
+}), colors.fontFamily)

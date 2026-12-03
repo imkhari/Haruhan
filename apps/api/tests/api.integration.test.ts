@@ -15,6 +15,23 @@ describe('Backend API PostgreSQL integration tests', () => {
   let pool: Pool
   let app: ReturnType<typeof createApiServer>
 
+  it('persists appearance, preserves it for legacy clients, isolates users and rejects invalid values', async () => {
+    const a = (await app.inject({ method: 'POST', url: '/auth/guest' })).json()
+    const b = (await app.inject({ method: 'POST', url: '/auth/guest' })).json()
+    const headers = { authorization: `Bearer ${a.token}` }
+    const fields = { showRomanization: true, audioSpeed: 1, textScale: 'default' }
+    const saved = await app.inject({ method: 'PUT', url: '/preferences', headers, payload: { ...fields, theme: 'dark', accentColor: 'purple', interfaceFont: 'itim' } })
+    expect(saved.statusCode).toBe(200)
+    expect(saved.json().preferences).toMatchObject({ theme: 'dark', accentColor: 'purple', interfaceFont: 'itim' })
+    const legacy = await app.inject({ method: 'PUT', url: '/preferences', headers, payload: fields })
+    expect(legacy.json().preferences).toMatchObject({ theme: 'dark', accentColor: 'purple', interfaceFont: 'itim' })
+    const other = await app.inject({ method: 'GET', url: '/preferences', headers: { authorization: `Bearer ${b.token}` } })
+    expect(other.json().preferences).toMatchObject({ theme: 'light', accentColor: 'cyan', interfaceFont: 'noto' })
+    for (const invalid of [{ theme: 'nope' }, { accentColor: '#123' }, { interfaceFont: 'script' }]) {
+      expect((await app.inject({ method: 'PUT', url: '/preferences', headers, payload: { ...fields, ...invalid } })).statusCode).toBe(400)
+    }
+  })
+
   beforeAll(async () => {
     cluster = await startTemporaryPostgresCluster('haru_api_integration')
     pool = new Pool({ connectionString: cluster.databaseUrl })

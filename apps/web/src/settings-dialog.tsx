@@ -1,3 +1,4 @@
+import { THEME_OPTIONS, ACCENT_OPTIONS, FONT_OPTIONS, THEME_LABELS, ACCENT_LABELS, FONT_LABELS } from '@haru/learning'
 import {
   AUDIO_SPEED_OPTIONS,
   TEXT_SCALE_OPTIONS,
@@ -17,12 +18,15 @@ export function SettingsDialog({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
-  const { state, saveStatus, saveError, updatePreferences } = usePreferences()
+  const { state, saveStatus, saveError, updatePreferences, previewAppearance } = usePreferences()
 
   const [draft, setDraft] = useState<LearningPreferencesInput>({
     showRomanization: state.preferences.showRomanization,
     audioSpeed: state.preferences.audioSpeed,
     textScale: state.preferences.textScale,
+    theme: state.preferences.theme,
+    accentColor: state.preferences.accentColor,
+    interfaceFont: state.preferences.interfaceFont,
   })
   const [localFeedback, setLocalFeedback] = useState<string | null>(null)
 
@@ -35,6 +39,9 @@ export function SettingsDialog({
         showRomanization: state.preferences.showRomanization,
         audioSpeed: state.preferences.audioSpeed,
         textScale: state.preferences.textScale,
+        theme: state.preferences.theme,
+        accentColor: state.preferences.accentColor,
+        interfaceFont: state.preferences.interfaceFont,
       })
       setLocalFeedback(null)
       dialog.showModal()
@@ -47,7 +54,7 @@ export function SettingsDialog({
     setLocalFeedback(null)
     const ok = await updatePreferences(draft)
     if (ok) {
-      setLocalFeedback('Đã lưu cài đặt học tập vào PostgreSQL.')
+      setLocalFeedback('Đã lưu cài đặt học tập.')
     }
   }
 
@@ -66,9 +73,10 @@ export function SettingsDialog({
       ref={dialogRef}
       className="settings-dialog"
       aria-labelledby={titleId}
-      onClose={onClose}
+      onClose={() => { previewAppearance(null); onClose() }}
       onClick={(event) => {
         if (event.target === dialogRef.current) {
+          previewAppearance(null)
           onClose()
         }
       }}
@@ -82,7 +90,7 @@ export function SettingsDialog({
           <button
             type="button"
             className="button button-secondary button-compact"
-            onClick={onClose}
+            onClick={() => { previewAppearance(null); onClose() }}
           >
             Đóng
           </button>
@@ -94,7 +102,11 @@ export function SettingsDialog({
           </div>
         )}
 
-        <div className="settings-groups">
+        <div className="settings-groups"><p className="setting-help">Màu sắc và kiểu chữ thay đổi ngay để xem trước. Nhấn Lưu cài đặt để giữ lựa chọn.</p>
+          <div className="settings-fixed-grid">
+            <div className="settings-fixed-card"><span aria-hidden="true">🇻🇳</span><strong>Tiếng Việt</strong><small>Ngôn ngữ giao diện</small></div>
+            <div className="settings-fixed-card"><span aria-hidden="true">♫</span><strong>Yuna · 한국어</strong><small>Giọng đọc tiếng Hàn</small></div>
+          </div>
           <div className="setting-row">
             <div className="setting-copy">
               <label htmlFor="pref-romanization" className="setting-title">
@@ -133,7 +145,7 @@ export function SettingsDialog({
                       setDraft((prev) => ({ ...prev, audioSpeed: speed }))
                     }}
                   >
-                    {speedLabel(speed)}
+                    {speedLabel(speed)}{selected && <span aria-hidden="true"> ✓</span>}
                   </button>
                 )
               })}
@@ -157,12 +169,22 @@ export function SettingsDialog({
                       setDraft((prev) => ({ ...prev, textScale: scale }))
                     }}
                   >
-                    {scaleLabel(scale)}
+                    {scaleLabel(scale)}{selected && <span aria-hidden="true"> ✓</span>}
                   </button>
                 )
               })}
             </div>
           </fieldset>
+          <fieldset className="setting-fieldset"><legend className="setting-title">Chế độ</legend><div className="segmented-options">
+            {THEME_OPTIONS.map((theme) => <button key={theme} type="button" aria-pressed={draft.theme === theme} className={`segmented-btn ${draft.theme === theme ? 'is-selected' : ''}`} onClick={() => { setLocalFeedback(null); setDraft(prev => ({ ...prev, theme })); previewAppearance({ ...draft, theme }) }}>{THEME_LABELS[theme]} {draft.theme === theme ? '✓' : ''}</button>)}
+          </div></fieldset>
+          <fieldset className="setting-fieldset"><legend className="setting-title">Màu chủ đạo</legend><div className="appearance-colors">
+            {ACCENT_OPTIONS.map((accentColor) => <button key={accentColor} type="button" aria-pressed={draft.accentColor === accentColor} className="appearance-swatch" data-color={accentColor} onClick={() => { setLocalFeedback(null); setDraft(prev => ({ ...prev, accentColor })); previewAppearance({ ...draft, accentColor }) }}><span aria-hidden="true" className="swatch-chip">{draft.accentColor === accentColor ? '✓' : ''}</span>{ACCENT_LABELS[accentColor]}</button>)}
+          </div></fieldset>
+          <fieldset className="setting-fieldset"><legend className="setting-title">Kiểu chữ</legend><div className="segmented-options">
+            {FONT_OPTIONS.map((interfaceFont) => <button key={interfaceFont} type="button" aria-pressed={draft.interfaceFont === interfaceFont} data-font={interfaceFont} className={`segmented-btn ${draft.interfaceFont === interfaceFont ? 'is-selected' : ''}`} onClick={() => { setLocalFeedback(null); setDraft(prev => ({ ...prev, interfaceFont })); previewAppearance({ ...draft, interfaceFont }) }}>Aa 한글<br />{FONT_LABELS[interfaceFont]} {draft.interfaceFont === interfaceFont ? '✓' : ''}</button>)}
+          </div><p className="setting-help">Kiểu chữ áp dụng cho giao diện tiếng Việt. Chữ Hàn giữ font dễ đọc.</p></fieldset>
+          <section data-font={draft.interfaceFont} className="settings-preview" data-scale={draft.textScale} aria-label="Xem trước chữ Hàn"><strong>Xem trước</strong><p lang="ko">안녕하세요. 한국어를 공부해요.</p>{draft.showRomanization && <p>Annyeonghaseyo. Hangugeoreul gongbuhaeyo.</p>}<small>Xin chào. Tôi học tiếng Hàn.</small></section>
         </div>
 
         {(saveError || localFeedback) && (
@@ -187,7 +209,7 @@ export function SettingsDialog({
             type="button"
             className="button button-secondary"
             disabled={saveStatus === 'saving'}
-            onClick={onClose}
+            onClick={() => { previewAppearance(null); onClose() }}
           >
             Đóng
           </button>

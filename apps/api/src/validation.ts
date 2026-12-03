@@ -37,6 +37,9 @@ export const preferencesBodySchema = z.object({
   showRomanization: z.boolean(),
   audioSpeed: z.union([z.literal(0.8), z.literal(1), z.literal(1.25)]),
   textScale: z.enum(['default', 'large']),
+  theme: z.enum(['light', 'dark', 'system']).optional(),
+  accentColor: z.enum(['cyan', 'blue', 'green', 'purple', 'pink', 'orange', 'red']).optional(),
+  interfaceFont: z.enum(['noto', 'itim', 'baloo']).optional(),
 })
 
 export const submitReviewBodySchema = z.object({

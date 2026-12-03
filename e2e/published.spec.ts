@@ -5,7 +5,7 @@ test.describe('Production builds with published and draft fixtures', () => {
 
   test('lists the published lesson and keeps drafts out of the path and direct routes', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByText('0/1 bài (0%)')).toBeVisible()
+    await expect(page.getByRole('progressbar')).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'Bắt đầu học' })).toBeVisible()
 
     await page.goto('/learn')
