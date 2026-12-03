@@ -24,6 +24,8 @@ async function main(){
     const unit=JSON.parse(readFileSync(new URL('../../../packages/content/data/textbook.json',import.meta.url),'utf8')).units[0]
     const draft={schemaVersion:1,module:'textbook',lessonId:unit.id,mode:'flashcard',intent:'studying',positions:{flashcard:{itemId:unit.vocab[1].id,ordinal:1,seed:9,direction:'vi-to-ko'}}}
     await request('/study/checkpoints','PUT',token,{draft,revision:0,mutationId:randomUUID()})
+    await request('/preferences','PUT',token,{showRomanization:false,audioSpeed:0.8,textScale:'large',theme:'dark',accentColor:'purple',interfaceFont:'itim'})
+    // Older clients must preserve appearance fields they do not send.
     await request('/preferences','PUT',token,{showRomanization:false,audioSpeed:0.8,textScale:'large'})
     const account=await request('/auth/register','POST',token,{email,password},201)
     registered=true;token=account.token
@@ -38,13 +40,16 @@ async function main(){
     await request('/auth/logout-others','POST',token,{})
     await request('/auth/me','GET',newLogin.token,undefined,401)
     const preferences=(await request('/preferences','GET',token)).preferences
+    assert.equal(preferences.theme,'dark')
+    assert.equal(preferences.accentColor,'purple')
+    assert.equal(preferences.interfaceFont,'itim')
     assert.equal(preferences.audioSpeed,0.8)
     assert.equal(preferences.showRomanization,false)
     await request('/auth/delete-account','POST',token,{password:currentPassword,confirmation:'XÓA'})
     registered=false
     await request('/auth/me','GET',token,undefined,401)
     await request('/auth/login','POST',undefined,{email,password:currentPassword},401)
-    console.log(JSON.stringify({status:'staging-account-smoke-passed',guestProgressPreserved:true,preferencesPreserved:true,passwordChangeAndLogin:true,otherSessionsRevoked:true,checkpointPreserved:true,deletionVerified:true,corsVerified:true,testAccountRemoved:true}))
+    console.log(JSON.stringify({status:'staging-account-smoke-passed',guestProgressPreserved:true,preferencesPreserved:true,appearanceAndLegacyClientVerified:true,passwordChangeAndLogin:true,otherSessionsRevoked:true,checkpointPreserved:true,deletionVerified:true,corsVerified:true,testAccountRemoved:true}))
   }finally{
     if(registered){await request('/auth/delete-account','POST',token,{password:currentPassword,confirmation:'XÓA'}).catch(()=>{console.error('Disposable test account cleanup needs verification; no credentials logged.')})}
   }

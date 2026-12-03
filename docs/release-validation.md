@@ -36,3 +36,22 @@ Còn trước phát hành: thay database credential do sự cố AX output; khô
 ## Mất mạng thực tế giả lập
 
 `e2e/offline-answer.spec.ts`: 2/2 đạt trên Chromium và WebKit với context offline thật. Cả ba đáp án và feedback3/3 được giữ khi ghi lỗi; bật mạng lại, chỉ ghi khi nhấn Thử lưu lại; reload giữ hoàn thành. Không tự retry ghi. Lint/typecheck và79 unit/integration đã đạt sau khi thêm công cụ; chuẩn bị build Web đạt giới hạnCloudflare Free.
+
+
+## Cập nhật giao diện và phiên khách — 2026-12-03
+
+### Sao lưu và migration 005
+
+Backup staging `.local-backups/staging-before-004-1796313560312.dump` (tên prefix của script cũ) và report `.verified.json` đạt: snapshot nhất quán read-only, khôi phục database local riêng, hash/số hàng khớp và thử clone migration `005_appearance_preferences.sql` thành công. Sau đó staging chỉ áp dụng005, không sửa001–004. File kết nối tạm quyền600 đã xóa; không xuất AUTH_SECRET hoặc credential vào log/Git.
+
+### API staging
+
+Render Free deployment `dep-dc8p46etlv9c73djotcg` từ `b0e3699` báo **Deploy succeeded | Live**, thời gian1m58s. Health200 và CORS đạt. Script staging-account-smoke kiểm tra theme/font/màu được giữ qua guest upgrade và payload client cũ; checkpoint, đổi mật khẩu/đăng nhập, thu hồi phiên, xóa tài khoản thử đạt. Tài khoản example.test do script tạo đã dọn. Không đổi gói, billing hoặc auto-deploy.
+
+### Web staging
+
+Cloudflare Worker `haru-staging-web`, version `c4ed8948-0030-4725-a548-87d646304d4b`, deploy thành công sau API Live. Build trỏ API staging, asset check2360file/23.2MiB, không file>25MiB. JS `index-B8jXeXQC.js`, CSS `index-BXK0ohIN.css`.
+
+Smoke UI online **2/2 Chromium/WebKit đạt**: sáu bìa sách, theme preview/lưu/reload, deep links `/learn`, `/alphabet`, `/textbook/1`, không lời nhắc đăng nhập. Không phải kiểm chứng thiết bị native thật; Expo iOS/Android chỉ được export local.
+
+Log tạm: `/tmp/haru-staging-005-backup.log`, `/tmp/haru-staging-005-migration.log`, `/tmp/haru-staging-005-smoke.log`, `/tmp/haru-staging-005-web-deploy.log`, `/tmp/haru-staging-005-ui-smoke.log`. Staging tiếp tục dùng gói miễn phí hiện có, không thay thế gate phát hành chính thức.

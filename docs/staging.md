@@ -55,3 +55,8 @@ Bước tiếp theo: hoàn thiện các gate release trong phần Email và rele
 - Đã thêm công cụ/runbook sao lưu, kiểm thử mất mạng giữ câu trả lời. Điện thoại thật được bỏ qua theo yêu cầu chủ dự án vì thiết bị hỏng.
 - Build Web với API staging đạt giới hạn Cloudflare Free. Đã deploy Web sau khi API Live; kiểm tra UI online giữ bố cục cũ và có trạng thái lưu vị trí học. Theo dõi kết quả tại [release-validation.md](release-validation.md).
 - Có sự cố Render đưa connection string vào AX output dù ô đang che; file secret tạm đã được xóa, không đưa secret vào repo. Cần thay database credential trước khi nhận dữ liệu thật.
+
+
+## Cập nhật phiên khách và giao diện
+
+Đã deploy `b0e3699` lên API Render Free (`dep-dc8p46etlv9c73djotcg`) và Web Cloudflare (`c4ed8948-0030-4725-a548-87d646304d4b`). Migration005 được backup/restore kiểm chứng rồi mới áp dụng. API smoke và UI online Chromium/WebKit đạt; chi tiết tại release-validation.md. Không bật yêu cầu đăng nhập trong màn học. Tài khoản/guest API và dữ liệu đã có giữ nguyên. Không phát hành binary Expo trong lượt deploy Web/API này.
